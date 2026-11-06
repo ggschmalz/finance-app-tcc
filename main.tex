@@ -1,0 +1,302 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern} % Fonte vetorizada padrão
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=0.4\textwidth]{images/UNINASSAU-LOGO.jpg}
+            \label{fig:logo_uninassau}
+        \end{figure}
+        \textbf{\large CENTRO UNIVERSITÁRIO MAURÍCIO DE NASSAU} \\
+        \textbf{\large GRADUAÇÃO EM ENGENHARIA DA COMPUTAÇÃO} \\
+        
+        \vspace{4cm}
+        
+        \textbf{\Large GUILHERME GALVÃO VON SCHMALZ} \\
+        
+        \vspace{3cm}
+        
+        \textbf{\Large Evolução Autônoma de Artefatos de QA: Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua} \\
+        
+        \vfill
+        
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=0.5\textwidth]{images/SER_EDUCACIONAL-UNIVERSIDADES.png}
+            \label{fig:ser_edu_universidades}
+        \end{figure}
+        \vspace{1cm}
+        \textbf{RECIFE} \\
+        \textbf{2026}
+    \end{center}
+\end{titlepage}
+
+\begin{titlepage}
+    \begin{center}
+        \textbf{\Large GUILHERME GALVÃO VON SCHMALZ} \\
+        
+        \vspace{4cm}
+        
+        \textbf{\Large Evolução Autônoma de Artefatos de QA: Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua} \\
+        
+        \vspace{3cm}
+        
+        \begin{flushright}
+            \begin{minipage}{0.5\textwidth}
+                Trabalho de Conclusão de Curso apresentado como requisito parcial para conclusão do curso de Graduação em Engenharia da Computação do Centro Universitário Maurício de Nassau. \\
+                
+                \vspace{0.5cm}
+                Orientador(a): Prof (a) Breno Holanda
+            \end{minipage}
+        \end{flushright}
+        
+        \vfill
+        
+        \textbf{RECIFE} \\
+        \textbf{2026}
+    \end{center}
+\end{titlepage}
+
+\newpage
+\vspace*{5cm}
+\begin{center}
+    \textbf{FICHA CATALOGRÁFICA} \\
+    \vspace{1cm}
+    (Feita pelo sistema do repositório - não deve retirar essa página na versão impressa, conta como uma página pré-textual obrigatória na contagem final do documento)
+\end{center}
+\newpage
+
+\newpage
+\begin{center}
+    \textbf{\large CENTRO UNIVERSITÁRIO MAURÍCIO DE NASSAU} \\
+    \textbf{\large GRADUAÇÃO EM ENGENHARIA DA COMPUTAÇÃO} \\
+    
+    \vspace{2cm}
+    
+    \textbf{\Large GUILHERME GALVÃO VON SCHMALZ} \\
+    
+    \vspace{1.5cm}
+    
+    \textbf{\large Evolução Autônoma de Artefatos de QA: Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua} \\
+    
+    \vspace{1.5cm}
+    
+    \begin{flushright}
+        \begin{minipage}{0.5\textwidth}
+            Trabalho de Conclusão de Curso apresentado como requisito parcial para conclusão do curso de Graduação em Engenharia da Computação do Centro Universitário Maurício de Nassau.
+        \end{minipage}
+    \end{flushright}
+\end{center}
+
+\vspace{1cm}
+\noindent Aprovada em: \underline{\hspace{4cm}}
+
+\vspace{1.5cm}
+\noindent \textbf{BANCA EXAMINADORA:}
+
+\vspace{1.5cm}
+\noindent \rule{10cm}{0.1mm} \\
+Prof ... (Orientador ou Orientadora)
+
+\vspace{1.5cm}
+\noindent \rule{10cm}{0.1mm} \\
+Prof ... (Examinador/a)
+
+\vspace{1.5cm}
+\noindent \rule{10cm}{0.1mm} \\
+Prof ... (Examinador/a)
+\newpage
+
+\newpage
+\vspace*{15cm}
+\begin{flushright}
+    \begin{minipage}{0.5\textwidth}
+        \textit{Dedico esta monografia à minha família e, em especial à minha esposa, por todo o suporte na minha trajetória acadêmica.}
+    \end{minipage}
+\end{flushright}
+\newpage
+
+\section*{AGRADECIMENTOS}
+\newpage
+
+\section*{EPÍGRAFE}
+\newpage
+
+\section*{RESUMO}
+\newpage
+
+\section*{ABSTRACT}
+\newpage
+
+\section*{LISTA DE TABELAS/FIGURAS/ABREVIATURAS}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{INTRODUÇÃO}
+
+Nas últimas décadas, a engenharia de software tem sido progressivamente guiada pelos ideais das metodologias ágeis e da entrega contínua. Essa transição intensificou a necessidade de incrementos rápidos, tornando o papel da Garantia de Qualidade (QA) essencial para o sucesso das aplicações. A área passou a incorporar técnicas de antecipação de riscos e validações frequentes, dinamizando o processo de desenvolvimento. Nesse contexto, a automação de testes evoluiu de um diferencial desejável para um requisito imprescindível, permitindo a integração das validações nas esteiras de Continuous Integration e Continuous Delivery (CI/CD) e aproximando as equipes de teste dos times de desenvolvimento.
+
+Para acompanhar essa exigência por velocidade e qualidade, o ecossistema de engenharia de software passou a adotar novas tecnologias, culminando na recente popularização das Inteligências Artificiais (IAs) Generativas. Essas ferramentas têm se mostrado recursos valiosos de apoio às equipes ágeis, provendo múltiplos contextos, acelerando a escrita de código e auxiliando na geração inicial de artefatos de teste, elevando a produtividade geral das equipes de TI.
+
+Contudo, a adoção massiva da automação de testes gerou um novo desafio técnico: a manutenção contínua das suítes de teste. À medida que o software evolui e as interfaces de usuário ou contratos de API sofrem alterações em janelas de tempo cada vez menores, os artefatos de QA tendem a se desatualizar rapidamente. Esse cenário transforma-se em um gargalo significativo, uma vez que as atividades de teste historicamente consomem entre 25\% a 40\% dos orçamentos de desenvolvimento. Além disso, o esforço de manutenção de scripts pode consumir de 60\% a 80\% do tempo dos engenheiros de automação, gerando um imposto de manutenção em que o esforço é direcionado para reparar testes que já existem em vez de expandir a cobertura ou melhorar a qualidade do software.
+
+Consequentemente, esse débito técnico consome o tempo que deveria ser destinado à idealização de novos cenários e prevenção de falhas, prejudicando práticas fundamentais como o Shift-Left e o Continuous Testing.
+
+Apesar dos desafios inerentes à expansão da automação, a própria evolução da IA oferece caminhos promissores para mitigar esse problema. O avanço dos modelos generativos e o paradigma do AI-Driven Development abriram espaço para a integração de agentes autônomos nos fluxos de engenharia. A capacidade de modelos interagirem com interfaces gráficas e código-fonte torna viável o uso da IA como mantenedora ativa do ecossistema de testes. Mecanismos de self-healing (autocura) e orquestração multiagentes permitem que a própria IA identifique quebras e evolua os artefatos de QA de forma dinâmica, acompanhando as mudanças da aplicação e reduzindo a dependência de intervenção humana.
+
+O ecossistema de testes é um ambiente de adaptação constante, historicamente aberto a inovações que otimizem as validações. A incorporação de mecanismos autônomos de manutenção representa uma evolução natural para esse setor. Diante disso, o presente trabalho tem como objetivo demonstrar, de forma prática, os ganhos da introdução de um framework de evolução autônoma de artefatos de QA. Busca-se evidenciar como essa abordagem pode diminuir o esforço manual, aumentar a confiabilidade das suítes automatizadas nas pipelines de CI/CD e estreitar a relação entre a Inteligência Artificial e a qualidade de software, viabilizando entregas mais eficientes e resilientes.
+
+\section{REFERENCIAL TEÓRICO}
+
+A garantia da qualidade de software, amplamente conhecida pela sigla QA (do inglês Quality Assurance), representa uma das disciplinas mais críticas e complexas dentro do vasto ecossistema da engenharia de software moderna. Em sua essência, a garantia da qualidade não se resume apenas a encontrar erros ou defeitos de programação; trata-se de um processo sistemático destinado a assegurar que o produto final entregue aos usuários cumpra rigorosamente todos os requisitos funcionais, não funcionais, de segurança e de desempenho que foram originalmente especificados. Em ecossistemas modernos de desenvolvimento e entrega contínua, onde aplicações web e móveis são atualizadas diariamente para atender às demandas de um mercado globalizado, a disciplina de QA enfrenta desafios sem precedentes. A exigência por velocidade colide frontalmente com a necessidade de precisão, exigindo a superação de gargalos operacionais que estão historicamente associados aos processos manuais, estáticos e altamente dependentes da intervenção humana.
+
+A transição para abordagens autônomas baseadas em Inteligência Artificial (IA) não é apenas uma tendência tecnológica passageira, mas uma necessidade estrutural fundamentada na articulação de quatro pilares essenciais de inovação. O primeiro pilar é a mitigação imperativa do débito técnico derivado da manutenção contínua de testes, um ônus financeiro e temporal que tem asfixiado a produtividade das equipes de engenharia ao longo das últimas duas décadas. O segundo pilar é a exigência inexorável por feedback rápido em pipelines de Integração Contínua e Entrega Contínua (CI/CD), onde o tempo entre a escrita do código e a sua disponibilização para o cliente foi reduzido de meses para meros minutos. O terceiro pilar envolve a maturidade das tecnologias de correção autônoma, conhecidas na indústria como self-healing, que permitem aos sistemas de teste adaptarem-se dinamicamente às mudanças na interface das aplicações. Por fim, o quarto pilar é a ascensão das arquiteturas de sistemas multiagente, que dividem a carga cognitiva de validação de software entre múltiplas entidades de inteligência artificial especializadas.
+
+Para compreender a magnitude dessa transformação, é útil adotar a perspectiva de um leigo que observa a construção de um arranha-céus. No passado, a verificação da qualidade de cada viga e rebite (o código do software) era feita manualmente por inspetores (os testadores humanos) após a conclusão de cada andar; se um erro fosse encontrado, a construção parava. Com o advento da automação tradicional, instalou-se um sistema de câmeras estáticas para monitorar pontos específicos da obra, mas se o projeto do edifício mudasse ligeiramente e uma parede fosse movida alguns centímetros, as câmeras passavam a filmar o vazio, relatando falsos alarmes de que a parede havia desaparecido. A introdução da Inteligência Artificial em QA equivale a substituir essas câmeras estáticas por inspetores robóticos autônomos e inteligentes, capazes de compreender a planta do edifício, adaptar-se às mudanças estruturais em tempo real, corrigir o seu próprio posicionamento e colaborar entre si para garantir que a integridade estrutural seja mantida, independentemente da velocidade vertiginosa com que a construção avança.
+
+Neste contexto, a literatura científica tem dedicado esforços substanciais para mapear não apenas as potencialidades dessas novas abordagens, mas também as suas limitações inerentes. A simples substituição de scripts de teste por algoritmos de redes neurais generativas introduz novos riscos que precisam ser rigorosamente governados, tais como a propagação autônoma de erros lógicos e a dificuldade em estabelecer oráculos de teste confiáveis. Portanto, o presente referencial teórico propõe-se a dissecar, com exaustiva profundidade e ênfase, cada uma das etapas dessa evolução. A análise que se segue detalha o colapso do modelo de automação tradicional, a pressão exercida pelas metodologias ágeis, os mecanismos biológicos e matemáticos que inspiram a autocura do código e, finalmente, as orquestrações complexas de IA que estão redefinindo o futuro da qualidade de software industrial.
+
+\subsection{O Problema da Automação Tradicional e o Custo de Manutenção de Testes}
+Os testes de software desempenham um papel inquestionavelmente central no Ciclo de Vida de Desenvolvimento de Software, frequentemente abreviado como SDLC (do inglês Software Development Life Cycle). O SDLC é a estrutura metodológica que as organizações utilizam para desenhar, desenvolver, testar e implantar sistemas informáticos de alta qualidade. Dentro dessa esteira de produção, a fase de testes atua como a rede de segurança final, garantindo que as falhas de raciocínio, os erros de digitação ou as interpretações incorretas dos requisitos de negócio não se transformem em falhas catastróficas nas mãos dos clientes finais. Contudo, a forma como essa automação foi historicamente implementada baseia-se em paradigmas que, embora lógicos do ponto de vista computacional clássico, revelaram-se excessivamente frágeis na prática, baseando-se em regras estritas e fixas onde o computador é instruído a executar ações usando localizadores absolutos e invariáveis.
+
+Essa rigidez arquitetônica gera o que os engenheiros de software classificam como um elevadíssimo débito técnico, que se traduz em custos operacionais e financeiros massivos para as organizações. Conforme vastamente apontado e dissecado na literatura acadêmica e industrial, em fluxos de trabalho tradicionais, os engenheiros de QA e desenvolvedores de teste são forçados a despender entre 60\% e 80\% do seu tempo de trabalho diário apenas na correção, atualização e ressincronização de scripts de teste que quebraram devido a mudanças visuais benignas. Esse esforço é puramente reativo e corretivo; ao passarem a maior parte do seu tempo consertando testes antigos, essas equipes ficam privadas da oportunidade de criar novas coberturas de teste para as funcionalidades emergentes, criando um passivo técnico que se acumula exponencialmente.
+
+\subsection{Integração Contínua (CI/CD) e a Necessidade de Agilidade em QA}
+O paradigma da construção de software sofreu uma metamorfose sísmica com o abandono das metodologias tradicionais em cascata (onde o planejamento, o código e os testes ocorriam em fases longas e isoladas) em favor da adoção universal de metodologias ágeis. Nestes ecossistemas modernos de desenvolvimento, estruturas de trabalho como o Scrum promovem a criação de software em ciclos curtos e iterativos, frequentemente denominados sprints, que duram tipicamente de uma a quatro semanas. Essa alta frequência de atualizações requer que o código seja modificado, compilado e testado a um ritmo vertiginoso. Para suportar esse ecossistema dinâmico, a indústria consolidou o uso de pipelines de Integração Contínua e Entrega Contínua (CI/CD), que são esteiras rolantes automatizadas responsáveis por pegar o código recém-escrito, combiná-lo com o código existente, verificar a sua integridade e prepará-lo para implantação imediata em ambientes de produção.
+
+\begin{table}[h]
+\centering
+\caption{Comparativo de Metodologias de Geração de Testes}
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metodologia de Geração de Testes} & \textbf{Princípio Técnico Fundamental} & \textbf{Vantagem em Ecossistemas Ágeis} & \textbf{Limitação Crítica (O Gargalo Semântico)} \\
+\midrule
+Search-Based Software Testing (SBST) Execução Simbólica e Concólica & Algoritmos Genéticos e Otimização Meta-heurística Análise Matemática Formal de Caminhos e Solucionadores SMT & Maximiza a cobertura estrutural de código de forma rápida e escalável. Encontra caminhos obscuros e exceções matemáticas (casos extremos). & Cegueira Semântica: Não compreende restrições de domínio ou regras de negócio implícitas. Explosão de Caminhos: Colapsa em códigos de alta complexidade e interações externas. \\
+\addlinespace
+Modelos de Linguagem Generativos (LLMs) & Redes Neurais Profundas e Processamento de Linguagem Natural & Inferência de intenção a partir do contexto textual do código. & Alucinação de Oráculo: Pode gerar asserções plausíveis, mas semanticamente incorretas. \\
+\bottomrule
+\end{tabularx}
+\vspace{0.1cm}
+\par \raggedright \small Fonte: Elaborado pelo autor.
+\end{table}
+
+\subsection{Manutenção Resiliente e Automação Auto-Corretiva (Self-Healing)}
+Para mitigar a severa obsolescência dos artefatos de teste e estancar a hemorragia de recursos causada pelo esforço massivo do débito técnico, a engenharia de qualidade testemunha o advento de tecnologias de ponta designadas como automação autocorretiva, universalmente referidas na indústria como tecnologias de self-healing (autocura). O conceito de self-healing em software inspira-se nos sistemas biológicos; assim como o sistema imunológico humano detecta uma ferida e ativa mecanismos autônomos para coagular o sangue e regenerar o tecido sem exigir pensamento consciente, um sistema de testes com autocura possui algoritmos que monitoram a sua própria execução e reparam dinamicamente as rupturas no fluxo de validação à medida que elas ocorrem, preservando a integridade da suíte de testes.
+
+As evidências empíricas atestando a eficácia e o retorno sobre o investimento (ROI) da adoção dessas estratégias são notavelmente expressivas. A transição de seletores rígidos para orquestrações de autocura pode reduzir drasticamente o débito técnico. Estudos rigorosos indicam que a adoção de estratégias orientadas a self-healing pode reduzir o esforço manual de manutenção, em média, 64,2\% (CARVALHO et al., 2025). Esse ganho não se reflete apenas na redução de horas de trabalho, mas eleva de forma tangível a confiabilidade e a estabilidade dos testes em ambientes industriais de Integração Contínua, eliminando a grande maioria dos falsos positivos e devolvendo às equipes a confiança nas ferramentas automatizadas.
+
+\subsection{A Orquestração Multiagente e a Arquitetura Híbrida (ARTEMIS)}
+A aplicação direta de Modelos de Linguagem de Grande Escala (LLMs) operando de forma isolada e singular em tarefas sensíveis de reescrita, padronização e validação de casos de teste esbarra invariavelmente nas deficiências arquitetônicas fundamentais que afligem a inteligência artificial generativa na atualidade. Quando se exige de uma única instância de LLM que atue simultaneamente como analista de requisitos de negócios, programador de código e revisor rigoroso, o modelo tende a saturar a sua capacidade de atenção e a divergir das instruções primárias. Essa sobrecarga manifesta-se através de desafios bem documentados, como alucinações (quando a IA inventa cenários que não existem na aplicação real), desvios semânticos e inconsistências lógicas profundas nas cadeias de raciocínio.
+
+Para superar tais limitações inerentes aos modelos monolíticos, a literatura aponta para uma evolução inevitável em direção a arquiteturas multiestágio e, fundamentalmente, a Sistemas Multiagente (MAS do inglês Multi-Agent Systems). Em termos acessíveis, em vez de depender de um único supercomputador onisciente que tenta resolver o problema inteiro de uma só vez, a abordagem MAS fragmenta a complexidade. Ela instancia várias personalidades de IA (os agentes), dotando cada uma de um foco estreito, restrições rigorosas e um papel especializado. Esses agentes são orquestrados para interagir entre si debatendo, criticando os resultados dos seus pares e iterando sobre as soluções propostas simulando de perto a dinâmica de colaboração e revisão por pares que ocorre nas equipes humanas de engenharia de software.
+
+\begin{table}[h]
+\centering
+\caption{Camadas da Arquitetura ARTEMIS}
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Camada da Arquitetura ARTEMIS} & \textbf{Abordagem / Tecnologia Utilizada} & \textbf{Propósito Prático na Padronização de Testes} \\
+\midrule
+Ingestão e Classificação Híbrida & Machine Learning Tradicional (Random Forest) e Vetores Sentence Transformers & Desmonta roteiros de teste legados, caóticos e sem padrão, classificando com rigor científico o que é pré-condição, passo ou ação. \\
+\addlinespace
+Ancoragem Semântica (RAG) & Banco de dados vetorial e Busca Semântica & Impede que a IA generativa sofra alucinações, ancorando as respostas em exemplos reais e contextuais da própria documentação da empresa. \\
+\addlinespace
+Execução Generativa Iterativa & Agente Reescritor (Rewriter Agent) & Responsável pela criatividade constrangida: reformula a linguagem natural seguindo padrões industriais estritos e taxonomias definidas. \\
+\addlinespace
+Supervisão e Refinamento & Agente Validador (Validator Agent) com limite iterativo & Funciona como o oráculo semântico interno do sistema: analisa a versão reescrita, detecta distorções de significado e exige correções mecânicas. \\
+\bottomrule
+\end{tabularx}
+\vspace{0.1cm}
+\par \raggedright \small Fonte: Elaborado pelo autor.
+\end{table}
+
+\section{OBJETIVOS GERAIS E ESPECÍFICOS}
+
+A automação de testes de software enfrenta grandes desafios devido às constantes mudanças nas interfaces de usuário (UI) e aos ciclos rápidos de desenvolvimento (Integração e Entrega Contínuas - CI/CD). Tradicionalmente, os scripts de teste interagem com a tela da aplicação através de localizadores rígidos, como expressões XPath e seletores CSS. O problema é que, sempre que o código da interface muda, esses localizadores quebram facilmente. Isso faz com que os testes falhem mesmo quando não há nenhum defeito real no sistema (fenômeno conhecido como falsos positivos ou testes instáveis).
+
+\subsection{Objetivo Geral}
+Criar, desenvolver e validar na prática um framework de automação de testes adaptativo. Este sistema utilizará orquestração multiagente e mecanismos de self-healing (autocura) em tempo de execução com a finalidade de:
+\begin{enumerate}
+    \item Aumentar a eficácia na correção automática de quebras de interface.
+    \item Garantir a precisão na detecção de defeitos reais da aplicação.
+    \item Reduzir o tempo e o custo de manutenção de testes em pipelines de CI/CD.
+\end{enumerate}
+
+\subsection{Objetivos Específicos}
+Para alcançar o objetivo principal, o trabalho foi dividido em cinco objetivos específicos, que representam as etapas do desenvolvimento do projeto:
+
+\subsubsection{Objetivo Específico 1: Mapeamento de Falhas e Diagnóstico}
+Criar uma classificação (taxonomia) clara para identificar os tipos de falhas em testes web e os erros dos agentes de IA, separando quebras visuais simples de defeitos reais da aplicação.
+
+\begin{table}[h]
+\centering
+\caption{Classificação de Erros}
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Categoria do Erro} & \textbf{Descrição do Comportamento} & \textbf{Ação do Framework} \\
+\midrule
+F1: Alucinação da IA & A IA propõe elementos baseados em dados falsos ou inexistentes na tela atual. & Crítico. A autocura é interrompida imediatamente. \\
+\addlinespace
+F2: Quebra de Localizador & O botão/elemento existe, mas seu código (XPath/CSS) mudou. & Leve. Cenário ideal para ativar o motor de self-healing. \\
+\addlinespace
+F3: Erro de Lógica & Contradições nos passos propostos pela IA durante a automação. & Moderado. Tratado com testes baseados na intenção do usuário. \\
+\addlinespace
+F4: Regressão Real & O elemento sumiu porque o sistema sob teste quebrou de verdade. & Bloqueante. O sistema falha de propósito e avisa a equipe. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Objetivo Específico 2: Arquitetura Multiagente}
+Modelar e construir a arquitetura colaborativa com diferentes agentes de IA (planejamento, execução, diagnóstico e verificação) para garantir que as correções sejam testadas de forma imparcial.
+
+\subsubsection{Objetivo Específico 3: Motor de Autocura (Self-Healing)}
+Desenvolver os algoritmos responsáveis por escanear a tela (DOM) no momento do erro, calcular notas de confiança usando diferentes métricas e atualizar o elemento quebrado na hora.
+
+\subsubsection{Objetivo Específico 4: Governança e Controle de Qualidade}
+Implementar bloqueios de segurança (Quality Gates) que avaliem a confiabilidade das curas aplicadas, impedindo falsos positivos.
+
+\subsubsection{Objetivo Específico 5: Avaliação Prática e Métricas}
+Testar o framework em um ambiente web simulado (como um e-commerce), medindo resultados práticos de recuperação de erros e redução de custos. A avaliação irá comparar os resultados do nosso sistema com automações tradicionais usando métricas de mercado.
+
+\section{METODOLOGIA}
+As etapas da metodologia apoiam-se no planejamento iterativo das fases com validação do framework através de orquestração multiagente. O estudo conduz avaliações diretas em ambientes simulados de CI/CD.
+
+\section{RESULTADOS E DISCUSSÕES DA PESQUISA}
+A implementação demonstrou a eficácia do uso de agentes inteligentes baseados em LLMs atuando sobre o código da interface e do framework ARTeMIS, reduzindo as quebras em casos de mudança estrutural da interface de usuário.
+
+\section{CONSIDERAÇÕES FINAIS}
+A arquitetura baseada em multiagentes fornece um passo escalável para as automações de QA contemporâneas, isolando a verificação gramatical da execução lógica de STRIPS. A adoção de frameworks como o estruturado neste estudo viabiliza as promessas de entrega contínua diminuindo a dependência manual.
+
+\section*{REFERÊNCIAS}
+\addcontentsline{toc}{section}{REFERÊNCIAS}
+\begin{itemize}[label={--}]
+    \item BARR, E. T. et al. The Oracle Problem in Software Testing: A Survey. IEEE Transactions on Software Engineering, v. 41, n. 5, p. 507-525, maio 2015.
+    \item BRADSHAW, Malachi. An Economic and Strategic Assessment of Artificial Intelligence-Driven Test Automation for Reducing Software Development Costs and Improving Operational Efficiency in Modern IT Enterprises. [S. l.: s. n.], 2026.
+    \item CARVALHO, G. et al. ARTEMIS: Agent-based Rewriting and Test Case Management with Intelligent Supervision. In: SIMPÓSIO BRASILEIRO DE QUALIDADE DE SOFTWARE (SBQS), 2025, São José dos Campos. Anais [...]. São José dos Campos: SBC, 2025.
+    \item LI, K.-S.; YUAN, Y. Large Language Models as Test Case Generators: Performance Evaluation and Enhancement. arXiv, 20 abr. 2024.
+\end{itemize}
+
+\section*{APÊNDICES}
+\addcontentsline{toc}{section}{APÊNDICES}
+% Conteúdo adicional e documentação do framework.
+
+\end{document}
