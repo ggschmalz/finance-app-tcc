@@ -1,0 +1,24 @@
+name: Validate LaTeX Document Structure
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate-latex:
+    name: Validate LaTeX & Bibliography Files
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Verify LaTeX Source Integrity
+        run: |
+          test -f main.tex
+          test -f references.bib
+          grep -q "\\\\begin{document}" main.tex
+          grep -q "\\\\end{document}" main.tex
+          echo "LaTeX structure validated successfully!"
