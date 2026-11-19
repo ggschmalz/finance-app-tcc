@@ -980,7 +980,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 150.
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-59.
+58.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -988,56 +988,133 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [3] [4]
-Underfull \hbox (badness 1132) in paragraph at lines 209--210
+ [3] [4] [5]
+Underfull \hbox (badness 1132) in paragraph at lines 211--212
 []\T1/lmr/m/n/10.95 Esta in-ves-ti-ga-ção classifica-se como pes-quisa apli-cad
 a de abor-da-gem quali-
  []
 
-[5]
-Underfull \hbox (badness 1308) in paragraph at lines 221--222
+[6]
+Underfull \hbox (badness 1308) in paragraph at lines 223--224
 []\T1/lmtt/m/n/10.95 finance-self-healing-framework \T1/lmr/m/n/10.95 (19 \T1/l
 mr/m/it/10.95 com-mits\T1/lmr/m/n/10.95 ): or-ques-tra-dor mul-ti-a-gente
  []
 
 
-Underfull \hbox (badness 3460) in paragraph at lines 221--222
+Underfull \hbox (badness 3460) in paragraph at lines 223--224
 \T1/lmr/m/n/10.95 BDI, pro-ve-do-res de LLM ope-rando sob agen-tes es-pe-ci-a-l
 is-tas ite-ra-ti-vos
  []
 
+
+Underfull \hbox (badness 2042) in paragraph at lines 223--224
+\T1/lmr/m/it/10.95 ben-ch-mark \T1/lmr/m/n/10.95 ad-ver-sa-rial iné-dito em \T1
+/lmr/m/it/10.95 sand-box \T1/lmr/m/n/10.95 (\T1/lmtt/m/n/10.95 scenarios/unseen
+_failures_
+ []
+
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 230.
-[6] [7]
-Underfull \hbox (badness 10000) in paragraph at lines 256--257
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 232.
+[7] [8]
+Underfull \hbox (badness 10000) in paragraph at lines 258--259
 []\T1/lmr/bx/n/10.95 Controlador Exe-cu-tivo (\T1/lmtt/b/n/10.95 PlaywrightTest
 Runner\T1/lmr/bx/n/10.95 , \T1/lmtt/b/n/10.95 VerifierAgent \T1/lmr/bx/n/10.95 
 e
  []
 
 
-Underfull \hbox (badness 1308) in paragraph at lines 256--257
+Underfull \hbox (badness 1308) in paragraph at lines 258--259
 \T1/lmtt/b/n/10.95 GitManager\T1/lmr/bx/n/10.95 ): \T1/lmr/m/n/10.95 o exe-cu-t
 or in-te-rage di-re-ta-mente com o SUT via APIs do
  []
 
-[8]
-Underfull \hbox (badness 1430) in paragraph at lines 259--260
-\T1/lmtt/m/n/10.95 ProviderFactory\T1/lmr/m/n/10.95 , com-pa-tí-vel com cinco f
-a-mí-lias de pro-ve-do-res (\T1/lmtt/m/n/10.95 gemini\T1/lmr/m/n/10.95 , \T1/lm
-tt/m/n/10.95 openai\T1/lmr/m/n/10.95 ,
+[9]
+Underfull \hbox (badness 1158) in paragraph at lines 261--262
+\T1/lmtt/m/n/10.95 Factory\T1/lmr/m/n/10.95 , com-pa-tí-vel com cinco fa-mí-lia
+s de pro-ve-do-res (\T1/lmtt/m/n/10.95 gemini\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/1
+0.95 openai\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 claude/
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 261--262
+\T1/lmtt/m/n/10.95 confidence_score\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 actio
+n_required\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 specification_reference\T1/lmr
+/m/n/10.95 , \T1/lmtt/m/n/10.95 target_file\T1/lmr/m/n/10.95 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 261--262
+\T1/lmtt/m/n/10.95 broken_locator_or_assertion\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/
+10.95 root_cause_explanation\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 triage_repor
+t \T1/lmr/m/n/10.95 e
+ []
+
+
+Underfull \hbox (badness 3088) in paragraph at lines 261--262
+\T1/lmr/m/n/10.95 e \T1/lmtt/m/n/10.95 waitForTimeout\T1/lmr/m/n/10.95 ) e in-j
+e-ção ite-ra-tiva de \T1/lmtt/m/n/10.95 previous_attempt_error\T1/lmr/m/n/10.95
+ , re-tor-nando
  []
 
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 265.
-[9] [10] [11] [12] (artigo_cientifico.bbl (artigo_cientifico.brf)
+nput line 267.
+
+LaTeX Font Warning: Font shape `T1/lmtt/bx/it' in size <10.95> not available
+(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 279.
+
+[10]
+Underfull \hbox (badness 1048) in paragraph at lines 281--282
+\T1/lmr/m/n/10.95 or-ques-tra-dor exe-cuta a suíte E2E in-te-gral (33 tes-tes n
+os 7 ar-qui-vos via
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 286--287
+\T1/lmr/m/n/10.95 e-da-des ló-gi-cas, desenvolveu-se o ve-ri-fi-ca-dor for-mal 
+\T1/lmtt/m/n/10.95 tools/bdi_model_checker.py
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 288--289
+[]\T1/lmr/m/n/10.95 Todas as seis pro-pri-e-da-des de se-gu-rança e vi-va-ci-da
+de ava-li-a-das ob-ti-ve-ram
+ []
+
+
+Underfull \hbox (badness 3009) in paragraph at lines 288--289
+\T1/lmr/bx/n/10.95 0 vi-o-la-ções\T1/lmr/m/n/10.95 : (P1) $[]\OT1/lmr/m/n/10.95
+ ([] \OMS/lmsy/m/n/10.95 ) [] ^ :[]\OT1/lmr/m/n/10.95 )$ \T1/lmr/m/n/10.95 (in-
+va-ri-
+ []
+
+[11] [12] [13]
+Overfull \hbox (4.2523pt too wide) in paragraph at lines 379--379
+\T1/lmtt/m/n/9 obsolete-balance-card 
+ []
+
+
+Overfull \hbox (6.11157pt too wide) in paragraph at lines 379--379
+\T1/lmr/m/n/9 (\T1/lmtt/m/n/9 transactions.spec.ts\T1/lmr/m/n/9 )|  
+ []
+
+
+Overfull \hbox (4.2523pt too wide) in paragraph at lines 379--379
+\T1/lmtt/m/n/9 obsolete-balance-card 
+ []
+
+
+Overfull \hbox (6.11157pt too wide) in paragraph at lines 379--379
+\T1/lmr/m/n/9 (\T1/lmtt/m/n/9 transactions.spec.ts\T1/lmr/m/n/9 )|  
+ []
+
+[14] [15] [16] (artigo_cientifico.bbl (artigo_cientifico.brf)
 \tf@brf=\write4
 \openout4 = `artigo_cientifico.brf'.
 
 
 bibitemlist
-[13] [14]) [15] (artigo_cientifico.aux)
+[17]) [18] (artigo_cientifico.aux)
 Package rerunfilecheck Info: File `artigo_cientifico.brf' has not changed.
-(rerunfilecheck)             Checksum: 76C3005010FD07266E311E933C484625;3487.
+(rerunfilecheck)             Checksum: 1368BF5F6AEA33346D32635BC53406E6;4044.
  )
-Output written on artigo_cientifico.xdv (15 pages, 107584 bytes).
+Output written on artigo_cientifico.xdv (18 pages, 133836 bytes).
