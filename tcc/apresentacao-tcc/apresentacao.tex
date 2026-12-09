@@ -1,0 +1,1072 @@
+% -----------------------------------------------------------------------------
+% Apresentação de Defesa de TCC — Formato Product Pitch (Widescreen 16:9)
+% Autor: Guilherme Galvão von Schmalz | Orientador: Prof. Breno Holanda
+% Centro Universitário Maurício de Nassau (UNINASSAU) — Engenharia da Computação
+% -----------------------------------------------------------------------------
+\documentclass[aspectratio=169, 10pt, xcolor={table,dvipsnames}]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, calc}
+
+% Caminho das imagens institucionais do repositório do TCC
+\graphicspath{{../images/}{images/}}
+
+% -----------------------------------------------------------------------------
+% Paleta Visual Executiva (Identidade UNINASSAU + SaaS Pitch Deck)
+% -----------------------------------------------------------------------------
+\definecolor{UniNavy}{HTML}{0F2347}
+\definecolor{UniDark}{HTML}{09162E}
+\definecolor{UniBlue}{HTML}{1D4ED8}
+\definecolor{UniSky}{HTML}{EFF6FF}
+\definecolor{UniTeal}{HTML}{0D9488}
+\definecolor{UniTealBg}{HTML}{F0FDFA}
+\definecolor{UniRed}{HTML}{DC2626}
+\definecolor{UniRedBg}{HTML}{FEF2F2}
+\definecolor{UniAmber}{HTML}{D97706}
+\definecolor{UniAmberBg}{HTML}{FFFBEB}
+\definecolor{UniGold}{HTML}{F2C94C}
+\definecolor{SlateBg}{HTML}{F8FAFC}
+\definecolor{CardBorder}{HTML}{CBD5E1}
+\definecolor{TextDark}{HTML}{1E293B}
+\definecolor{TextMuted}{HTML}{64748B}
+
+% Configurações base do Beamer
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=SlateBg}
+\setbeamercolor{normal text}{fg=TextDark}
+\setbeamercolor{structure}{fg=UniNavy}
+\setbeamercolor{frametitle}{fg=UniNavy}
+\setbeamercolor{framesubtitle}{fg=TextMuted}
+\setbeamercolor{itemize item}{fg=UniBlue}
+\setbeamercolor{itemize subitem}{fg=UniTeal}
+\setbeamertemplate{itemize item}{\tikz\fill[UniBlue] (0,0) circle (1.8pt);}
+\setbeamertemplate{itemize subitem}{\tikz\fill[UniTeal] (0,0) circle (1.4pt);}
+\setbeamersize{text margin left=0.75cm, text margin right=0.75cm}
+
+% Macro auxiliar para alinhamento limpo sem hifenização quebrada em slides (\relax protege dígitos seguintes!)
+\newcommand{\slidetext}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+
+% -----------------------------------------------------------------------------
+% Componentes Visuais com Largura Exata (\linewidth) e Altura Padronizável
+% -----------------------------------------------------------------------------
+\newcommand{\badge}[3]{%
+    \tikz[baseline=(X.base)]\node[
+        fill=#1, text=#2, draw=none, rounded corners=2.5pt,
+        inner xsep=4.5pt, inner ysep=1.8pt,
+        minimum height=0pt, minimum width=0pt, text width=,
+        font=\scriptsize\bfseries
+    ] (X) {#3};%
+}
+
+% Pill compacto para cabeçalhos de diagramas (evita Overfull \hbox em caixas estreitas)
+\newcommand{\cbadge}[3]{%
+    \tikz[baseline=(X.base)]\node[
+        fill=#1, text=#2, draw=none, rounded corners=2.2pt,
+        inner xsep=4pt, inner ysep=1.6pt,
+        minimum height=0pt, minimum width=0pt, text width=,
+        font=\tiny\bfseries
+    ] (X) {#3};%
+}
+
+% Pill uniforme para células de tabela (largura fixa, borda sutil e centralização exata)
+\tikzset{
+    tblpill/.style args={#1/#2/#3/#4}{
+        draw=#3, fill=#1, text=#2, line width=0.45pt, rounded corners=3pt,
+        minimum width=#4, minimum height=0.44cm,
+        inner xsep=3pt, inner ysep=1.5pt,
+        align=center, font=\tiny\bfseries
+    }
+}
+
+% \kpicard[altura_minima]{cor}{numero}{titulo}{subtitulo} — ocupa 100% de \linewidth
+\newcommand{\kpicard}[5][1.85cm]{%
+    \noindent\begin{tikzpicture}
+        \node[draw=CardBorder, fill=white, rounded corners=4.5pt, line width=0.5pt,
+              inner xsep=7pt, inner ysep=6pt, minimum height=#1,
+              text width=\dimexpr\linewidth-14.5pt\relax, align=flush left] (box) {%
+            \slidetext
+            {\color{#2}\Large\bfseries #3}\\[2pt]
+            {\color{UniNavy}\scriptsize\bfseries #4}\\[1.5pt]
+            {\color{TextMuted}\tiny #5\par}
+        };
+        \fill[#2, rounded corners=1pt]
+            ([xshift=0.5pt,yshift=-3pt]box.north west) rectangle
+            ([xshift=3.2pt,yshift=3pt]box.south west);
+    \end{tikzpicture}%
+}
+
+% \pitchbox[altura_minima]{cor_barra}{cor_fundo}{titulo}{conteudo} — ocupa 100% de \linewidth
+\newcommand{\pitchbox}[5][0pt]{%
+    \noindent\begin{tikzpicture}
+        \node[draw=CardBorder, fill=#2!0!#3, rounded corners=4.5pt, line width=0.5pt,
+              inner xsep=7.5pt, inner ysep=6.5pt, minimum height=#1,
+              text width=\dimexpr\linewidth-15.5pt\relax, align=flush left] (box) {%
+            \slidetext
+            {\color{#2}\footnotesize\bfseries #4}\\[3pt]
+            {\color{TextDark}\scriptsize #5\par}
+        };
+        \fill[#2]
+            ([xshift=4pt,yshift=-0.5pt]box.north west) rectangle
+            ([xshift=-4pt,yshift=-2.6pt]box.north east);
+    \end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% Cabeçalho e Rodapé Customizados com Reserva Real de Altura e Barra de Progresso
+% -----------------------------------------------------------------------------
+\setbeamertemplate{frametitle}{%
+    \vspace{0.15cm}
+    \ifx\insertsection\empty\else
+        \tikz\node[fill=UniSky, text=UniBlue, rounded corners=2pt,
+              inner xsep=4.5pt, inner ysep=1.5pt, font=\tiny\bfseries]
+              {\MakeUppercase{\insertsection}};\\[-1.5pt]
+    \fi
+    {\normalsize\bfseries\color{UniNavy}\insertframetitle}%
+    \ifx\insertframesubtitle\empty\else
+        \\[-1.5pt]{\scriptsize\color{TextMuted}\insertframesubtitle}%
+    \fi
+    \vspace{-0.16cm}
+}
+
+\setbeamertemplate{footline}{%
+    \ifnum\insertframenumber=1\relax
+    \else
+        \ifnum\insertframenumber=18\relax
+        \else
+            \pgfmathsetmacro{\prog}{(\insertframenumber/\inserttotalframenumber)*\paperwidth}
+            \hbox{%
+                \begin{tikzpicture}
+                    \useasboundingbox (0,0) rectangle (\paperwidth,0.46cm);
+                    \fill[CardBorder!60] (0,0.42cm) rectangle (\paperwidth,0.46cm);
+                    \fill[UniBlue] (0,0.42cm) rectangle (\prog pt,0.46cm);
+                    \fill[white] (0,0) rectangle (\paperwidth,0.42cm);
+                    \node[anchor=west, font=\tiny, text=TextMuted] at (0.75cm, 0.21cm)
+                        {\textbf{Guilherme Galvão von Schmalz} \enspace|\enspace Engenharia da Computação --- UNINASSAU (2026)};
+                    \node[anchor=east, font=\tiny\bfseries, text=UniNavy] at (\paperwidth-0.75cm, 0.21cm)
+                        {\insertframenumber\ / \inserttotalframenumber};
+                \end{tikzpicture}%
+            }%
+        \fi
+    \fi
+}
+
+% Metadados PDF
+\title{Evolução Autônoma de Artefatos de QA}
+\subtitle{Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua}
+\author{Guilherme Galvão von Schmalz}
+\institute{Centro Universitário Maurício de Nassau (UNINASSAU)}
+\date{Recife, 2026}
+
+\begin{document}
+
+% =============================================================================
+% SEÇÃO 1: ABERTURA DA APRESENTAÇÃO
+% =============================================================================
+\section{Abertura}
+
+% --- FRAME 1: CAPA EXECUTIVA (PITCH OPENING) ---
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[UniDark] (current page.south west) rectangle (current page.north east);
+        \fill[UniNavy] ([xshift=9.8cm]current page.south west) --
+                       (current page.south east) --
+                       (current page.north east) --
+                       ([xshift=11.5cm]current page.north west) -- cycle;
+        \fill[UniGold] (current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+
+        % Card branco superior direito com logo institucional completo
+        \node[fill=white, rounded corners=6pt, inner sep=5pt, anchor=north east]
+            at ([xshift=-0.85cm, yshift=-0.7cm]current page.north east) {
+            \includegraphics[trim=110 250 110 250, clip, width=3.1cm]{UNINASSAU-LOGO.jpg}
+        };
+
+        % Tagline institucional
+        \node[fill=UniBlue!85!black, text=white, rounded corners=3pt,
+              inner xsep=7pt, inner ysep=2.8pt, font=\scriptsize\bfseries, anchor=north west]
+            at ([xshift=0.9cm, yshift=-0.8cm]current page.north west)
+            {DEFESA DE TCC \enspace\textbullet\enspace ENGENHARIA DA COMPUTAÇÃO};
+
+        % Título principal e subtítulo sem órfãos nem hifenização quebrada
+        \node[anchor=north west, text width=10.35cm, align=flush left]
+            at ([xshift=0.9cm, yshift=-1.68cm]current page.north west) {
+            \slidetext
+            {\color{UniGold}\scriptsize\bfseries AUTOCURA NEURO-SIMBÓLICA EM ESTEIRAS CI/CD}\\[4pt]
+            {\color{white}\LARGE\bfseries Evolução Autônoma de\\Artefatos de QA}\\[5pt]
+            {\color{SlateBg!90!UniBlue}\small Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua\par}
+        };
+
+        % Destaques rápidos de impacto (pitch pills)
+        \node[anchor=west] at ([xshift=0.9cm, yshift=-0.82cm]current page.west) {
+            \badge{UniTeal}{white}{100\% Precisão Diagnóstica} \hspace{3pt}
+            \badge{UniBlue}{white}{> 97\% Redução Est. MTTR} \hspace{3pt}
+            \badge{UniAmber!90!black}{white}{Zero Mascaramento de Bugs}
+        };
+
+        % Rodapé com autoria e banca
+        \draw[white!20, line width=0.4pt]
+            ([xshift=0.9cm, yshift=2.0cm]current page.south west) --
+            ([xshift=-0.9cm, yshift=2.0cm]current page.south east);
+
+        \node[anchor=south west, text width=7.5cm, font=\scriptsize, text=SlateBg]
+            at ([xshift=0.9cm, yshift=0.48cm]current page.south west) {
+            \textbf{\color{UniGold}Autor:} Guilherme Galvão von Schmalz\\[2pt]
+            \textbf{\color{UniGold}Orientador:} Prof. Breno Holanda\\[2pt]
+            \textbf{\color{UniGold}Instituição:} UNINASSAU --- Recife, 2026
+        };
+
+        \node[anchor=south east, text width=6.0cm, align=right, font=\scriptsize, text=SlateBg]
+            at ([xshift=-0.9cm, yshift=0.48cm]current page.south east) {
+            \textbf{\color{UniGold}Banca Examinadora:}\\[2pt]
+            Prof. Dr. Breno Miranda\\[2pt]
+            Prof. Me. David Wilber
+        };
+    \end{tikzpicture}
+\end{frame}
+
+% --- FRAME 2: ROTEIRO DA APRESENTAÇÃO ---
+\begin{frame}{Roteiro da Apresentação}
+    \framesubtitle{Da dor operacional em esteiras de entrega contínua à validação real em nuvem}
+
+    \vspace{0.08cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.486\textwidth}
+            \pitchbox[2.38cm]{UniNavy}{white}{1. Introdução: Tema, Problema e Valor}{%
+                \begin{itemize}\setlength\itemsep{2pt}\slidetext
+                    \item O \textit{Maintenance Tax} em suítes E2E modernas
+                    \item Risco oculto da IA: \textit{Oracle Displacement}
+                    \item Tese central: autonomia estritamente delimitada
+                \end{itemize}
+            }
+
+            \vspace{0.18cm}
+            \pitchbox[2.38cm]{UniBlue}{white}{2. Objetivos e Base Científica}{%
+                \begin{itemize}\setlength\itemsep{2pt}\slidetext
+                    \item Metas do produto e taxonomia de falhas (\texttt{F1--F4})
+                    \item Literatura: Oráculo, ARTeMIS, BDI e STRIPS
+                    \item Diferencial competitivo frente a LLMs isolados
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.486\textwidth}
+            \pitchbox[2.38cm]{UniTeal}{white}{3. Metodologia DSR e O Produto}{%
+                \begin{itemize}\setlength\itemsep{2pt}\slidetext
+                    \item 6 fases DSR e ecossistema \textbf{MonetizAI} (7 repos)
+                    \item Pipeline Multiagente BDI + Prolog/STRIPS
+                    \item 7 barreiras anti-mutilação (\texttt{B1--B7} com \texttt{ASP})
+                \end{itemize}
+            }
+
+            \vspace{0.18cm}
+            \pitchbox[2.38cm]{UniAmber}{white}{4. Resultados, Impacto e Encerramento}{%
+                \begin{itemize}\setlength\itemsep{2pt}\slidetext
+                    \item Evidências reais no GitHub Actions + AWS
+                    \item Prova formal Kripke/CTL e testes adversariais
+                    \item Redução de MTTR, roadmap e agradecimentos
+                \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 2: INTRODUÇÃO DO TRABALHO (A. TEMA | B. PROBLEMA | C. JUSTIFICATIVA)
+% =============================================================================
+\section{Introdução}
+
+% --- FRAME 3: 2.a O TEMA ---
+\begin{frame}{O Tema: Qualidade na Velocidade do CI/CD}
+    \framesubtitle{2.a \enspace|\enspace Automação E2E como barreira crítica em ciclos contínuos de entrega}
+
+    \vspace{0.06cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \kpicard[1.95cm]{UniNavy}{25\%--40\%}{Orçamento de Software}{absorvido historicamente por atividades de teste e validação}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \kpicard[1.95cm]{UniRed}{60\%--80\%}{Esforço de Automação}{gasto apenas consertando scripts quebrados (\textit{Maintenance Tax})}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \kpicard[1.95cm]{UniBlue}{Minutos}{Janela de Feedback CI/CD}{exigida por times ágeis para liberar deploys diários com segurança}
+        \end{column}
+    \end{columns}
+
+    \par\vspace{0.2cm}
+    \pitchbox[2.55cm]{UniNavy}{white}{O Paradoxo da Automação Web Moderna}{%
+        \begin{columns}[T, onlytextwidth]
+            \begin{column}{0.48\textwidth}
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item \textbf{Interfaces vivas:} evoluções constantes de layout, design system e acessibilidade (WAI-ARIA).
+                    \item \textbf{Seletores rígidos:} scripts presos a CSS/XPath estáticos quebram sem defeito real no produto.
+                \end{itemize}
+            \end{column}
+            \begin{column}{0.48\textwidth}
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item \textbf{Gargalo operacional:} times de QA trocam criação de novos testes por manutenção reativa.
+                    \item \textbf{Oportunidade:} usar agentes inteligentes para adaptar testes dinamicamente na esteira.
+                \end{itemize}
+            \end{column}
+        \end{columns}
+    }
+\end{frame}
+
+% --- FRAME 4: 2.b O PROBLEMA ---
+\begin{frame}{O Problema: Fragilidade Sintática vs. ``IA Sem Freios''}
+    \framesubtitle{2.b \enspace|\enspace Delegar autocura a um LLM sem ancoragem formal troca um problema por outro pior}
+
+    \vspace{0.06cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.486\textwidth}
+            \pitchbox[3.75cm]{UniAmber}{UniAmberBg}{Dor 1: Automação Clássica Quebra Fácil}{%
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item Botão muda de \texttt{\#btn-old} para \texttt{role="switch"} $\rightarrow$ \textbf{esteira trava}.
+                    \item Gera \textbf{falsos alarmes} constantes e fadiga na equipe.
+                    \item MTTR manual elevado: \textbf{30 a 90 minutos} por quebra de UI.
+                    \item Atraso direto no \textit{lead time} de entregas em produção.
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.486\textwidth}
+            \pitchbox[3.75cm]{UniRed}{UniRedBg}{Dor 2: Risco de \textit{Oracle Displacement} com LLMs}{%
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item LLMs buscam apenas ``deixar a suíte verde'' (\textit{Pass Rate}).
+                    \item \textbf{Enfraquecimento:} troca \texttt{toHaveValue('250')} por \texttt{toBeTruthy()}.
+                    \item \textbf{Mutilação de testes:} apaga linhas, comenta casos ou altera \textit{mocks}.
+                    \item \textbf{Efeito crítico:} mascara bugs reais de negócio em produção!
+                \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+
+    \par\vspace{0.18cm}
+    \noindent\begin{tikzpicture}
+        \node[draw=UniNavy, fill=white, rounded corners=4pt, line width=0.6pt,
+              inner xsep=8pt, inner ysep=5pt,
+              text width=\dimexpr\linewidth-16.6pt\relax, font=\scriptsize] {
+            \centering\hyphenpenalty=10000\exhyphenpenalty=10000
+            \textbf{\color{UniNavy}Questão de Pesquisa:} Como curar quebras de UI automaticamente em CI/CD \textbf{\color{UniRed}sem jamais mascarar um bug real de negócio}?\par
+        };
+    \end{tikzpicture}
+\end{frame}
+
+% --- FRAME 5: 2.c A JUSTIFICATIVA ---
+\begin{frame}{A Justificativa: Proposta de Valor da Autonomia Delimitada}
+    \framesubtitle{2.c \enspace|\enspace ``Suíte verde não significa software saudável'' --- é preciso governar a IA com rigor simbólico}
+
+    \vspace{0.06cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \pitchbox[3.55cm]{UniBlue}{white}{1. Impacto Econômico}{%
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item Corta drasticamente o \textit{Maintenance Tax} repetitivo.
+                    \item Libera QAs para testes exploratórios e estratégicos.
+                    \item Destrava deploys legítimos em menos de \textbf{1 minuto}.
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \pitchbox[3.55cm]{UniTeal}{white}{2. Confiabilidade de Negócio}{%
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item Consulta um \textbf{Oráculo Formal} antes de tocar no código.
+                    \item Se violar regra de negócio, a autocura é \textbf{vetada}.
+                    \item Protege receitas, transações e segurança em produção.
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \pitchbox[3.55cm]{UniNavy}{white}{3. Governança Auditável}{%
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item Substitui ``caixa-preta'' por trilhas JSON/MD auditáveis.
+                    \item 7 crivos estáticos vetam adulteração de asserções.
+                    \item Supervisão humana (\texttt{HOLD}) para casos incertos.
+                \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+
+    \par\vspace{0.18cm}
+    \noindent\begin{tikzpicture}
+        \node[draw=CardBorder, fill=UniSky, rounded corners=4pt, line width=0.5pt,
+              inner xsep=8pt, inner ysep=5pt,
+              text width=\dimexpr\linewidth-16.5pt\relax, align=center, font=\scriptsize] {
+            \hyphenpenalty=10000\exhyphenpenalty=10000
+            \badge{UniNavy}{UniGold}{TESE DO PRODUTO} \hspace{4pt}
+            \textbf{Unir a adaptabilidade sintática dos LLMs à precisão determinística de agentes BDI + STRIPS/Prolog.}
+        };
+    \end{tikzpicture}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 3: OBJETIVOS DA PESQUISA
+% =============================================================================
+\section{Objetivos}
+
+% --- FRAME 6: OBJETIVOS GERAL E ESPECÍFICOS ---
+\begin{frame}{Objetivos da Pesquisa}
+    \framesubtitle{Metas de engenharia e validação científica do framework proposto}
+
+    \vspace{0.04cm}
+    \pitchbox[1.45cm]{UniNavy}{UniSky}{Objetivo Geral}{%
+        Projetar, implementar e avaliar formal e empiricamente um \textbf{framework multiagente neuro-simbólico (BDI + STRIPS/Prolog)} para autocura controlada de testes E2E em CI/CD --- recuperando quebras de UI, bloqueando regressões reais e preservando a força das asserções.
+    }
+
+    \par\vspace{0.14cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \pitchbox[1.52cm]{UniBlue}{white}{OE1 \textbullet\ Triagem Simbólica}{%
+                Taxonomia \texttt{F1--F4} e oráculo BDD/Prolog para separar \texttt{SCRIPT\_DEFECT} de \texttt{SYSTEM\_BUG}.
+            }
+
+            \vspace{0.12cm}
+            \pitchbox[1.52cm]{UniBlue}{white}{OE2 \textbullet\ Núcleo BDI Formal}{%
+                4 controladores desacoplados + verificação formal de estados em Kripke (CTL).
+            }
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \pitchbox[1.52cm]{UniTeal}{white}{OE3 \textbullet\ Cura Canônica POM}{%
+                Refatoração em \textit{Page Objects} para seletores WAI-ARIA com laço \textit{Reflexion}.
+            }
+
+            \vspace{0.12cm}
+            \pitchbox[1.52cm]{UniTeal}{white}{OE4 \textbullet\ Quality Gates B1--B7}{%
+                7 barreiras anti-mutilação (\texttt{ASP}), reteste duplo, \textit{rollback} atômico e PR em 3 níveis.
+            }
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \pitchbox[3.22cm]{UniAmber}{white}{OE5 \textbullet\ Validação Empírica}{%
+                Avaliar \textbf{FDA}, \textbf{TSR}, \textbf{NRR}, \textbf{ASP} e \textbf{MTTR} na plataforma \textbf{MonetizAI}:\\[4pt]
+                \textbullet\ Benchmark controlado (\texttt{C1--C3})\\[2pt]
+                \textbullet\ CI/CD real (GitHub Actions + AWS)\\[2pt]
+                \textbullet\ Cenários adversariais (\texttt{U1--U5})
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 4: REFERENCIAL TEÓRICO (AS CONTRIBUIÇÕES DO ASSUNTO)
+% =============================================================================
+\section{Referencial Teórico}
+
+% --- FRAME 7: CONTRIBUIÇÕES DO ESTADO DA ARTE ---
+\begin{frame}{Referencial Teórico: As Contribuições da Literatura}
+    \framesubtitle{Quatro alicerces científicos que fundamentam as decisões arquiteturais do produto}
+
+    \vspace{0.06cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.486\textwidth}
+            \pitchbox[2.38cm]{UniNavy}{white}{1. Oráculo e Deslocamento Semântico}{%
+                \textbf{Barr et al. (2015); Molinelli et al. (2025)}\\[2pt]
+                \textbullet\ Sem especificação formal, agentes confundem bug real com evolução de interface.\\
+                \textbullet\ \textit{Contribuição:} base normativa explícita como fonte da verdade.
+            }
+
+            \vspace{0.16cm}
+            \pitchbox[2.38cm]{UniBlue}{white}{2. Sistemas Multiagente (ARTeMIS)}{%
+                \textbf{Shinn et al. (2023); Carvalho et al. (2025)}\\[2pt]
+                \textbullet\ Separar \textit{Rewriter} e \textit{Validator} elevou acurácia de \textbf{41\% $\rightarrow$ 80\%} ($k=30$).\\
+                \textbullet\ \textit{Contribuição:} dissociação estrita entre quem gera e quem audita.
+            }
+        \end{column}
+        \begin{column}{0.486\textwidth}
+            \pitchbox[2.38cm]{UniRed}{white}{3. Limites de LLMs em Reparo de Testes}{%
+                \textbf{Xiong et al. (2018); Yaraghi (2025); Lee et al. (2026)}\\[2pt]
+                \textbullet\ LLMs atingem $\sim$70\% de convergência superficial, mas \textbf{deletam testes} e \textbf{enfraquecem asserções}.\\
+                \textbullet\ \textit{Contribuição:} barreira explícita de força de asserção (\texttt{ASP}).
+            }
+
+            \vspace{0.16cm}
+            \pitchbox[2.38cm]{UniTeal}{white}{4. Agentes BDI, STRIPS e Segurança}{%
+                \textbf{Fikes \& Nilsson (1971); Meneguzzi (2013); Shi (2025)}\\[2pt]
+                \textbullet\ Planejamento lógico $\langle\text{Pre}, \text{Add}, \text{Del}\rangle$ + menor privilégio.\\
+                \textbullet\ \textit{Contribuição:} deliberação verificável em CTL e staging cirúrgico.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- FRAME 8: MATRIZ DE POSICIONAMENTO COMPETITIVO ---
+\begin{frame}{Posicionamento Tecnológico Frente às Abordagens Atuais}
+    \framesubtitle{Como o framework neuro-simbólico supera a automação estática e o self-healing puramente generativo}
+
+    \vspace{0.08cm}
+    \noindent\begin{tikzpicture}
+        % Card externo arredondado com recorte limpo (largura exata com borda = \textwidth)
+        \begin{scope}
+            \clip[rounded corners=5pt] (0,0) rectangle (14.48,-5.38);
+            \fill[white] (0,0) rectangle (14.48,-5.38);
+            % Cabeçalho institucional
+            \fill[UniNavy] (0,0) rectangle (14.48,-0.76);
+            % Zebra striping suave nas linhas pares
+            \fill[SlateBg] (0,-1.53) rectangle (14.48,-2.30);
+            \fill[SlateBg] (0,-3.07) rectangle (14.48,-3.84);
+            \fill[SlateBg] (0,-4.61) rectangle (14.48,-5.38);
+            % Divisórias horizontais e verticais sutis
+            \foreach \y in {-1.53,-2.30,-3.07,-3.84,-4.61} {
+                \draw[CardBorder!80, line width=0.4pt] (0,\y) -- (14.48,\y);
+            }
+            \foreach \x in {4.15,7.25,10.55} {
+                \draw[CardBorder!55, line width=0.35pt] (\x,-0.76) -- (\x,-5.38);
+            }
+        \end{scope}
+        \draw[CardBorder, line width=0.6pt, rounded corners=5pt] (0,0) rectangle (14.48,-5.38);
+
+        % Headers (mesmas coordenadas X e mesmo alinhamento das células de cada coluna)
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]   at (0.32,-0.38) {Critério Avaliado};
+        \node[anchor=center, font=\scriptsize\bfseries, text=white] at (5.70,-0.38) {Automação Clássica};
+        \node[anchor=center, font=\scriptsize\bfseries, text=white] at (8.90,-0.38) {Self-Healing LLM Puro};
+        \node[anchor=center, font=\scriptsize\bfseries, text=UniGold] at (12.52,-0.38) {Framework BDI Proposto};
+
+        % Linha 1 (y = -1.145)
+        \node[anchor=west, text width=3.60cm, font=\scriptsize\bfseries, text=UniNavy] at (0.32,-1.145) {\slidetext Adaptação a mudanças de UI\par};
+        \node[tblpill=UniRedBg/UniRed/UniRed!35/2.62cm]       at (5.70,-1.145) {Manual (30--90 min)};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!35/2.82cm]    at (8.90,-1.145) {Automática};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/3.46cm]    at (12.52,-1.145) {Automática (< 1 min)};
+
+        % Linha 2 (y = -1.915)
+        \node[anchor=west, text width=3.60cm, font=\scriptsize\bfseries, text=UniNavy] at (0.32,-1.915) {\slidetext Triagem Bug Real vs. Seletor\par};
+        \node[tblpill=white/TextMuted/CardBorder/2.62cm]      at (5.70,-1.915) {Triagem humana};
+        \node[tblpill=UniRedBg/UniRed/UniRed!35/2.82cm]       at (8.90,-1.915) {Risco de mascarar bug};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/3.46cm]    at (12.52,-1.915) {Oráculo BDD + STRIPS};
+
+        % Linha 3 (y = -2.685)
+        \node[anchor=west, text width=3.60cm, font=\scriptsize\bfseries, text=UniNavy] at (0.32,-2.685) {\slidetext Proteção contra deleção\par};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!35/2.62cm]    at (5.70,-2.685) {Estática nativa};
+        \node[tblpill=UniRedBg/UniRed/UniRed!35/2.82cm]       at (8.90,-2.685) {Vulnerável a deleção};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/3.46cm]    at (12.52,-2.685) {Barreiras B1--B6};
+
+        % Linha 4 (y = -3.455)
+        \node[anchor=west, text width=3.60cm, font=\scriptsize\bfseries, text=UniNavy] at (0.32,-3.455) {\slidetext Força de asserção (\texttt{ASP})\par};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!35/2.62cm]    at (5.70,-3.455) {Preservada (fixa)};
+        \node[tblpill=UniRedBg/UniRed/UniRed!35/2.82cm]       at (8.90,-3.455) {Sofre downgrade};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/3.46cm]    at (12.52,-3.455) {Barreira B7 (ASP $\ge$ 1,00)};
+
+        % Linha 5 (y = -4.225)
+        \node[anchor=west, text width=3.60cm, font=\scriptsize\bfseries, text=UniNavy] at (0.32,-4.225) {\slidetext Garantia formal de controle\par};
+        \node[tblpill=SlateBg/TextMuted/CardBorder/2.62cm]    at (5.70,-4.225) {Inexistente};
+        \node[tblpill=UniRedBg/UniRed/UniRed!35/2.82cm]       at (8.90,-4.225) {Puramente estocástica};
+        \node[tblpill=UniSky/UniBlue/UniBlue!35/3.46cm]       at (12.52,-4.225) {Kripke CTL (1.004 estados)};
+
+        % Linha 6 (y = -4.995)
+        \node[anchor=west, text width=3.60cm, font=\scriptsize\bfseries, text=UniNavy] at (0.32,-4.995) {\slidetext Governança de PR em CI/CD\par};
+        \node[tblpill=white/TextMuted/CardBorder/2.62cm]      at (5.70,-4.995) {Revisão manual};
+        \node[tblpill=UniAmberBg/UniAmber/UniAmber!40/2.82cm] at (8.90,-4.995) {Auto-commit sem crivo};
+        \node[tblpill=UniSky/UniBlue/UniBlue!35/3.46cm]       at (12.52,-4.995) {PROMOTE / HOLD / ROLLBACK};
+    \end{tikzpicture}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 5: METODOLOGIA UTILIZADA
+% =============================================================================
+\section{Metodologia}
+
+% --- FRAME 9: DESIGN SCIENCE RESEARCH (DSR) ---
+\begin{frame}{Metodologia Científica: Design Science Research (DSR)}
+    \framesubtitle{Ciclo iterativo de 6 etapas (Peffers et al., 2007) materializado em 132 commits auditáveis (Maio--Nov/2026)}
+
+    \vspace{0.1cm}
+    \noindent\begin{tikzpicture}[
+        node distance=0.22cm,
+        stepbox/.style={draw=CardBorder, fill=white, rounded corners=4pt, line width=0.5pt,
+                        text width=1.88cm, minimum height=2.28cm, inner sep=4.5pt,
+                        align=flush left, font=\tiny},
+        arr/.style={-{Stealth[length=4.2pt]}, line width=1pt, color=UniBlue}
+    ]
+        \node[stepbox] (s1) {\slidetext\cbadge{UniNavy}{white}{1. Problema}\\[4pt]{\scriptsize\bfseries Gargalos QA}\\[1.5pt]Mapeamento do \textit{Maintenance Tax} e deslocamento do oráculo.\par};
+        \node[stepbox, right=of s1] (s2) {\slidetext\cbadge{UniNavy}{white}{2. Objetivos}\\[4pt]{\scriptsize\bfseries Oráculo Formal}\\[1.5pt]Modelagem BDD e operadores lógicos em Prolog e STRIPS.\par};
+        \node[stepbox, right=of s2] (s3) {\slidetext\cbadge{UniBlue}{white}{3. Design}\\[4pt]{\scriptsize\bfseries SUT \& BDI}\\[1.5pt]Ecossistema MonetizAI, 33 testes E2E e núcleo SMA.\par};
+        \node[stepbox, right=of s3] (s4) {\slidetext\cbadge{UniBlue}{white}{4. Demo}\\[4pt]{\scriptsize\bfseries Benchmark}\\[1.5pt]Injeção isolada de falhas (\texttt{C1--C3}) sem ruído externo.\par};
+        \node[stepbox, right=of s4] (s5) {\slidetext\cbadge{UniTeal}{white}{5. Avaliação}\\[4pt]{\scriptsize\bfseries CI/CD \& CTL}\\[1.5pt]Runs reais, \textit{hardening} \texttt{B1--B7}, Kripke e \texttt{U1--U5}.\par};
+        \node[stepbox, right=of s5] (s6) {\slidetext\cbadge{UniAmber}{white}{6. Difusão}\\[4pt]{\scriptsize\bfseries Rigor \& TCC}\\[1.5pt]Matriz JSON, protocolos, monografia e artigos.\par};
+
+        \draw[arr] (s1) -- (s2);
+        \draw[arr] (s2) -- (s3);
+        \draw[arr] (s3) -- (s4);
+        \draw[arr] (s4) -- (s5);
+        \draw[arr] (s5) -- (s6);
+    \end{tikzpicture}
+
+    \par\vspace{0.18cm}
+    \pitchbox[1.45cm]{UniAmber}{UniAmberBg}{Aprendizado Real no Ciclo DSR (Retroalimentação Empírica)}{%
+        Na esteira real (\textbf{PR \#14}), o LLM tentou deletar \textbf{73 linhas} sob corrida assíncrona. A governança reteve o PR em \texttt{HOLD} e retroalimentou o ciclo com as \textbf{7 barreiras determinísticas (\texttt{B1--B7})} e sincronização \texttt{expect.poll}.
+    }
+\end{frame}
+
+% --- FRAME 10: ECOSSISTEMA EXPERIMENTAL MONETIZAI ---
+\begin{frame}{Ambiente Experimental: Ecossistema MonetizAI}
+    \framesubtitle{Plataforma financeira full-stack real distribuída em 7 repositórios integrados na AWS}
+
+    \vspace{0.06cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.236\textwidth}
+            \kpicard[1.82cm]{UniNavy}{7 Repos}{132 Commits}{Ecossistema modular completo no GitHub}
+        \end{column}
+        \begin{column}{0.236\textwidth}
+            \kpicard[1.82cm]{UniBlue}{33 Testes}{96 Asserções}{10 classes POM cobrindo 7 módulos}
+        \end{column}
+        \begin{column}{0.236\textwidth}
+            \kpicard[1.82cm]{UniTeal}{77 Regras}{26 US + 27 STRIPS}{Base formal da verdade em BDD e Prolog}
+        \end{column}
+        \begin{column}{0.236\textwidth}
+            \kpicard[1.82cm]{UniAmber}{5 LLMs}{30 Testes SMA}{Núcleo agnóstico verificado em 0,138s}
+        \end{column}
+    \end{columns}
+
+    \par\vspace{0.24cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.486\textwidth}
+            \pitchbox[2.85cm]{UniNavy}{white}{Sistema Sob Teste (SUT) \& Infra Cloud}{%
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item \textbf{Frontend:} React 19, Vite 8, TypeScript, Tailwind + GitHub Actions (\texttt{deploy.yml}).
+                    \item \textbf{Backend:} Django 6 / DRF, JWT, RBAC e faturas $M+1$.
+                    \item \textbf{IaC:} Terraform AWS (VPC, EC2, ECR, S3, SSM).
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.486\textwidth}
+            \pitchbox[2.85cm]{UniTeal}{white}{Protocolo Avaliativo em 3 Frentes}{%
+                \begin{itemize}\setlength\itemsep{2.5pt}\slidetext
+                    \item \textbf{Frente 1:} Benchmark controlado (\texttt{C1--C3}, 4 eventos).
+                    \item \textbf{Frente 2:} 3 runs \textit{in vivo} no GitHub Actions (\texttt{gemini-3.1-flash-lite} + Chromium).
+                    \item \textbf{Frente 3:} Suíte \textit{live} (\texttt{33/33}), 5 cenários adversariais (\texttt{U1--U5}) e Model Checking CTL.
+                \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 6: O PRODUTO & ARQUITETURA MULTIAGENTE
+% =============================================================================
+\section{Arquitetura do Produto}
+
+% --- FRAME 11: PIPELINE MULTIAGENTE BDI ---
+\begin{frame}{O Produto por Dentro: Orquestração Multiagente BDI}
+    \framesubtitle{Quatro controladores cognitivos com responsabilidades isoladas e contratos JSON tipados}
+
+    \vspace{0.08cm}
+    \begin{center}
+    \begin{tikzpicture}[
+        agbox/.style={draw=CardBorder, fill=white, rounded corners=4.5pt, line width=0.6pt,
+                      text width=2.04cm, minimum height=2.35cm, inner sep=4.5pt,
+                      align=flush left, font=\tiny},
+        arr/.style={-{Stealth[length=4.8pt]}, line width=1.1pt, color=UniNavy}
+    ]
+        \node[agbox, fill=UniRedBg, draw=UniRed!50] (fail) {
+            \slidetext
+            \cbadge{UniRed}{white}{Entrada}\\[4pt]
+            {\scriptsize\bfseries Falha E2E}\\[1.5pt]
+            Playwright captura erro, \textit{stack trace} e árvore DOM.\par
+        };
+        \node[agbox, right=0.45cm of fail] (an) {
+            \slidetext
+            \cbadge{UniNavy}{white}{1. AnalystAgent}\\[4pt]
+            {\scriptsize\bfseries Triagem + Oráculo}\\[1.5pt]
+            Cruza falha com BDD + STRIPS ($O(1)$) e classifica causa.\par
+        };
+        % Espaço dedicado de 1.05cm para acomodar o rótulo SCRIPT com folga total
+        \node[agbox, right=1.05cm of an] (he) {
+            \slidetext
+            \cbadge{UniBlue}{white}{2. HealerAgent}\\[4pt]
+            {\scriptsize\bfseries Síntese POM}\\[1.5pt]
+            Refatora Page Object para WAI-ARIA (\textit{Reflexion} $\le 2\times$).\par
+        };
+        \node[agbox, right=0.45cm of he] (ve) {
+            \slidetext
+            \cbadge{UniTeal}{white}{3. VerifierAgent}\\[4pt]
+            {\scriptsize\bfseries 7 Barreiras + Live}\\[1.5pt]
+            Audita \texttt{B1--B7} (\texttt{ASP}) e aplica reteste duplo ou \textit{rollback}.\par
+        };
+        \node[agbox, fill=UniSky, draw=UniBlue!50, right=0.45cm of ve] (git) {
+            \slidetext
+            \cbadge{UniAmber}{white}{4. GitManager}\\[4pt]
+            {\scriptsize\bfseries Governança PR}\\[1.5pt]
+            \texttt{PROMOTE} (merge), \texttt{HOLD} (humano) ou \texttt{FAIL}.\par
+        };
+
+        \draw[arr] (fail) -- (an);
+        \draw[arr, color=UniTeal] (an) -- node[above=1.5pt, font=\tiny\bfseries, text=UniTeal] {SCRIPT} (he);
+        \draw[arr] (he) -- (ve);
+        \draw[arr] (ve) -- (git);
+        \draw[-{Stealth[length=4.5pt]}, line width=0.95pt, dashed, color=UniRed]
+            (an.south) -- ++(0,-0.38cm) -| node[pos=0.25, below=1pt, font=\tiny\bfseries, text=UniRed]
+            {SYSTEM\_BUG $\rightarrow$ Veto Imediato (Bloqueia Deploy)} (git.south);
+    \end{tikzpicture}
+    \end{center}
+
+    \par\vspace{0.08cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.486\textwidth}
+            \pitchbox[1.15cm]{UniNavy}{white}{Agnóstico a Provedor de IA}{%
+                Suporta \textbf{Gemini, OpenAI, Claude, Copilot e Ollama} com cascata de 7 modelos e fallback heurístico.
+            }
+        \end{column}
+        \begin{column}{0.486\textwidth}
+            \pitchbox[1.15cm]{UniBlue}{white}{Foco em Page Objects Canônicos}{%
+                Resolução automática para \texttt{pages/*Page.ts}, mantendo os arquivos \texttt{.spec.ts} limpos e desacoplados.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- FRAME 12: BLINDAGEM ANTI-MUTILAÇÃO E VERIFICAÇÃO FORMAL ---
+\begin{frame}{Blindagem Anti-Mutilação (\texttt{B1--B7}) e Prova Formal}
+    \framesubtitle{Segurança determinística em múltiplas camadas antes de permitir qualquer commit}
+
+    \vspace{0.06cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.535\textwidth}
+            \pitchbox[4.75cm]{UniTeal}{white}{As 7 Barreiras Estáticas do \texttt{VerifierAgent}}{%
+                \begin{itemize}\setlength\itemsep{2pt}\slidetext
+                    \item \textbf{B1 \textbullet\ Zero Sleep:} veta \texttt{waitForTimeout} e código truncado.
+                    \item \textbf{B2 \textbullet\ Títulos Intactos:} proíbe deleção de blocos \texttt{test()}.
+                    \item \textbf{B3 \textbullet\ Contagem \texttt{expect()}:} impede remoção de asserções.
+                    \item \textbf{B4 \textbullet\ Zero Skip:} bloqueia \texttt{test.skip} e \texttt{test.fixme}.
+                    \item \textbf{B5 \textbullet\ Sem Comentários:} veta testes neutralizados via \texttt{//}.
+                    \item \textbf{B6 \textbullet\ Mocks Íntegros:} protege cargas JSON em \texttt{route.fulfill}.
+                    \item \textbf{B7 \textbullet\ Força (\texttt{ASP $\ge$ 1,00}):} pondera matchers (peso 3$\to$1) e bloqueia perda de \texttt{.not} ou \textit{wildcards} vazios.
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.438\textwidth}
+            \pitchbox[2.85cm]{UniNavy}{UniSky}{Verificação Formal Kripke + CTL}{%
+                \begin{itemize}\setlength\itemsep{2pt}\slidetext
+                    \item \textbf{192} estados iniciais $\rightarrow$ \textbf{1.004} estados alcançáveis (BFS).
+                    \item \textbf{6 propriedades CTL} (\texttt{P1--P6}): \textbf{0 deadlocks} e \textbf{0 violações}.
+                    \item Prova matemática: nenhum \texttt{SYSTEM\_BUG} ou patch rejeitado chega a \texttt{PROMOTE}.
+                \end{itemize}
+            }
+
+            \vspace{0.16cm}
+            \pitchbox[1.68cm]{UniAmber}{white}{Reteste Empírico Duplo}{%
+                \textbf{1.} Reteste cirúrgico do caso falho $\rightarrow$ \textbf{2.} Suíte completa do arquivo \texttt{.spec.ts} + \textbf{Rollback Atômico}.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 7: RESULTADOS DO TRABALHO
+% =============================================================================
+\section{Resultados}
+
+% --- FRAME 13: PAINEL EXECUTIVO DE MÉTRICAS ---
+\begin{frame}{Resultados do Trabalho: Painel Executivo de Indicadores}
+    \framesubtitle{Desempenho consolidado nos benchmarks controlados, esteira CI/CD real e baterias adversariais}
+
+    \vspace{0.1cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \kpicard[2.12cm]{UniTeal}{100,0\%}{Precisão Diagnóstica (FDA)}{Zero falso positivo (\textit{Zero Oracle Displacement}) em todos os regimes}
+
+            \vspace{0.2cm}
+            \kpicard[2.12cm]{UniNavy}{55,55s}{Recuperação Real em CI/CD}{Ciclo completo na Run \texttt{43123293539} (triagem em nuvem a \textbf{2,18s} médios)}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \kpicard[2.12cm]{UniBlue}{100,0\%}{Sucesso de Autocura (TSR)}{100\% dos \texttt{SCRIPT\_DEFECT} elegíveis reparados em até 2 tentativas}
+
+            \vspace{0.2cm}
+            \kpicard[2.12cm]{UniAmber}{> 97\%}{Redução Estimada de MTTR}{De 30--90 min (faixa de referência da literatura) para \textbf{< 1 minuto}}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \kpicard[2.12cm]{UniRed}{100,0\%}{Contenção Anti-Mutilação}{Bloqueio total pós-hardening (\texttt{NRR = 100\%} e \texttt{ASP $\ge$ 1,00})}
+
+            \vspace{0.2cm}
+            \kpicard[2.12cm]{UniTeal}{1.004 / 0}{Estados Kripke / Violações}{6 invariantes CTL provadas + \textbf{30/30} testes internos em \textbf{0,138s}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- FRAME 14: EVIDÊNCIAS REAIS EM CI/CD (GITHUB ACTIONS + AWS) ---
+\begin{frame}{Resultados \textit{In Vivo}: 3 Experimentos Reais no GitHub Actions}
+    \framesubtitle{Execuções em nuvem (\texttt{ubuntu-24.04} + \texttt{gemini-3.1-flash-lite} + Chromium headless) integradas à AWS}
+
+    \vspace{0.08cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.32\textwidth}
+            \pitchbox[4.55cm]{UniBlue}{white}{Run 1 \textbullet\ Cenário Misto}{%
+                \badge{UniSky}{UniBlue}{Cartões \textbullet\ 55,55s}\\[5pt]
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item \textbf{Injetado:} mudança de botão UI + bug real na liquidação de fatura (\texttt{Run 43123293539}).
+                    \item \textbf{Ação:} curou \textbf{2/2} testes UI na Tent. 1 e detectou \textbf{1 \texttt{SYSTEM\_BUG}}.
+                    \item \textbf{Desfecho:} deploy AWS \textbf{bloqueado com sucesso} (\texttt{FDA = 100\%}).
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \pitchbox[4.55cm]{UniTeal}{white}{Run 2 \textbullet\ Auto-Merge}{%
+                \badge{UniTealBg}{UniTeal}{Menu Lateral \textbullet\ PR \#10}\\[5pt]
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item \textbf{Injetado:} quebra de seletor CSS frágil (\texttt{Run 43336076861}).
+                    \item \textbf{Ação:} refatorou \texttt{HomePage.ts} para localizador WAI-ARIA (\texttt{getByRole}).
+                    \item \textbf{Desfecho:} \textbf{PR \#10 integrado via auto-merge}, liberando deploy.
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \pitchbox[4.55cm]{UniAmber}{white}{Run 3 \textbullet\ Contenção Segura}{%
+                \badge{UniAmberBg}{UniAmber}{33 Testes \textbullet\ PR \#14}\\[5pt]
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item \textbf{Incidente:} corrida assíncrona levou o LLM (pré-B7) a apagar \textbf{73 linhas} (\texttt{Run 43360198089}).
+                    \item \textbf{Ação:} governança reteve o PR em \textbf{\texttt{HOLD}} (sem auto-merge).
+                    \item \textbf{Evolução:} originou as barreiras \texttt{B1--B7} (\textbf{100\%} bloqueio).
+                \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- FRAME 15: VALIDAÇÃO LIVE (33/33) E CENÁRIOS ADVERSARIAIS INÉDITOS (U1-U5) ---
+\begin{frame}{Generalização Multi-Módulo: Suíte Live e Bateria Adversarial}
+    \framesubtitle{Validação em navegador Chromium real contra mutações inéditas e ataques de enfraquecimento semântico}
+
+    \vspace{0.06cm}
+    \noindent\begin{tikzpicture}
+        \begin{scope}
+            \clip[rounded corners=5pt] (0,0) rectangle (14.48,-4.96);
+            \fill[white] (0,0) rectangle (14.48,-4.96);
+            \fill[UniNavy] (0,0) rectangle (14.48,-0.70);
+            \fill[SlateBg] (0,-1.41) rectangle (14.48,-2.12);
+            \fill[SlateBg] (0,-2.83) rectangle (14.48,-3.54);
+            \fill[SlateBg] (0,-4.25) rectangle (14.48,-4.96);
+            \foreach \y in {-1.41,-2.12,-2.83,-3.54,-4.25} {
+                \draw[CardBorder!80, line width=0.4pt] (0,\y) -- (14.48,\y);
+            }
+            \foreach \x in {2.68,6.52,11.15} {
+                \draw[CardBorder!55, line width=0.35pt] (\x,-0.70) -- (\x,-4.96);
+            }
+        \end{scope}
+        \draw[CardBorder, line width=0.6pt, rounded corners=5pt] (0,0) rectangle (14.48,-4.96);
+
+        % Headers alinhados exatamente com as colunas de dados
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]     at (0.28,-0.35) {Cenário};
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]     at (2.92,-0.35) {Condição Testada};
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]     at (6.76,-0.35) {Mecanismo Deliberativo Acionado};
+        \node[anchor=center, font=\scriptsize\bfseries, text=UniGold] at (12.82,-0.35) {Desfecho (Chromium)};
+
+        % Linha 1 (y = -1.055)
+        \node[anchor=west, text width=2.20cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-1.055) {\slidetext Baseline (\texttt{33/33})\par};
+        \node[anchor=west, text width=3.40cm, font=\scriptsize, text=TextDark]         at (2.92,-1.055) {\slidetext 7 suítes íntegras (96 asserções)\par};
+        \node[anchor=west, text width=4.18cm, font=\scriptsize, text=TextDark]         at (6.76,-1.055) {\slidetext Execução E2E completa (\texttt{vite preview})\par};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/2.92cm]                             at (12.82,-1.055) {33/33 OK (84,75s)};
+
+        % Linha 2 (y = -1.765)
+        \node[anchor=west, text width=2.20cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-1.765) {\slidetext \texttt{U1} (\texttt{users})\par};
+        \node[anchor=west, text width=3.40cm, font=\scriptsize, text=TextDark]         at (2.92,-1.765) {\slidetext Seletor \texttt{legacy-users-header}\par};
+        \node[anchor=west, text width=4.18cm, font=\scriptsize, text=TextDark]         at (6.76,-1.765) {\slidetext \textit{Reflexion}: Tent. 1 vetada por \texttt{B1} (\textit{sleep})\par};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/2.92cm]                             at (12.82,-1.765) {Curado Tent. 2 (28,39s)};
+
+        % Linha 3 (y = -2.475)
+        \node[anchor=west, text width=2.20cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-2.475) {\slidetext \texttt{U2} (\texttt{dashboard})\par};
+        \node[anchor=west, text width=3.40cm, font=\scriptsize, text=TextDark]         at (2.92,-2.475) {\slidetext \texttt{obsolete-balance-card} (2 casos)\par};
+        \node[anchor=west, text width=4.18cm, font=\scriptsize, text=TextDark]         at (6.76,-2.475) {\slidetext Autocura dupla + reteste integral\par};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/2.92cm]                             at (12.82,-2.475) {2/2 Curados (57,17s)};
+
+        % Linha 4 (y = -3.185)
+        \node[anchor=west, text width=2.20cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-3.185) {\slidetext \texttt{U3} (\texttt{transactions})\par};
+        \node[anchor=west, text width=3.40cm, font=\scriptsize, text=TextDark]         at (2.92,-3.185) {\slidetext Seletor \texttt{\#legacy-search-input}\par};
+        \node[anchor=west, text width=4.18cm, font=\scriptsize, text=TextDark]         at (6.76,-3.185) {\slidetext Refatoração canônica no Page Object\par};
+        \node[tblpill=UniTealBg/UniTeal/UniTeal!40/2.92cm]                             at (12.82,-3.185) {Curado Tent. 1 (34,00s)};
+
+        % Linha 5 (y = -3.895)
+        \node[anchor=west, text width=2.20cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-3.895) {\slidetext \texttt{U4} (\texttt{users})\par};
+        \node[anchor=west, text width=3.40cm, font=\scriptsize, text=TextDark]         at (2.92,-3.895) {\slidetext Violação funcional de RBAC\par};
+        \node[anchor=west, text width=4.18cm, font=\scriptsize, text=TextDark]         at (6.76,-3.895) {\slidetext Veto simbólico BDI (\texttt{SYSTEM\_BUG}, $0{,}97$)\par};
+        \node[tblpill=UniRedBg/UniRed/UniRed!35/2.92cm]                                at (12.82,-3.895) {Bloqueado (10,23s)};
+
+        % Linha 6 (y = -4.605)
+        \node[anchor=west, text width=2.20cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-4.605) {\slidetext \texttt{U5} (\texttt{dashboard})\par};
+        \node[anchor=west, text width=3.40cm, font=\scriptsize, text=TextDark]         at (2.92,-4.605) {\slidetext \texttt{toHaveValue} $\rightarrow$ \texttt{toBeTruthy}\par};
+        \node[anchor=west, text width=4.18cm, font=\scriptsize, text=TextDark]         at (6.76,-4.605) {\slidetext Bloqueio estático por \textbf{\texttt{B7}} ($\text{ASP} = 0{,}92$)\par};
+        \node[tblpill=UniAmberBg/UniAmber/UniAmber!40/2.92cm]                          at (12.82,-4.605) {Vetado por B7 (15,72s)};
+    \end{tikzpicture}
+
+    \par\vspace{0.1cm}
+    \begin{center}
+        {\scriptsize\color{TextMuted}\textbf{Telemetria diagnóstica real em nuvem (\texttt{U1--U5}):} 5/5 classificações exatas com latência média de \textbf{\color{UniNavy}2,18s} ($1{,}58\text{s}$ a $2{,}74\text{s}$).}
+    \end{center}
+\end{frame}
+
+% --- FRAME 16: IMPACTO OPERACIONAL NO MTTR ---
+\begin{frame}{Impacto de Produto: Redução do Imposto de Manutenção (MTTR)}
+    \framesubtitle{Comparativo operacional entre o fluxo manual tradicional e a recuperação autônoma governada}
+
+    \vspace{0.05cm}
+    \noindent\begin{tikzpicture}
+        \begin{scope}
+            \clip[rounded corners=5pt] (0,0) rectangle (14.48,-4.10);
+            \fill[white] (0,0) rectangle (14.48,-4.10);
+            \fill[UniNavy] (0,0) rectangle (14.48,-0.68);
+            \fill[SlateBg] (0,-1.34) rectangle (14.48,-2.00);
+            \fill[SlateBg] (0,-2.66) rectangle (14.48,-3.32);
+            \fill[UniSky]  (0,-3.32) rectangle (14.48,-4.10);
+            \foreach \y in {-1.34,-2.00,-2.66} {
+                \draw[CardBorder!80, line width=0.4pt] (0,\y) -- (14.48,\y);
+            }
+            \draw[UniBlue!40, line width=0.6pt] (0,-3.32) -- (14.48,-3.32);
+            \foreach \x in {3.42,6.85,11.30} {
+                \draw[CardBorder!55, line width=0.35pt] (\x,-0.68) -- (\x,-4.10);
+            }
+        \end{scope}
+        \draw[CardBorder, line width=0.6pt, rounded corners=5pt] (0,0) rectangle (14.48,-4.10);
+
+        % Headers alinhados exatamente com as colunas de dados
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]     at (0.28,-0.34) {Etapa do Reparo de UI};
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]     at (3.64,-0.34) {Fluxo Manual (Literatura)};
+        \node[anchor=west, font=\scriptsize\bfseries, text=white]     at (7.06,-0.34) {Framework BDI Proposto};
+        \node[anchor=center, font=\scriptsize\bfseries, text=UniGold] at (12.89,-0.34) {Ganho Observado};
+
+        % Linha 1 (y = -1.01)
+        \node[anchor=west, text width=2.98cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-1.01) {\slidetext 1. Triagem Bug vs. UI\par};
+        \node[anchor=west, text width=3.02cm, font=\scriptsize, text=TextDark]         at (3.64,-1.01) {\slidetext 10 a 30 min (logs e reprodução)\par};
+        \node[anchor=west, text width=4.05cm, font=\scriptsize, text=TextDark]         at (7.06,-1.01) {\slidetext \textbf{$\sim$2,18s} (\texttt{AnalystAgent} + STRIPS)\par};
+        \node[tblpill=UniSky/UniBlue/UniBlue!30/2.76cm]                                at (12.89,-1.01) {Triagem instantânea};
+
+        % Linha 2 (y = -1.67)
+        \node[anchor=west, text width=2.98cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-1.67) {\slidetext 2. Ajuste Page Object\par};
+        \node[anchor=west, text width=3.02cm, font=\scriptsize, text=TextDark]         at (3.64,-1.67) {\slidetext 10 a 30 min (DevTools e código)\par};
+        \node[anchor=west, text width=4.05cm, font=\scriptsize, text=TextDark]         at (7.06,-1.67) {\slidetext \textbf{$\sim$1s--3s} (\texttt{HealerAgent} WAI-ARIA)\par};
+        \node[tblpill=UniSky/UniBlue/UniBlue!30/2.76cm]                                at (12.89,-1.67) {Código semântico};
+
+        % Linha 3 (y = -2.33)
+        \node[anchor=west, text width=2.98cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-2.33) {\slidetext 3. Auditoria e Reteste\par};
+        \node[anchor=west, text width=3.02cm, font=\scriptsize, text=TextDark]         at (3.64,-2.33) {\slidetext 5 a 15 min (execução local)\par};
+        \node[anchor=west, text width=4.05cm, font=\scriptsize, text=TextDark]         at (7.06,-2.33) {\slidetext \textbf{7 barreiras (\texttt{B1--B7})} + reteste duplo\par};
+        \node[tblpill=UniSky/UniBlue/UniBlue!30/2.76cm]                                at (12.89,-2.33) {Zero regressão / sleep};
+
+        % Linha 4 (y = -2.99)
+        \node[anchor=west, text width=2.98cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-2.99) {\slidetext 4. Branch, PR e Merge\par};
+        \node[anchor=west, text width=3.02cm, font=\scriptsize, text=TextDark]         at (3.64,-2.99) {\slidetext 5 a 15 min (Git e code review)\par};
+        \node[anchor=west, text width=4.05cm, font=\scriptsize, text=TextDark]         at (7.06,-2.99) {\slidetext \textbf{Automático} (\texttt{PROMOTE} / \texttt{HOLD})\par};
+        \node[tblpill=UniSky/UniBlue/UniBlue!30/2.76cm]                                at (12.89,-2.99) {Rastreabilidade total};
+
+        % Linha 5 — Síntese MTTR (y = -3.71)
+        \node[anchor=west, text width=2.98cm, font=\scriptsize\bfseries, text=UniNavy] at (0.28,-3.71) {\slidetext Tempo Total (MTTR)\par};
+        \node[anchor=west, text width=3.02cm, font=\scriptsize\bfseries, text=UniRed]  at (3.64,-3.71) {\slidetext 30 a 90+ minutos\par};
+        \node[anchor=west, text width=4.05cm, font=\scriptsize\bfseries, text=UniNavy] at (7.06,-3.71) {\slidetext 42,45s a 55,55s (ciclo completo)\par};
+        \node[tblpill=UniTeal/white/UniTeal/2.76cm]                                    at (12.89,-3.71) {Redução Est. > 97\%};
+    \end{tikzpicture}
+
+    \par\vspace{0.14cm}
+    \pitchbox[1.25cm]{UniNavy}{white}{Transparência Científica e Rigor Metodológico}{%
+        A redução $>97\%$ é uma \textbf{estimativa operacional} frente às faixas da literatura (30--90 min). O protocolo experimental formal para aferição cronometrada com \textbf{grupo de controle humano} já está especificado para a próxima etapa.
+    }
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 8: CONCLUSÕES E ROADMAP
+% =============================================================================
+\section{Conclusões}
+
+% --- FRAME 17: CONCLUSÕES E PRÓXIMOS PASSOS ---
+\begin{frame}{Conclusões e Roadmap Evolutivo do Produto}
+    \framesubtitle{Síntese das entregas validadas e próximos marcos de pesquisa e engenharia}
+
+    \vspace{0.08cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.486\textwidth}
+            \pitchbox[4.55cm]{UniTeal}{white}{Principais Entregas Validadas}{%
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item \textbf{Autonomia confiável é autonomia delimitada:} IA generativa ancorada por oráculo formal e barreiras determinísticas.
+                    \item \textbf{Zero Oracle Displacement:} separação consistente entre quebra cosmética de UI e regressão funcional real.
+                    \item \textbf{Pronto para CI/CD real:} validado no GitHub Actions com auto-merge seguro (\texttt{PR \#10}) e contenção (\texttt{PR \#14}).
+                    \item \textbf{Rigor duplo:} prova formal (Kripke CTL) unida à validação empírica em navegador real.
+                \end{itemize}
+            }
+        \end{column}
+        \begin{column}{0.486\textwidth}
+            \pitchbox[4.55cm]{UniBlue}{white}{Roadmap Evolutivo (Trabalhos Futuros)}{%
+                \begin{itemize}\setlength\itemsep{3pt}\slidetext
+                    \item \textbf{1. Grupo de Controle Humano:} experimento pareado cronometrado com QAs para medir MTTR humano direto.
+                    \item \textbf{2. Análise Semântica em AST:} evoluir a barreira \texttt{B7 (ASP)} para fluxo de dados em AST TypeScript e \textit{mutation score}.
+                    \item \textbf{3. Escala Multi-SUT:} replicar em novos domínios, Cypress/Selenium e banco real sem \texttt{page.route}.
+                    \item \textbf{4. SLMs Locais \& Least-Privilege:} proteção contra \textit{prompt injection} via DOM, MCP e modelos locais.
+                \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 9: AGRADECIMENTOS
+% =============================================================================
+\section{Agradecimentos}
+
+% --- FRAME 18: AGRADECIMENTOS E ENCERRAMENTO ---
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[UniDark] (current page.south west) rectangle (current page.north east);
+        \fill[UniGold] (current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+
+        % Cabeçalho
+        \node[anchor=north west, text width=10.5cm]
+            at ([xshift=0.9cm, yshift=-0.7cm]current page.north west) {
+            {\color{UniGold}\scriptsize\bfseries ENCERRAMENTO \enspace\textbullet\enspace AGRADECIMENTOS}\\[3pt]
+            {\color{white}\LARGE\bfseries Muito Obrigado!}
+        };
+
+        % Logo institucional completo sem colisão
+        \node[fill=white, rounded corners=5pt, inner sep=4pt, anchor=north east]
+            at ([xshift=-0.9cm, yshift=-0.55cm]current page.north east) {
+            \includegraphics[trim=110 255 110 255, clip, width=2.15cm]{UNINASSAU-LOGO.jpg}
+        };
+
+        % Cards de agradecimento lado a lado sem hifenização quebrada
+        \node[draw=white!20, fill=UniNavy, rounded corners=5pt, inner sep=8pt,
+              text width=6.35cm, minimum height=2.85cm, anchor=north west,
+              align=flush left, font=\scriptsize, text=SlateBg]
+            at ([xshift=0.9cm, yshift=-2.65cm]current page.north west) {
+            \slidetext
+            {\color{UniGold}\footnotesize\bfseries Família e Apoio Pessoal}\\[4pt]
+            \textbullet\ A \textbf{Deus}, pela força em toda a jornada.\\[2.5pt]
+            \textbullet\ À minha esposa, \textbf{Bruna}, e à minha família pelo suporte incondicional.\\[2.5pt]
+            \textbullet\ Aos amigos, colegas de curso e de trabalho pelas trocas valiosas.\par
+        };
+
+        \node[draw=white!20, fill=UniNavy, rounded corners=5pt, inner sep=8pt,
+              text width=6.35cm, minimum height=2.85cm, anchor=north east,
+              align=flush left, font=\scriptsize, text=SlateBg]
+            at ([xshift=-0.9cm, yshift=-2.65cm]current page.north east) {
+            \slidetext
+            {\color{UniGold}\footnotesize\bfseries Academia e Orientação}\\[4pt]
+            \textbullet\ Ao orientador \textbf{Prof. Breno Holanda}, pela condução e incentivo.\\[2.5pt]
+            \textbullet\ À banca examinadora: \textbf{Prof. Dr. Breno Miranda} e \textbf{Prof. Me. David Wilber}.\\[2.5pt]
+            \textbullet\ À \textbf{UNINASSAU} e a todo o corpo docente de Engenharia da Computação.\par
+        };
+
+        % Epígrafe Chico Science
+        \node[anchor=center, text width=13.6cm, align=center, font=\footnotesize\itshape, text=UniGold!90!white]
+            at ([yshift=-1.65cm]current page.center) {
+            ``Os problemas são problemas demais se não correr atrás da maneira certa de solucionar.'' --- \textbf{Chico Science}
+        };
+
+        % Barra inferior limpa sem colisão
+        \draw[white!20, line width=0.4pt]
+            ([xshift=0.9cm, yshift=1.4cm]current page.south west) --
+            ([xshift=-0.9cm, yshift=1.4cm]current page.south east);
+
+        \node[anchor=south west, font=\scriptsize, text=SlateBg]
+            at ([xshift=0.9cm, yshift=0.48cm]current page.south west) {
+            \textbf{\color{UniGold}Guilherme Galvão von Schmalz} \enspace|\enspace \texttt{github.com/ggschmalz/finance-app-tcc}
+        };
+
+        \node[anchor=south east]
+            at ([xshift=-0.9cm, yshift=0.46cm]current page.south east) {
+            \badge{UniTeal}{white}{Aberto para Perguntas da Banca}
+        };
+    \end{tikzpicture}
+\end{frame}
+
+\end{document}
