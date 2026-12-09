@@ -622,7 +622,9 @@ Package microtype Info: Loading configuration file microtype.cfg.
 
 (microtype.cfg
 File: microtype.cfg 2022/03/14 v3.0d microtype main configuration file (RS)
-)) (seqsplit.sty
+)) (placeins.sty
+Package: placeins 2005/04/18  v 2.2
+) (seqsplit.sty
 Package: seqsplit 2006/08/07 v0.1 Splitting long sequences (DNA, RNA, proteins,
  etc.) 
 ) (amsmath.sty
@@ -701,8 +703,8 @@ LaTeX Info: Redefining \newblock on input line 591.
 LaTeX Info: Redefining \cite on input line 618.
 \ABCItoken=\toks34
 )
-Package color Info: Redefining color blue on input line 87.
-Package hyperref Info: Option `colorlinks' set `true' on input line 103.
+Package color Info: Redefining color blue on input line 88.
+Package hyperref Info: Option `colorlinks' set `true' on input line 104.
 \c@quadro=\count352
 \c@loqdepth=\count353
 \cftbeforequadroskip=\skip264
@@ -726,32 +728,32 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 151.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 152.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
-51.
+52.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 151.
-LaTeX Font Info:    ... okay on input line 151.
-Package hyperref Info: Link coloring ON on input line 151.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+Package hyperref Info: Link coloring ON on input line 152.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -764,17 +766,17 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 Redoing nameref's sectioning
 Redoing nameref's label
-LaTeX Info: Redefining \nameref on input line 151.
-LaTeX Info: Redefining \ref on input line 151.
-LaTeX Info: Redefining \pageref on input line 151.
-LaTeX Info: Redefining \nameref on input line 151.
+LaTeX Info: Redefining \nameref on input line 152.
+LaTeX Info: Redefining \ref on input line 152.
+LaTeX Info: Redefining \pageref on input line 152.
+LaTeX Info: Redefining \nameref on input line 152.
 \myptabbox=\box61
 \myptabboxwidth=\skip267
-LaTeX Info: Redefining \microtypecontext on input line 151.
-Package microtype Info: Applying patch `item' on input line 151.
-Package microtype Info: Applying patch `toc' on input line 151.
-Package microtype Info: Applying patch `eqnum' on input line 151.
-Package microtype Info: Applying patch `footnote' on input line 151.
+LaTeX Info: Redefining \microtypecontext on input line 152.
+Package microtype Info: Applying patch `item' on input line 152.
+Package microtype Info: Applying patch `toc' on input line 152.
+Package microtype Info: Applying patch `eqnum' on input line 152.
+Package microtype Info: Applying patch `footnote' on input line 152.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -787,7 +789,7 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 File: images/UNINASSAU-LOGO.jpg Graphic file (type bmp)
 <images/UNINASSAU-LOGO.jpg>
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
-71.
+72.
  (t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -802,62 +804,62 @@ File: images/SER_EDUCACIONAL-UNIVERSIDADES.png Graphic file (type bmp)
 ] [2
 
 ]
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-99.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2
+00.
  (ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-99.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
+00.
  (omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-199.
+200.
  (omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-199.
+200.
 
 (omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 199.
+(Font)              <12> on input line 200.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 199.
+(Font)              <8> on input line 200.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 199.
+(Font)              <6> on input line 200.
  [1
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 237--237
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 237--237
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
 
  []
 
 
-Overfull \hbox (16.6597pt too wide) in paragraph at lines 237--237
+Overfull \hbox (16.6597pt too wide) in paragraph at lines 239--239
 []  [] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 237--237
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
 
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 237.
+(Font)              <10> on input line 239.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 237.
+(Font)              <7> on input line 239.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 237.
+(Font)              <5> on input line 239.
 [2] [3
 
 ] [4
@@ -870,22 +872,9 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ] [9] [10
 
-] [11] [12
-
-] [13] [14
-
-] (main.lof) [15]
-[16
-
-] (main.lot) [17] [18
-
-] [19
-
-] [20
-
-] (main.toc
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-1.
+]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
+14.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -893,183 +882,230 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [21]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 51.
-) [22]
+ [11] [12
+
+] [13] [14
+
+] (main.lot) [15] [16
+
+] [17
+
+] [18] (main.toc
+Underfull \vbox (badness 4899) has occurred while \output is active []
+
+ [19
+
+])
+[20]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [21
+
+
+]
+[22]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [23
-
 
 ]
 [24]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [25
-
-]
-Missing character: There is no — ("2014) in font ec-lmr12!
-Missing character: There is no — ("2014) in font ec-lmr12!
+ [25]
 [26]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [27]
-Missing character: There is no — ("2014) in font ec-lmr12!
-Missing character: There is no — ("2014) in font ec-lmr12!
-[28]
-Overfull \hbox (23.12735pt too wide) in paragraph at lines 466--466
+Overfull \hbox (23.12735pt too wide) in paragraph at lines 464--464
 []\T1/lmss/m/n/17.28 Manutenção Re-si-li-ente e Au-to-ma-ção Auto-Corretiva (Se
 lf-Healing) 
  []
 
-[29]
+
+Underfull \vbox (badness 4120) has occurred while \output is active []
+
+ [27]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [30]
-Missing character: There is no — ("2014) in font ec-lmr12!
-Missing character: There is no — ("2014) in font ec-lmr12!
-[31]
-Missing character: There is no — ("2014) in font ec-lmr12!
+ [28]
+[29] [30] [31]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 552.
+ [32] [33] [34
 
+]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [32]
-[33] [34
+ [35]
+[36]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-] [35] [36] [37] [38]
-Overfull \hbox (2.08292pt too wide) in paragraph at lines 667--667
-[]|\T1/lmtt/m/n/10 finance-app-test-automation|  
- []
-
-
-Overfull \hbox (2.08292pt too wide) in paragraph at lines 667--667
-[]|\T1/lmtt/m/n/10 finance-app-test-automation|  
- []
-
-[39
+ [37]
+[38] [39
 
 ] [40]
-Overfull \vbox (1.1311pt too high) has occurred while \output is active []
+Overfull \hbox (2.08292pt too wide) in paragraph at lines 709--709
+[]|\T1/lmtt/m/n/10 finance-app-test-automation|  
+ []
 
 
-[41] [42]
-Underfull \hbox (badness 2717) in paragraph at lines 692--692
+Overfull \hbox (2.08292pt too wide) in paragraph at lines 709--709
+[]|\T1/lmtt/m/n/10 finance-app-test-automation|  
+ []
+
+[41
+
+]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 714.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [42]
+Overfull \hbox (1.39755pt too wide) in paragraph at lines 734--735
+[]$[]\OT1/lmr/m/n/12 (\OML/lmm/m/it/12 a\OT1/lmr/m/n/12 )$\T1/lmr/m/n/12 : pré-
+condições exi-gi-das no es-tado cor-rente (por exem-plo, o ope-ra-dor \T1/lmtt/
+m/n/12 alternar
+ []
+
+[43] [44]
+Underfull \hbox (badness 2717) in paragraph at lines 749--749
 []\T1/lmss/m/n/24.88 ARQUITETURA MUL-TI-A-GENTE E O
  []
 
 
-Overfull \hbox (43.8971pt too wide) in paragraph at lines 718--718
-\OML/lmm/m/it/10 MIN[]HEALING[]CONFIDENCE \OT1/lmr/m/n/10 = 
+Overfull \hbox (11.23576pt too wide) in paragraph at lines 774--774
+[]$ 
  []
 
 
-Overfull \hbox (43.8971pt too wide) in paragraph at lines 718--718
-\OML/lmm/m/it/10 MIN[]HEALING[]CONFIDENCE \OT1/lmr/m/n/10 = 
+Overfull \hbox (3.17995pt too wide) in paragraph at lines 774--774
+[]$ 
  []
 
 
-Overfull \hbox (11.29811pt too wide) in paragraph at lines 723--724
-\T1/lmr/m/n/12 tal-mente na ca-mada Tá-tica. O ga-ti-lho de exe-cu-ção dis-para
- quando o \T1/lmtt/m/n/12 PlaywrightTestRunner
+Overfull \hbox (11.23576pt too wide) in paragraph at lines 774--774
+[]$ 
  []
 
-[43
+
+Overfull \hbox (3.17995pt too wide) in paragraph at lines 774--774
+[]$ 
+ []
+
+[45
 
 ]
-Missing character: There is no – ("2013) in font ec-lmr12!
-Missing character: There is no – ("2013) in font ec-lmr12!
+Overfull \hbox (29.97643pt too wide) in paragraph at lines 779--780
+\T1/lmtt/m/n/12 LLMProviderFactory \T1/lmr/m/n/12 abs-trai cinco fa-mí-lias de 
+pro-ve-do-res (\T1/lmtt/m/n/12 gemini\T1/lmr/m/n/12 , \T1/lmtt/m/n/12 openai\T1
+/lmr/m/n/12 , \T1/lmtt/m/n/12 claude/anthropic\T1/lmr/m/n/12 ,
+ []
 
-Underfull \vbox (badness 1852) has occurred while \output is active []
+[46]
+Overfull \hbox (15.5893pt too wide) in paragraph at lines 789--790
+\T1/lmr/m/n/12 es-tá-ti-cas ou pelo re-teste em-pí-rico, o di-ag-nós-tico exato
+ da re-jei-ção (\T1/lmtt/m/n/12 previous_attempt_error\T1/lmr/m/n/12 )
+ []
 
- [44]
-[45] [46] [47] [48
+
+Overfull \hbox (2.81454pt too wide) in paragraph at lines 793--794
+[]\T1/lmr/m/n/12 A con-ten-ção con-tra de-gra-da-ções es-pú-rias dos tes-tes co
+ncentra-se no \T1/lmtt/m/n/12 VerifierAgent\T1/lmr/m/n/12 .
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [47]
+[48]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [49]
+[50]
+Overfull \hbox (0.14833pt too wide) in paragraph at lines 854--855
+\T1/lmr/bx/n/12 nança de PR em Três Ní-veis\T1/lmr/m/n/12 : \T1/lmtt/m/n/12 PRO
+MOTE \T1/lmr/m/n/12 (cri-a-ção de \T1/lmr/m/it/12 branch \T1/lmr/m/n/12 iso-lad
+a \T1/lmtt/m/n/12 fix/self-healing/*
+ []
+
+[51] [52
 
 ]
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-Missing character: There is no ç ("E7) in font lmmi10!
-[49] [50]
+Overfull \hbox (20.0488pt too wide) in paragraph at lines 873--874
+[]\T1/lmr/bx/n/12 FDA (\T1/lmr/bx/it/12 Fai-lure Di-ag-no-sis Ac-cu-racy\T1/lmr
+/bx/n/12 ): \T1/lmr/m/n/12 mede a exa-ti-dão di-ag-nós-tica do \T1/lmtt/m/n/12 
+AnalystAgent
+ []
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 818.
+[53]
+Overfull \hbox (5.37709pt too wide) in paragraph at lines 909--910
+[]\T1/lmr/m/n/12 Nos qua-tro even-tos ava-li-a-dos so-bre pro-ve-do-res de-ter-
+mi-nís-ti-cos, registraram-se $\OML/lmm/m/it/12 VP \OT1/lmr/m/n/12 =
+ []
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 818.
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-Missing character: There is no — ("2014) in font ec-lmr12!
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 822.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 822.
+ [54]
+Overfull \hbox (6.62146pt too wide) in paragraph at lines 915--915
+[]\T1/lmss/m/n/14.4 Experimento 1: Ce-ná-rio Misto em Car-tões de Cré-dito (Run
+ 43123293539) 
+ []
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 826.
+Overfull \hbox (7.97089pt too wide) in paragraph at lines 917--918
+\T1/lmr/m/n/12 ram clas-si-fi-ca-das como \T1/lmtt/m/n/12 SCRIPT_DEFECT \T1/lmr
+/m/n/12 e re-pa-ra-das na Ten-ta-tiva 1 em \T1/lmtt/m/n/12 CreditCardsPage.ts
+ []
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 826.
+Overfull \hbox (4.43544pt too wide) in paragraph at lines 919--919
+[]\T1/lmss/m/n/14.4 Experimento 2: Re-fa-to-ra-ção Canô-nica e Auto-Merge (Run 
+43336076861) 
+ []
 
-[51] [52]
-Missing character: There is no — ("2014) in font ec-lmr12!
-Missing character: There is no — ("2014) in font ec-lmr12!
-(main.bbl (main.brf)
+[55]
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+\T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
+ []
+
+
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+\T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
+ []
+
+
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+\T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
+ []
+
+
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+\T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
+ []
+
+[56]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [57]
+[58] [59] [60
+
+] [61] (main.bbl (main.brf)
 \tf@brf=\write5
 \openout5 = `main.brf'.
 
- [53
-
-] [54
-
-]
+ [62]
 bibitemlist
-) [55] [56
+[63
 
-]
+] [64]) [65]
+\tf@lot=\write6
+\openout6 = `main.lot'.
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\uppercase' on input line 873.
-
-[57
-
-] [58]
-\tf@lof=\write6
-\openout6 = `main.lof'.
-
-\tf@lot=\write7
-\openout7 = `main.lot'.
-
-\tf@toc=\write8
-\openout8 = `main.toc'.
+\tf@toc=\write7
+\openout7 = `main.toc'.
 
  (main.aux)
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+(rerunfilecheck)             Checksum: 75CFA44B2783A8874B7363E75FF6EF45;12907.
  )
-Output written on main.xdv (60 pages, 164456 bytes).
+Output written on main.xdv (67 pages, 302292 bytes).

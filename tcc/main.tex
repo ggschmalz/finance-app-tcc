@@ -1,0 +1,1023 @@
+% ------------------------------------------------------------------------
+% abnTeX2: Trabalho de Conclusão de Curso em conformidade com
+% ABNT NBR 14724:2011: Informação e documentação - Trabalhos acadêmicos -
+% Apresentação
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	twoside,			% para impressão em recto e verso. Oposto a oneside
+	a4paper,			% tamanho do papel.
+	oldfontcommands,	% compatibilidade com comandos de fonte legados do abntex2cite
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil				% o último idioma é o principal do documento
+	]{abntex2}
+
+% ---
+% Pacotes básicos
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Seleção de códigos de fonte
+\usepackage[utf8]{inputenc}		% Codificação do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype}	
+\usepackage{placeins}		% para melhorias de justificação
+% ---
+
+% ---
+% Pacotes adicionais do projeto
+% ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+\usepackage{amsmath}
+% ---
+
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	% Páginas com as citações na bibliografia
+\usepackage[alf]{abntex2cite}					% Citações padrão ABNT
+% ---
+
+% ---
+% Configurações do pacote backref
+% ---
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{Evolução Autônoma de Artefatos de QA: Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua}
+\autor{Guilherme Galvão von Schmalz}
+\local{Recife}
+\data{2026}
+\orientador[Orientador:]{Prof. Breno Holanda}
+\instituicao{%
+  CENTRO UNIVERSITÁRIO MAURÍCIO DE NASSAU
+  \par
+  GRADUAÇÃO EM ENGENHARIA DA COMPUTAÇÃO}
+\tipotrabalho{Trabalho de Conclusão de Curso (Graduação)}
+\preambulo{Trabalho de Conclusão de Curso apresentado como requisito parcial para conclusão do curso de Graduação em Engenharia da Computação do Centro Universitário Maurício de Nassau.}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+% ---
+\definecolor{blue}{RGB}{41,5,195}
+
+\makeatletter
+\hypersetup{
+	%pagebackref=true,
+	pdftitle={\@title},
+	pdfauthor={\@author},
+	pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX with abnTeX2},
+	pdfkeywords={automação de testes}{autocura}{sistemas multiagente}{BDI}{CI/CD},
+	colorlinks=true,			% false: boxed links; true: colored links
+	linkcolor=blue,				% color of internal links
+	citecolor=blue,				% color of links to bibliography
+	filecolor=magenta,			% color of file links
+	urlcolor=blue,
+	bookmarksdepth=4
+}
+\makeatother
+% ---
+
+% ---
+% Posiciona figuras e tabelas no topo da página quando adicionadas sozinhas
+% em uma página em branco. Ver https://github.com/abntex/abntex2/issues/170
+% ---
+\makeatletter
+\setlength{\@fptop}{5pt}
+\makeatother
+% ---
+
+% ---
+% Possibilita criação de Quadros e Lista de quadros.
+% Ver https://github.com/abntex/abntex2/issues/176
+% ---
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+
+\newfloat[chapter]{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+
+\setfloatadjustment{quadro}{\centering}
+\counterwithout{quadro}{chapter}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill--\hfill}
+
+\setfloatlocations{quadro}{hbtp}
+% ---
+
+% ---
+% Espaçamentos entre linhas e parágrafos
+% ---
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+% ---
+
+% ---
+% Compila o índice
+% ---
+\makeindex
+% ---
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases
+\frenchspacing
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+\pretextual
+
+% ---
+% Capa (customizada com identidade institucional UNINASSAU no padrão abnTeX2)
+% ---
+\begin{capa}
+	\begin{center}
+		\includegraphics[width=0.4\textwidth]{images/UNINASSAU-LOGO.jpg} \\
+		\vspace{0.6cm}
+		{\ABNTEXchapterfont\large\textbf{\imprimirinstituicao}}
+
+		\vfill
+
+		{\ABNTEXchapterfont\Large\imprimirautor}
+
+		\vfill
+
+		{\ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo}
+
+		\vfill
+
+		\includegraphics[width=0.5\textwidth]{images/SER_EDUCACIONAL-UNIVERSIDADES.png} \\
+		\vspace{0.8cm}
+		{\large\imprimirlocal}
+		\par
+		{\large\imprimirdata}
+		\vspace*{1cm}
+	\end{center}
+\end{capa}
+% ---
+
+% ---
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica no verso)
+% ---
+\imprimirfolhaderosto*
+% ---
+
+% ---
+% Inserir a ficha bibliográfica
+% ---
+% Caso a biblioteca da instituição forneça o PDF oficial, substitua este bloco por:
+% \usepackage{pdfpages}
+% \begin{fichacatalografica}
+%     \includepdf{fig_ficha_catalografica.pdf}
+% \end{fichacatalografica}
+%
+\begin{fichacatalografica}
+	\sffamily
+	\vspace*{\fill}
+	\begin{center}
+	\fbox{\begin{minipage}[c][8cm]{13.5cm}
+	\small
+	\imprimirautor
+
+	\hspace{0.5cm} \imprimirtitulo\ / \imprimirautor. --
+	\imprimirlocal, \imprimirdata-
+
+	\hspace{0.5cm} \thelastpage\ p. : il. (algumas color.) ; 30 cm.\\
+
+	\hspace{0.5cm} \imprimirorientador Rotulo~\imprimirorientador\\
+
+	\hspace{0.5cm}
+	\parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
+	\imprimirdata.}\\
+
+	\hspace{0.5cm}
+		1. Automação de testes.
+		2. Autocura (Self-Healing).
+		3. Sistemas multiagente.
+		4. Arquitetura BDI.
+		5. Integração contínua (CI/CD).
+		6. Holanda, Breno.
+		II. Centro Universitário Maurício de Nassau.
+		III. Graduação em Engenharia da Computação.
+		IV. Título
+	\end{minipage}}
+	\end{center}
+\end{fichacatalografica}
+% ---
+
+% ---
+% Inserir folha de aprovação
+% ---
+\begin{folhadeaprovacao}
+	\begin{center}
+		{\ABNTEXchapterfont\large\imprimirautor}
+
+		\vspace*{\fill}\vspace*{\fill}
+		\begin{center}
+			\ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+		\end{center}
+		\vspace*{\fill}
+
+		\hspace{.45\textwidth}
+		\begin{minipage}{.5\textwidth}
+			\imprimirpreambulo
+		\end{minipage}%
+		\vspace*{\fill}
+	\end{center}
+
+	Trabalho aprovado. \imprimirlocal, \underline{\hspace{4cm}} de 2026:
+
+	\assinatura{\textbf{\imprimirorientador} \\ Orientador}
+	\assinatura{\textbf{Prof Dr. Breno Miranda} \\ Examinador}
+	\assinatura{\textbf{Prof Me.David Wilber} \\ Examinador}
+
+	\begin{center}
+		\vspace*{0.5cm}
+		{\large\imprimirlocal}
+		\par
+		{\large\imprimirdata}
+		\vspace*{1cm}
+	\end{center}
+\end{folhadeaprovacao}
+% ---
+
+% ---
+% Dedicatória
+% ---
+\begin{dedicatoria}
+	\vspace*{\fill}
+	\centering
+	\noindent
+	\textit{Dedico esta monografia à minha família e, em especial à minha esposa, Bruna, por todo o suporte na minha trajetória acadêmica.} \vspace*{\fill}
+\end{dedicatoria}
+% ---
+
+% ---
+% Agradecimentos
+% ---
+\begin{agradecimentos}
+    Agradeço a Deus, à minha esposa Bruna e à minha família pelo apoio incondicional durante toda a minha trajetória acadêmica. Agradeço também ao meu orientador, Prof. Breno Holanda, por sua orientação e incentivo ao longo deste trabalho, bem como aos avaliadores deste trabalho. Agradeço aos meus colegas de curso e amigos que contribuíram com discussões valiosas e apoio moral. Agradeço também aos meus colegas de trabalho que me auxiliaram nas áreas nas quais não tenho experiência. Por fim, agradeço à instituição Centro Universitário Maurício de Nassau e todo seu corpo docente por proporcionarem um ambiente acadêmico enriquecedor e desafiador, onde pude aprender tanto profissional quanto pessoalmente.
+\end{agradecimentos}
+% ---
+
+% ---
+% Epígrafe
+% ---
+\begin{epigrafe}
+	\vspace*{\fill}
+	\begin{flushright}
+		\textit{``Os problemas são problemas demais se não correr atrás da maneira certa de solucionar'' - Chico Science.}
+	\end{flushright}
+\end{epigrafe}
+% ---
+
+% Resumo em língua vernácula
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+    \noindent
+        A aceleração das entregas de software em pipelines de Integração Contínua e Entrega Contínua (CI/CD) intensificou a fragilidade das suítes de testes automatizados \textit{end-to-end} (E2E), elevando o esforço de manutenção para as equipes de Garantia da Qualidade (QA). Embora os Grandes Modelos de Linguagem (LLMs) viabilizem a autocura de testes, o uso dessas abordagens sem ancoragem semântica introduz riscos de deslocamento do oráculo, enfraquecimento de asserções e supressão silenciosa de validações críticas. Sob a metodologia \textit{Design Science Research} (DSR), esta pesquisa projeta, implementa e avalia formal e empiricamente uma integração arquitetural multiagente neuro-simbólica, baseada no paradigma cognitivo \textit{Belief-Desire-Intention} (BDI) acoplado ao planejamento simbólico STRIPS/Prolog, voltada à manutenção autônoma delimitada de testes em esteiras de entrega contínua. A solução articula uma base formal de especificações (77 itens normativos, 26 Histórias de Usuário em BDD, matriz de rastreabilidade JSON e 27 operadores STRIPS em Prolog) a quatro controladores hierárquicos integrados ao Playwright e ao GitHub Actions, resguardados por sete barreiras estáticas anti-mutilação - incluindo Preservação Semântica de Força de Asserção (\texttt{ASP}) -, reteste empírico com reversão atômica e verificação formal em estrutura de Kripke (1.004 estados alcançáveis, seis propriedades CTL e zero violações). Avaliado em uma aplicação financeira \textit{full-stack} com 33 testes E2E (validados integralmente em 84,75s), \textit{benchmark} controlado (4 eventos), 3 execuções reais em CI/CD com inferência em nuvem, 5 cenários adversariais inéditos multi-módulo em \textit{sandbox} Chromium (com telemetria diagnóstica em nuvem a 2,18s médios) e 30 testes internos, o artefato evidenciou, nos cenários avaliados, 100,0\% de Precisão de Diagnóstico de Falhas, 100,0\% de Taxa de Sucesso de Autocura em defeitos de \textit{script} e 100,0\% de contenção estática pós-endurecimento. No cenário misto \textit{in vivo}, a recuperação concluiu-se em 55,55s, indicando redução estimada superior a 97\% no Tempo Médio de Reparo (MTTR) com base em faixas de referência reportadas na literatura (30 a 90 minutos), reservando-se a aferição cronometrada com grupo de controle humano para uma próxima iteração evolutiva.
+    \vspace{\onelineskip}
+    \noindent
+    \newline
+    \textbf{Palavras-chave}: Autocura de Testes. Sistemas Multiagente. Arquitetura BDI. Integração Contínua. Oráculo de Teste.
+\end{resumo}
+
+% Abstract em língua estrangeira
+\begin{resumo}[Abstract]
+    \begin{otherlanguage*}{english}
+        \noindent
+            The acceleration of software releases in Continuous Integration and Continuous Delivery (CI/CD) pipelines has intensified the fragility of end-to-end (E2E) automated test suites, increasing the maintenance effort for Quality Assurance (QA) teams. Although Large Language Models (LLMs) enable automated test self-healing, deploying these models without semantic grounding introduces risks of oracle displacement, assertion weakening, and silent suppression of critical validations. Guided by Design Science Research (DSR), this study designs, implements, and formally and empirically evaluates a neuro-symbolic multi-agent architectural integration, based on the Belief-Desire-Intention (BDI) cognitive paradigm coupled with Prolog/STRIPS symbolic planning, for bounded autonomous test maintenance in continuous delivery pipelines. The framework couples a formal specification base (77 normative items, 26 BDD User Stories, a JSON traceability matrix, and 27 Prolog/STRIPS operators) into four hierarchical controllers integrated with Playwright and GitHub Actions, enforced by seven static anti-tampering barriers - including Assertion Strength Preservation (\texttt{ASP}) -, empirical retesting with atomic rollback, and formal Kripke model checking (1,004 reachable states, six CTL properties, and zero violations). Evaluated on a full-stack financial application with 33 E2E tests (validated live in 84.75s), a 4-event controlled benchmark, 3 live CI/CD cloud runs, 5 unseen multi-module adversarial scenarios in live Chromium sandboxes (with 2.18s mean live cloud diagnostic telemetry), and 30 internal tests, the artifact evidenced, across the evaluated scenarios, 100.0\% Failure Diagnosis Accuracy, 100.0\% Test Self-Healing Success Rate on script defects, and 100.0\% post-hardening static containment. In the validated in vivo mixed scenario, recovery completed in 55.55s, indicating an estimated Mean Time to Repair (MTTR) reduction exceeding 97\% based on reference baselines from related studies (30 to 90 minutes), while empirical timing with a human control group is planned for a subsequent iteration.
+        \vspace{\onelineskip}
+        \noindent
+        \newline
+        \textbf{Keywords}: Test Self-Healing. Multi-Agent Systems. BDI Architecture. Continuous Delivery. Test Oracle Problem.
+    \end{otherlanguage*}
+\end{resumo}
+
+% ---
+% inserir lista de tabelas
+% ---
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de abreviaturas e siglas
+% ---
+\begin{siglas}
+    \item[AAA] \textit{Arrange-Act-Assert} (Arranjar-Agir-Asseverar)
+    \item[ABNT] Associação Brasileira de Normas Técnicas
+    \item[ASP] \textit{Assertion Strength Preservation} (Preservação Semântica de Força de Asserção)
+    \item[AST] \textit{Abstract Syntax Tree} (Árvore de Sintaxe Abstrata)
+    \item[BDD] \textit{Behavior-Driven Development} (Desenvolvimento Orientado a Comportamento)
+    \item[BDI] \textit{Belief-Desire-Intention} (Crença-Desejo-Intenção)
+    \item[CI/CD] \textit{Continuous Integration / Continuous Delivery} (Integração Contínua e Entrega Contínua)
+    \item[CTL] \textit{Computation Tree Logic} (Lógica de Árvore de Computação)
+    \item[DOM] \textit{Document Object Model} (Modelo de Objeto de Documentos)
+    \item[DSR] \textit{Design Science Research}
+    \item[E2E] \textit{End-to-End} (Ponta a Ponta)
+    \item[FDA] \textit{Failure Diagnosis Accuracy} (Precisão de Diagnóstico de Falhas)
+    \item[IA] Inteligência Artificial
+    \item[ISTQB] \textit{International Software Testing Qualifications Board}
+    \item[LLM] \textit{Large Language Model} (Grande Modelo de Linguagem)
+    \item[MAS] \textit{Multi-Agent Systems} (Sistemas Multiagente)
+    \item[MCP] \textit{Model Context Protocol} (Protocolo de Contexto de Modelo)
+    \item[MTTR] \textit{Mean Time To Repair} (Tempo Médio de Reparo)
+    \item[NRR] \textit{Non-Regression Rate} (Taxa de Preservação e Não-Regressão)
+    \item[POM] \textit{Page Object Model}
+    \item[QA] \textit{Quality Assurance} (Garantia da Qualidade)
+    \item[RAG] \textit{Retrieval-Augmented Generation} (Geração Aumentada por Recuperação)
+    \item[RBAC] \textit{Role-Based Access Control} (Controle de Acesso Baseado em Papéis)
+    \item[SBST] \textit{Search-Based Software Testing} (Teste de Software Baseado em Busca)
+    \item[SDLC] \textit{Software Development Life Cycle} (Ciclo de Vida de Desenvolvimento de Software)
+    \item[SLM] \textit{Small Language Model} (Pequeno Modelo de Linguagem)
+    \item[STRIPS] \textit{Stanford Research Institute Problem Solver}
+    \item[SUT] \textit{System Under Test} (Sistema Sob Teste)
+    \item[TSR] \textit{Test Self-Healing Success Rate} (Taxa de Sucesso de Autocura)
+    \item[UI] \textit{User Interface} (Interface de Usuário)
+\end{siglas}
+% ---
+
+% ---
+% inserir o sumário
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+\chapter{INTRODUÇÃO}
+
+    Nas últimas décadas, a engenharia de software tem sido guiada pela transição das metodologias tradicionais em cascata para os ecossistemas ágeis e de entrega contínua \cite{hyun2024impact}. Essa transição acelerou o ritmo das entregas de valor e intensificou a necessidade de incrementos frequentes, posicionando a Garantia da Qualidade (QA) como um eixo estruturante da confiabilidade técnica de aplicações comerciais \cite{istqb2023ctfl}. A área incorporou técnicas de antecipação de riscos e validações contínuas, dinamizando o desenvolvimento e fomentando a prática do \textit{Shift-Left Testing}, na qual a qualidade é inserida desde as fases iniciais do ciclo de vida do desenvolvimento de software (SDLC). Nesse contexto, a automação de testes consolidou-se como requisito operacional nas esteiras de \textit{Continuous Integration} e \textit{Continuous Delivery} (CI/CD) \cite{istqb2024cttas}.
+
+    Para acompanhar a demanda simultânea por cadência de entrega e estabilidade funcional, difundiram-se ferramentas de automação ponta a ponta (\textit{end-to-end} - E2E) baseadas na Interface de Usuário (UI). Contudo, a expansão da automação E2E evidenciou uma limitação recorrente documentada na literatura: a fragilidade estrutural dos scripts diante da evolução de interfaces \cite{alegroth2016maintenance,imtiaz2019systematic}. Sempre que a aplicação evolui visualmente ou recebe refatorações de acessibilidade (como a substituição de um contêiner genérico por componentes semânticos WAI-ARIA), scripts ancorados em localizadores estáticos - tais como expressões XPath absolutas ou seletores CSS acoplados à estilização - sofrem quebras sintáticas \cite{yaraghi2025automated}. Esse fenômeno gera falsos alarmes recorrentes, interrompendo a esteira de CI/CD não por uma regressão de regra de negócio, mas pela obsolescência do localizador codificado no artefato de teste.
+
+    A consequência direta dessa fragilidade estrutural é o elevado custo operacional conhecido como ``imposto de manutenção'' (\textit{Maintenance Tax}). Em sistemas corporativos em evolução contínua, atividades de diagnóstico, atualização e ressincronização manual de scripts quebrados consomem parcela expressiva da capacidade das equipes de automação, tipicamente reportada entre 60\% e 80\% do esforço operacional de manutenção, variando conforme a maturidade arquitetural da suíte \cite{alegroth2016maintenance,carvalho2025artemis}. Esse esforço reativo restringe a ampliação da cobertura para novos requisitos e pressiona o \textit{lead time} das organizações.
+
+    O avanço das Inteligências Artificiais (IAs) Generativas e dos Grandes Modelos de Linguagem (LLMs) abriu novas alternativas para mitigar esse gargalo por meio de técnicas de automação autocorretiva, conhecidas como \textit{Self-Healing} (Autocura) \cite{kim2024selfhealing,abhichandani2025ai}. A premissa consiste em dotar o pipeline de mecanismos capazes de inspecionar o estado atual da árvore de acessibilidade do Modelo de Objeto de Documentos (DOM) diante de uma falha, inferir o localizador correspondente e propor um reparo sintático. Contudo, delegar essa tarefa a agentes estocásticos sem restrições formais agrava o clássico Problema do Oráculo \cite{barr2015oracle} sob a forma do ``Problema do Deslocamento do Oráculo'' (\textit{Oracle Displacement Problem}) \cite{molinelli2025do,bodicoat2025understanding}. Quando um modelo generativo busca apenas restabelecer a aprovação da suíte (\textit{Pass Rate}), estudos recentes demonstram a incidência de convergência superficial via enfraquecimento de asserções (\textit{assertion weakening}), remoção de casos de teste (\textit{test deletion}) ou aceitação de \textit{patches} incorretos por suítes pouco restritivas \cite{xiong2018identifying,yaraghi2025automated,lee2026practical}.
+
+    Diante dessa tensão entre automação adaptativa e integridade verificadora, esta pesquisa parte da hipótese de que a manutenção autônoma em esteiras de CI/CD requer \textbf{autonomia restrita, explicitamente delimitada por oráculo simbólico, validação empírica e governança} \cite{lee2026practical,vijayvargiya2026openagentsafety}. Nessa direção, norteia-se pela questão de pesquisa: \textit{Como automatizar o reparo de scripts E2E quebrados em CI/CD restringindo o mascaramento de defeitos conhecidos de negócio e preservando a estrutura léxico-estrutural das asserções nos cenários avaliados?} Para investigá-la, isola-se a inferência probabilística do LLM sob uma camada deliberativa inspirada no paradigma \textit{Belief-Desire-Intention} (BDI) acoplada ao planejamento lógico em Prolog/STRIPS \cite{fikes1971strips,meneguzzi2013planning,xu2024practical}.
+
+    Nesse sentido, o objetivo geral deste trabalho consiste em projetar, implementar e avaliar formal e empiricamente um framework de orquestração multiagente voltado à autocura controlada de testes automatizados E2E. Especificamente, nos limites dos requisitos formalmente modelados na base normativa do Sistema Sob Teste (SUT), a arquitetura busca distinguir defeitos sintáticos de script (\texttt{SCRIPT\_DEFECT}) de regressões funcionais de negócio (\texttt{SYSTEM\_BUG}). Avalia-se em que medida o acoplamento de sete barreiras estáticas anti-mutilação (incluindo Preservação Semântica de Força de Asserção - \texttt{ASP}), verificação formal em modelo de Kripke, reteste com reversão atômica e governança de \textit{Pull Requests} em um pipeline real (GitHub Actions) evidencia contenção estática contra degradações de asserções nos cenários testados e indica redução estimada expressiva no Tempo Médio de Reparo (MTTR) frente às faixas de referência da literatura.
+
+\chapter{REFERENCIAL TEÓRICO}
+
+    A garantia da qualidade de software, amplamente conhecida pela sigla QA (do inglês Quality Assurance), representa uma das disciplinas mais críticas e complexas dentro do vasto ecossistema da engenharia de software moderna. Em sua essência, a garantia da qualidade não se resume apenas a encontrar erros ou defeitos de programação; trata-se de um processo sistemático destinado a assegurar que o produto final entregue aos usuários cumpra rigorosamente todos os requisitos funcionais, não funcionais, de segurança e de desempenho que foram originalmente especificados. Em ecossistemas modernos de desenvolvimento e entrega contínua, onde aplicações web e móveis são atualizadas diariamente para atender às demandas de um mercado globalizado, a disciplina de QA enfrenta desafios sem precedentes. A exigência por velocidade colide frontalmente com a necessidade de precisão, exigindo a superação de gargalos operacionais que estão historicamente associados aos processos manuais, estáticos e altamente dependentes da intervenção humana.
+
+    A transição para abordagens autônomas baseadas em Inteligência Artificial (IA) não é apenas uma tendência tecnológica passageira, mas uma necessidade estrutural fundamentada na articulação de quatro pilares essenciais de inovação. O primeiro pilar é a mitigação imperativa do débito técnico derivado da manutenção contínua de testes, um ônus financeiro e temporal que tem asfixiado a produtividade das equipes de engenharia ao longo das últimas duas décadas. O segundo pilar é a exigência inexorável por feedback rápido em pipelines de Integração Contínua e Entrega Contínua (CI/CD), onde o tempo entre a escrita do código e a sua disponibilização para o cliente foi reduzido de meses para meros minutos. O terceiro pilar envolve a maturidade das tecnologias de correção autônoma, conhecidas na indústria como self-healing, que permitem aos sistemas de teste adaptarem-se dinamicamente às mudanças na interface das aplicações. Por fim, o quarto pilar é a ascensão das arquiteturas de sistemas multiagente, que dividem a carga cognitiva de validação de software entre múltiplas entidades de inteligência artificial especializadas.
+
+    Para compreender a magnitude dessa transformação, é útil adotar a perspectiva de um leigo que observa a construção de um arranha-céus. No passado, a verificação da qualidade de cada viga e rebite (o código do software) era feita manualmente por inspetores (os testadores humanos) após a conclusão de cada andar; se um erro fosse encontrado, a construção parava. Com o advento da automação tradicional, instalou-se um sistema de câmeras estáticas para monitorar pontos específicos da obra, mas se o projeto do edifício mudasse ligeiramente e uma parede fosse movida alguns centímetros, as câmeras passavam a filmar o vazio, relatando falsos alarmes de que a parede havia desaparecido. A introdução da Inteligência Artificial em QA equivale a substituir essas câmeras estáticas por inspetores robóticos autônomos e inteligentes, capazes de compreender a planta do edifício, adaptar-se às mudanças estruturais em tempo real, corrigir o seu próprio posicionamento e colaborar entre si para garantir que a integridade estrutural seja mantida, independentemente da velocidade vertiginosa com que a construção avança.
+
+    Neste contexto, a literatura científica tem dedicado esforços substanciais para mapear não apenas as potencialidades dessas novas abordagens, mas também as suas limitações inerentes. A simples substituição de scripts de teste por algoritmos de redes neurais generativas introduz novos riscos que precisam ser rigorosamente governados, tais como a propagação autônoma de erros lógicos e a dificuldade em estabelecer oráculos de teste confiáveis. Portanto, o presente referencial teórico propõe-se a dissecar, com exaustiva profundidade e ênfase, cada uma das etapas dessa evolução. A análise que se segue detalha o colapso do modelo de automação tradicional, a pressão exercida pelas metodologias ágeis, os mecanismos biológicos e matemáticos que inspiram a autocura do código e, finalmente, as orquestrações complexas de IA que estão redefinindo o futuro da qualidade de software industrial.
+
+    \section{O Problema da Automação Tradicional e o Custo de Manutenção de Testes}
+
+        Os testes de software desempenham um papel inquestionavelmente central no Ciclo de Vida de Desenvolvimento de Software, frequentemente abreviado como SDLC (do inglês Software Development Life Cycle). O SDLC é a estrutura metodológica que as organizações utilizam para desenhar, desenvolver, testar e implantar sistemas informáticos de alta qualidade. Dentro dessa esteira de produção, a fase de testes atua como a rede de segurança final, garantindo que as falhas de raciocínio, os erros de digitação ou as interpretações incorretas dos requisitos de negócio não se transformem em falhas catastróficas nas mãos dos clientes finais. Contudo, a forma como essa automação foi historicamente implementada baseia-se em paradigmas que, embora lógicos do ponto de vista computacional clássico, revelaram-se excessivamente frágeis na prática, baseando-se em regras estritas e fixas onde o computador é instruído a executar ações usando localizadores absolutos e invariáveis.
+
+        Para ilustrar esse cenário a um público não técnico, imagine que o software é um vasto labirinto de salas, e a Interface de Usuário (UI) - a parte da tela com a qual interagimos - é o mapa desse labirinto. A automação tradicional instrui um robô (o script de teste) a navegar nesse labirinto usando instruções matemáticas exatas, conhecidas como seletores estáticos. Exemplos comuns desses seletores incluem expressões XPath (uma linguagem usada para navegar em documentos XML) ou seletores CSS absolutos, que operam sobre o Modelo de Objeto de Documentos (DOM). O DOM é essencialmente o esqueleto invisível de uma página web, de modo que o script de teste é programado para encontrar um elemento em uma ramificação exata; enquanto a estrutura da página permanecer intacta, o teste passará perfeitamente.
+
+        A alta fragilidade dessa abordagem evidencia-se perante qualquer modificação trivial na UI. Se um designer decidir introduzir um novo banner promocional no topo da página, ou se alterar a estrutura do menu para melhorar a acessibilidade, o ``esqueleto'' do DOM é alterado. Consequentemente, a instrução matemática estática que apontava para o botão de ``Comprar'' passa a apontar para o vazio, ou para um elemento completamente diferente, fazendo o robô de teste falhar não porque a funcionalidade esteja avariada, mas porque o mapa rígido tornou-se obsoleto. Essa dissonância entre a intenção semântica do teste (verificar se a compra funciona) e a sua implementação sintática (clicar na coordenada exata X/Y do código) é a raiz da insustentabilidade da automação clássica em ambientes de rápida evolução.
+
+        Essa rigidez arquitetônica gera o que os engenheiros de software classificam como um elevadíssimo débito técnico, que se traduz em custos operacionais e financeiros massivos para as organizações. Conforme vastamente apontado e dissecado na literatura acadêmica e industrial, em fluxos de trabalho tradicionais, os engenheiros de QA e desenvolvedores de teste são forçados a despender entre 60\% e 80\% do seu tempo de trabalho diário apenas na correção, atualização e ressincronização de scripts de teste que quebraram devido a mudanças visuais benignas. Esse esforço é puramente reativo e corretivo; ao passarem a maior parte do seu tempo consertando testes antigos, essas equipes ficam privadas da oportunidade de criar novas coberturas de teste para as funcionalidades emergentes, criando um passivo técnico que se acumula exponencialmente.
+
+        A dependência de intervenções estritamente manuais para retificar esses scripts torna todo o processo de garantia da qualidade profundamente demorado, oneroso e, por natureza, altamente sujeito a erros humanos. Em sistemas de grande escala e complexidade, como plataformas bancárias centrais, sistemas de gestão hospitalar ou plataformas globais de comércio eletrônico, o gerenciamento desse débito técnico consome tipicamente entre 30\% e 50\% de todo o esforço global de desenvolvimento. Essa estatística alarmante sublinha uma realidade amarga: muitas organizações gastam quase tanto esforço para manter a maquinaria que verifica o software quanto para construir o software propriamente dito, exigindo uma revisão profunda dos alicerces lógicos da verificação de sistemas.
+
+        No âmago dessa ineficiência laboriosa encontra-se um desafio teórico central conhecido na comunidade científica como o ``Problema do Oráculo'', extensamente sistematizado por \citeonline{barr2015oracle}. Em ciência da computação, um ``oráculo de teste'' é o mecanismo ou a fonte de verdade que distingue o comportamento correto do incorreto perante uma dada entrada \cite{istqb2023ctfl}; a dificuldade reside no fato de que especificações informais raramente são completas, e estudos industriais demonstram elevada variabilidade no esforço humano necessário para diagnosticar e sustentar suítes baseadas em interface gráfica \cite{alegroth2016maintenance,imtiaz2019systematic}. Sem uma especificação formal explícita de como o sistema deve comportar-se, o computador não consegue avaliar autonomamente os resultados sem risco de erro semântico, mantendo a supervisão humana como salvaguarda indispensável nas fronteiras não especificadas \cite{barr2015oracle,istqb2025ctgenai}.
+
+    \section{Integração Contínua (CI/CD) e a Necessidade de Agilidade em QA}
+
+        O paradigma da construção de software sofreu uma metamorfose sísmica com o abandono das metodologias tradicionais ``em cascata'' (onde o planejamento, o código e os testes ocorriam em fases longas e isoladas) em favor da adoção universal de metodologias ágeis. Nestes ecossistemas modernos de desenvolvimento, estruturas de trabalho como o Scrum promovem a criação de software em ciclos curtos e iterativos, frequentemente denominados sprints, que duram tipicamente de uma a quatro semanas. Essa alta frequência de atualizações requer que o código seja modificado, compilado e testado a um ritmo vertiginoso. Para suportar esse ecossistema dinâmico, a indústria consolidou o uso de pipelines de Integração Contínua e Entrega Contínua (CI/CD), que são esteiras rolantes automatizadas responsáveis por pegar o código recém-escrito, combiná-lo com o código existente, verificar a sua integridade e prepará-lo para implantação imediata em ambientes de produção.
+
+        Para que um pipeline de CI/CD funcione sem causar desastres, ele exige ciclos de feedback incrivelmente rápidos e, acima de tudo, confiáveis. A cada nova iteração, é imperativo executar os chamados testes de regressão. Quando um desenvolvedor adiciona uma nova funcionalidade a um aplicativo financeiro, por exemplo, os testes de regressão são executados obrigatoriamente para assegurar que funcionalidades legadas continuam a funcionar em perfeita harmonia com as novas entregas. Se os testes demorarem horas ou dias para serem executados e validados, a promessa ágil de entrega rápida desmorona, transformando o QA no grande estrangulador do processo de inovação.
+
+        A introdução de técnicas inteligentes e algoritmos avançados nos processos de teste surgiu, assim, como uma resposta à necessidade de transformar a garantia da qualidade. O objetivo é evoluir de uma atividade puramente reativa, lenta e manual, para um mecanismo proativo, contínuo e capaz de acompanhar a velocidade terminal das práticas de DevOps. Nas últimas décadas, a comunidade acadêmica propôs e aperfeiçoou abordagens poderosas para gerar testes automatizados que cobrissem grandes porções do código sem intervenção humana, destacando-se o Teste de Software Baseado em Busca (Search-Based Software Testing - SBST) e a Execução Simbólica.
+
+        O Teste de Software Baseado em Busca (SBST) enquadra a geração de casos de teste como um problema complexo de otimização matemática, utilizando algoritmos meta-heurísticos - inspirados na evolução biológica - para criar conjuntos de testes autônomos que atingem a maior ``aptidão'' de cobertura do código. Paralelamente, a Execução Simbólica permite que um motor matemático explore todos os caminhos lógicos possíveis que o código pode tomar calculando exatamente quais valores levariam o sistema a falhar, executando o programa usando variáveis simbólicas ao invés de valores reais. Ambas as técnicas foram projetadas para explorar o comportamento do software a uma escala e exatidão que seriam humanamente impossíveis.
+
+        No entanto, tanto o SBST quanto a execução simbólica esbarram repetidamente no ``problema do oráculo'' \cite{barr2015oracle}, sofrendo do que a literatura define como ``cegueira semântica''. O algoritmo não possui compreensão intrínseca das regras de negócio; a dificuldade fundamental reside em produzir asserções semanticamente corretas de forma automatizada. Recentemente, a ascensão dos Modelos de Linguagem de Grande Escala (LLMs) trouxe novas possibilidades para atenuar essa barreira semântica, dada sua capacidade de processar linguagem natural presente em comentários e requisitos. Contudo, como demonstrado por \citeonline{li2024large} e \citeonline{molinelli2025do}, a introdução de LLMs encontra limitações severas: os modelos frequentemente geram testes que compilam e executam, mas validam premissas incorretas ou parciais, criando uma ``ilusão de cobertura'' capaz de permitir que falhas funcionais atravessem o pipeline \cite{bodicoat2025understanding}.
+
+    \begin{table}[htb]
+        \IBGEtab{%
+            \caption{Comparativo de Metodologias de Geração de Testes}%
+            \label{tab:TEST_GENERATION_METHODS}%
+        }{%
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+            \toprule
+                \textbf{Metodologia de Geração de Testes} & \textbf{Princípio Técnico Fundamental} & \textbf{Vantagem em Ecossistemas Ágeis} & \textbf{Limitação Crítica (O Gargalo Semântico)} \\
+            \midrule
+                Search-Based Software Testing (SBST) & Algoritmos Genéticos e Otimização Meta-heurística & Maximiza a cobertura estrutural de código de forma rápida e escalável. & Cegueira Semântica: Não compreende restrições de domínio ou regras de negócio implícitas. \\
+            \addlinespace
+                Execução Simbólica e Concólica & Análise Matemática Formal de Caminhos e Solucionadores SMT & Encontra caminhos obscuros e exceções matemáticas (casos extremos). & Explosão de Caminhos: Colapsa em códigos de alta complexidade e interações externas. \\
+            \addlinespace
+                Modelos de Linguagem Generativos (LLMs) & Redes Neurais Profundas e Processamento de Linguagem Natural & Inferência de intenção a partir do contexto textual do código. & Alucinação de Oráculo: Pode gerar asserções plausíveis, mas semanticamente incorretas. \\
+            \bottomrule
+        \end{tabularx}%
+        }{%
+            \fonte{Elaborado pelo autor (2026).}%
+        }
+    \end{table}
+
+    \FloatBarrier
+
+    \section{Manutenção Resiliente e Automação Auto-Corretiva (Self-Healing)}
+
+        Para mitigar a severa obsolescência dos artefatos de teste e estancar a hemorragia de recursos causada pelo esforço massivo do débito técnico, a engenharia de qualidade testemunha o advento de tecnologias de ponta designadas como automação autocorretiva, universalmente referidas na indústria como tecnologias de self-healing (autocura). O conceito de self-healing em software inspira-se nos sistemas biológicos; assim como o sistema imunológico humano detecta uma ferida e ativa mecanismos autônomos para coagular o sangue e regenerar o tecido sem exigir pensamento consciente, um sistema de testes com autocura possui algoritmos que monitoram a sua própria execução e reparam dinamicamente as rupturas no fluxo de validação à medida que elas ocorrem, preservando a integridade da suíte de testes.
+
+        Para compreender o impacto dessa tecnologia, é útil retomar a analogia do labirinto e do robô. Na automação clássica, se a porta principal do labirinto fosse pintada de verde em vez de azul, o robô, instruído a abrir a porta azul, paralisaria e reportaria um erro fatal. Na automação baseada em self-healing, essas abordagens utilizam algoritmos sofisticados de Inteligência Artificial, visão computacional e Modelos de Linguagem de Grande Escala (LLMs) para atualizar localizadores e componentes de teste de maneira autônoma quando a aplicação sofre mutações estruturais. Em vez de depender de um único indicador, o sistema cria um modelo multidimensional do elemento durante a primeira execução bem-sucedida; quando a aplicação muda, algoritmos vasculham a nova interface e deduzem o novo caminho lógico com base na similaridade semântica dos atributos preservados.
+
+        As evidências empíricas acerca do potencial e dos limites da adoção dessas estratégias merecem análise cuidadosa. Na literatura recente, acoplamentos entre frameworks web e LLMs mostraram viabilidade na atualização dinâmica de localizadores quebrados \cite{kim2024selfhealing,abhichandani2025ai}, enquanto estudos de padronização e automação assistida indicam reduções médias de esforço manual da ordem de 64,2\% em contextos avaliados \cite{carvalho2025artemis}. Em revisões sistemáticas sobre prevenção e reparo de quebras de testes, contudo, \citeonline{imtiaz2019systematic} ressaltam que grande parte das técnicas propostas ainda requer validação manual das correções candidatas e carece de avaliação ampla em múltiplos ecossistemas industriais.
+
+        Adicionalmente aos mecanismos de autocura durante a execução, pesquisas recentes investigaram agentes personalizados orientados à IA para apoiar as fases de especificação e desenho dos cenários de teste antes da codificação. Tradicionalmente, traduzir requisitos de negócio e protótipos de telas em roteiros estruturados demanda esforço analítico elevado. Em um relato de experiência industrial, \citeonline{lima2025automated} reportaram redução de 54,76\% no tempo de mapeamento de módulos - de 420 minutos para 190 minutos - mantendo revisão por analista de QA.
+
+        No estudo reportado por \citeonline{lima2025automated}, essa redução de tempo foi acompanhada da cobertura dos requisitos formais previstos na documentação analisada, contemplando fluxos positivos (``caminhos felizes''), fluxos negativos e validações de formulários, sempre sob curadoria humana final \cite{istqb2025ctgenai}.
+
+        Apesar desses avanços, a literatura adverte para os riscos da autonomia irrestrita na manutenção e criação de testes. A aplicação de IA agêntica nesses domínios reconfigura o Problema do Oráculo \cite{barr2015oracle} sob o fenômeno do ``Deslocamento do Oráculo'' (\textit{Oracle Displacement Problem}) \cite{molinelli2025do,bodicoat2025understanding}. Se um sistema autônomo dispõe de permissão irrestrita para alterar asserções com o intuito de restabelecer a execução verde da suíte, corre-se o risco concreto de reinterpretar uma regressão genuína do sistema como comportamento esperado, tornando indispensáveis barreiras de verificação e pontos explícitos de supervisão humana (\textit{human-in-the-loop}) nas decisões de maior risco \cite{istqb2025ctgenai,lee2026practical}.
+
+    \section{A Orquestração Multiagente e a Arquitetura Híbrida (ARTeMIS)}
+    
+        A aplicação direta de Modelos de Linguagem de Grande Escala (LLMs) operando de forma isolada e singular em tarefas sensíveis de reescrita, padronização e validação de casos de teste esbarra nas limitações arquitetônicas da inferência generativa monolítica \cite{naqvi2026rise}. Quando se exige de uma única instância de LLM que atue simultaneamente como analista de requisitos de negócios, programador de código e revisor crítico, o modelo tende a degradar a aderência às restrições primárias, incorrendo em alucinações, desvios semânticos e inconsistências lógicas nas cadeias de raciocínio \cite{li2024large,shinn2023reflexion}.
+
+        Para mitigar tais limitações, a literatura aponta uma evolução consistente em direção a arquiteturas multiestágio e a Sistemas Multiagente (MAS - do inglês \textit{Multi-Agent Systems}) \cite{naqvi2026rise,witt2026agentes}, bem como à integração entre agentes deliberativos BDI e algoritmos de planejamento simbólico clássico \cite{meneguzzi2013planning,herzig2016bdi,xu2024practical}. Em vez de depender de um único agente generalista, a abordagem MAS decompõe o problema entre múltiplos agentes com papéis estreitos, contratos explícitos e validação cruzada \cite{shinn2023reflexion,archibald2022verifying}.
+    
+        O framework ARTeMIS (\textit{Agent-based Rewriting and Test Case Management with Intelligent Supervision}) ilustra essa mudança de paradigma no domínio de padronização textual de testes ao modularizar responsabilidades entre agentes especializados \cite{carvalho2025artemis}. O propósito central do ARTeMIS é intervir em bases industriais repletas de casos de teste em linguagem natural despadronizados ou ambíguos e apoiar sua reescrita estruturada. Para alcançar esse objetivo, a arquitetura estabelece um ecossistema híbrido dividido em duas frentes complementares.
+
+        O primeiro componente estrutural é a Classificação Híbrida de Componentes. O ARTeMIS combina classificadores estatísticos supervisionados clássicos, como o algoritmo Random Forest com 100 árvores de decisão, garantindo alta precisão estatística. Esses classificadores analisam vetores matemáticos complexos gerados por modelos neurais como o SentenceTransformers. Adicionalmente, o sistema integra mecanismos de Recuperação Aumentada por Geração (RAG). O RAG atua dando ao sistema acesso a um banco de dados com informações históricas da empresa, fornecendo contexto em tempo real para evitar alucinações. Juntos, categorizam os componentes de casos de teste em estruturas organizadas: Resumo (Summary), Configuração Inicial (Initial Setup) e Passos do Teste (Test Steps), refinando estes últimos em taxonomias lógicas como Condicional, Listagem, Parametrizado e Passivo.
+
+        O segundo pilar arquitetônico, onde reside o cerne da orquestração multiagente, é o mecanismo de Reescrita e Validação Reflexiva Iterativa. Uma vez classificados, os componentes não sofrem uma simples ``tradução'' unidirecional. Eles são submetidos a ciclos controlados de reescrita e validação através de um debate orquestrado entre dois agentes dedicados: o Rewriter Agent (Agente Reescritor) e o Validator Agent (Agente Validador). O Reescritor formula a nova versão do texto aderindo a regras estritas de padronização corporativa. A saída é então entregue ao Validador, que examina a nova versão comparando-a com o significado semântico original; se detectar perda de contexto, devolve uma crítica construtiva instruindo o Reescritor a corrigir as falhas. Esse debate iterativo é limitado a um limiar empírico de $k=30$ iterações de reflexão mútua.
+
+        \begin{table}[htb]
+            \IBGEtab{%
+                \caption{Camadas da Arquitetura ARTEMIS}%
+                \label{tab:ARTEMIS_ARCHITECTURE}%
+            }{%
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                \toprule
+                    \textbf{Camada da Arquitetura ARTEMIS} & \textbf{Abordagem / Tecnologia Utilizada} & \textbf{Propósito Prático na Padronização de Testes} \\
+                \midrule
+                Ingestão e Classificação Híbrida & Machine Learning Tradicional (Random Forest) e Vetores SentenceTransformers & Desmonta roteiros de teste legados, caóticos e sem padrão, classificando com rigor científico o que é pré-condição, passo ou ação. \\
+                \addlinespace
+                Ancoragem Semântica (RAG) & Banco de dados vetorial e Busca Semântica & Impede que a IA generativa sofra ``alucinações'', ancorando as respostas em exemplos reais e contextuais da própria documentação da empresa. \\
+                \addlinespace
+                Execução Generativa Iterativa & Agente Reescritor (Rewriter Agent) & Responsável pela criatividade constrangida: reformula a linguagem natural seguindo padrões industriais estritos e taxonomias definidas. \\
+                \addlinespace
+                Supervisão e Refinamento & Agente Validador (Validator Agent) com limite iterativo ($k=30$) & Funciona como o oráculo semântico interno do sistema: analisa a versão reescrita, detecta distorções de significado e exige correções mecânicas. \\
+                \bottomrule
+            \end{tabularx}%
+            }{%
+                \fonte{Elaborado pelo autor (2026).}%
+            }
+        \end{table}
+
+        \FloatBarrier
+
+        Essa supervisão iterativa evidencia o potencial dos sistemas multiagente na mitigação de gargalos de padronização documental: nos experimentos reportados por \citeonline{carvalho2025artemis}, o ARTeMIS elevou a Acurácia Base ($ACC_m$) de 41\% nos modelos isolados para 80\% na avaliação manual de Passos de Teste móveis ao longo de até $k=30$ iterações. Cumpre destacar, todavia, que o ARTeMIS atua sobre descrições textuais de testes, e não sobre reparo de código E2E executável em navegador real.
+
+    \section{Limites Semânticos do Reparo Autônomo e Segurança Operacional de Agentes}
+
+        Embora a convergência executável (fazer um teste quebrado voltar a passar) seja frequentemente utilizada como métrica primária em ferramentas de autocura, a literatura de reparo automatizado demonstra que \textbf{aprovação sintática e execução verde não equivalem à preservação da intenção semântica do teste} \cite{xiong2018identifying,yaraghi2025automated,lee2026practical}. No campo clássico de reparo de programas baseado em testes, \citeonline{xiong2018identifying} comprovaram que suítes de teste incompletas ou pouco restritivas aceitam regularmente \textit{patches} plausíveis, porém semanticamente incorretos (\textit{patch overfitting}), exigindo heurísticas adicionais de correção ou revisão humana. Na mesma linha, a revisão sistemática de \citeonline{imtiaz2019systematic} evidencia que técnicas de reparo de testes quebrados frequentemente dependem de validação manual dos reparos candidatos para evitar degradação silenciosa da suíte.
+
+        Especificamente no reparo de casos de teste conduzido por LLMs, \citeonline{yaraghi2025automated} demonstraram que modelos generativos podem produzir código executável que suprime verificações relevantes ou descaracteriza o alvo original do teste, recomendando avaliar explicitamente a qualidade semântica dos reparos plausíveis para além de \textit{exact match} ou mera executabilidade. De forma convergente, em estudo multiagente recente sobre reparo autônomo de testes, \citeonline{lee2026practical} observaram que, embora agentes guiados por LLMs alcancem convergência superficial em cerca de 70\% das quebras analisadas, ocorrem recorrentemente \textbf{enfraquecimento de asserções} (\textit{assertion weakening} - como substituir checagens estritas de valor por predicados genéricos de visibilidade ou veracidade) e \textbf{deleção de casos de teste} (\textit{test deletion}). Tais evidências fundamentam diretamente a necessidade de métricas dedicadas à força das asserções (\textit{assertion strength}) e a adoção de um modelo de autonomia constrangida, em vez de promessas de autonomia irrestrita.
+
+        Por fim, a literatura recente de segurança de agentes autônomos estabelece uma distinção conceitual indispensável entre a \textbf{segurança semântica do artefato gerado} (integridade do \textit{patch} de teste) e a \textbf{segurança operacional do agente em tempo de execução} \cite{shi2025progent,vijayvargiya2026openagentsafety}. Mesmo quando um agente produz código funcionalmente adequado, sua interação com ferramentas externas, terminais e repositórios Git permanece exposta a riscos operacionais, como chamadas sobreprivilegiadas e ataques indiretos de injeção de instruções (\textit{indirect prompt injection}) oriundos de artefatos inspecionados (por exemplo, textos maliciosos renderizados no DOM) \cite{shi2025progent}. Frameworks como o Progent \cite{shi2025progent} e o OpenAgentSafety \cite{vijayvargiya2026openagentsafety} demonstram que a proteção efetiva de agentes requer políticas explícitas de menor privilégio (\textit{least privilege}) nas fronteiras de uso de ferramentas (\textit{tool-use}), complementando os \textit{guardrails} estáticos aplicados sobre o código de teste. A Tabela~\ref{tab:CORRELATOS} sintetiza o posicionamento arquitetural desta monografia perante os estudos correlatos.
+
+        \begin{table}[htb]
+            \small
+            \IBGEtab{%
+                \caption{Posicionamento comparativo diante dos trabalhos correlatos (em tarefas e métricas distintas)}%
+                \label{tab:CORRELATOS}%
+            }{%
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                \toprule
+                    \textbf{Estudo} & \textbf{Tarefa / Mecanismo} & \textbf{Escopo e Achado Principal} & \textbf{Integração Desta Pesquisa} \\
+                \midrule
+                    \citeonline{carvalho2025artemis} (ARTeMIS) & Reescrita textual de \textit{Test Steps} (\textit{Rewriter}+\textit{Validator}, RAG) & Acurácia manual de 41\% para 80\% em padronização textual ($k=30$) & Adapta o ciclo reescritor--validador para código E2E executável com \textit{rollback} atômico \\
+                \addlinespace
+                    \citeonline{lima2025automated} & Geração de casos de teste com agente customizado & $-54,76\%$ no tempo de especificação sob revisão de QA & Atua pós-especificação usando matriz JSON e Prolog/STRIPS na manutenção \\
+                \addlinespace
+                    \citeonline{kim2024selfhealing}; \citeonline{abhichandani2025ai} & \textit{Self-healing} de seletores web (Selenium + LLM/ML) & Adaptação dinâmica de localizadores em falhas de UI & Triagem prévia entre \texttt{SCRIPT\_DEFECT} e \texttt{SYSTEM\_BUG} antes da síntese \\
+                \addlinespace
+                    \citeonline{xiong2018identifying}; \citeonline{imtiaz2019systematic} & Correção de \textit{patches} e reparo de quebras de testes & Suítes fracas aceitam \textit{patches} incorretos; necessidade de validação adicional & Combina oráculo simbólico STRIPS, reteste integral do arquivo e retenção \texttt{HOLD} \\
+                \addlinespace
+                    \citeonline{yaraghi2025automated}; \citeonline{lee2026practical} & Reparo automatizado de testes com LLMs e multiagentes & Risco de supressão e enfraquecimento de asserções ($\sim 70\%$ convergência superficial) & Impõe 7 barreiras estáticas (\texttt{B1--B7} com \texttt{ASP}), embora no nível léxico-estrutural \\
+                \addlinespace
+                    \citeonline{meneguzzi2013planning}; \citeonline{xu2024practical} & Integração entre agentes BDI e planejamento clássico & Semântica operacional e síntese de planos em arquiteturas BDI & Aplicação em CI/CD com verificação formal CTL em estrutura de Kripke \\
+                \addlinespace
+                    \citeonline{shi2025progent}; \citeonline{vijayvargiya2026openagentsafety} & Segurança operacional e controle de privilégios em agentes & Guardrails textuais não substituem fronteiras formais de \textit{tool-use} & Separa integridade do \textit{patch} (\texttt{B1--B7}) do escopo operacional restrito do \texttt{GitManager} \\
+                \bottomrule
+            \end{tabularx}%
+            }{%
+                \fonte{Elaborado pelo autor com base na revisão da literatura (2026).}%
+            }
+        \end{table}
+
+        \FloatBarrier
+
+    \chapter{OBJETIVOS GERAIS E ESPECÍFICOS}
+
+        A automação de testes de software enfrenta desafios recorrentes diante das mudanças contínuas nas interfaces de usuário (UI) e dos ciclos curtos de desenvolvimento em esteiras de Integração e Entrega Contínuas (CI/CD) \cite{hyun2024impact,istqb2024cttas}. Tradicionalmente, os scripts de teste interagem com a camada de apresentação por meio de localizadores rígidos, como expressões XPath e seletores CSS estáticos. Sempre que a estrutura visual da interface é refatorada, esses localizadores sofrem quebras sintáticas frequentes, fazendo com que a suíte falhe mesmo na ausência de defeitos funcionais no sistema - gerando falsos alarmes e instabilidade operacional \cite{alegroth2016maintenance,imtiaz2019systematic}.
+
+        A literatura aponta que localizadores obsoletos figuram entre as principais causas de degradação em suítes automatizadas E2E, impondo elevado esforço de manutenção manual às equipes de Garantia da Qualidade (QA) \cite{imtiaz2019systematic,yaraghi2025automated}. Como alternativa tecnológica, difundiram-se abordagens de \textit{self-healing} (autocura) apoiadas em Inteligência Artificial (IA), voltadas a inspecionar a estrutura atualizada da tela diante de uma falha e sintetizar um localizador substituto compatível \cite{kim2024selfhealing,abhichandani2025ai}.
+
+        Apesar desse potencial, a adoção irrestrita de Grandes Modelos de Linguagem (LLMs) na autocura introduz riscos semânticos severos \cite{molinelli2025do,bodicoat2025understanding}. Sem ancoragem formal, o modelo pode incorrer em alucinação, enfraquecer asserções verificadoras ou suprimir trechos críticos do teste para simular uma execução bem-sucedida \cite{yaraghi2025automated,lee2026practical}. Mascarar uma regressão real da aplicação sob um falso status de aprovação compromete a função primária da suíte de testes como barreira de qualidade \cite{xiong2018identifying,barr2015oracle}.
+
+        Para mitigar esse risco, este trabalho adota uma arquitetura de orquestração multiagente sob autonomia delimitada \cite{naqvi2026rise,lee2026practical}. Em vez de concentrar todas as decisões em um único modelo generativo monolítico, as responsabilidades são decompostas entre controladores e agentes especializados apoiados por um planejador simbólico: um módulo consulta o oráculo formal de requisitos, outro diagnostica a natureza da falha, um terceiro sintetiza o candidato de reparo e um agente verificador audita determinística e empiricamente o código resultante antes de qualquer promoção \cite{carvalho2025artemis,shinn2023reflexion}.
+
+        É com base nessa lacuna técnico-científica que este Trabalho de Conclusão de Curso (TCC) se estrutura, combinando a flexibilidade sintática de agentes baseados em LLMs com restrições simbólicas, barreiras estáticas de contenção e governança de versionamento.
+
+    \section{Objetivo Geral}
+
+        Projetar, implementar e avaliar formal e empiricamente um framework neuro-simbólico de orquestração multiagente para manutenção adaptativa e controlada de testes automatizados E2E em pipelines de CI/CD, com a finalidade de:
+
+        \begin{enumerate}
+            \item Viabilizar a recuperação automatizada de quebras sintáticas de interface em classes \textit{Page Object} nos cenários avaliados;
+            \item Distinguir, dentro do escopo formalizado pela especificação normativa do produto, defeitos cosméticos de script (\texttt{SCRIPT\_DEFECT}) de regressões funcionais da aplicação (\texttt{SYSTEM\_BUG});
+            \item Reduzir o tempo operacional de recuperação da esteira de CI/CD, preservando a estrutura léxico-estrutural das asserções contra mutilações estocásticas.
+        \end{enumerate}
+
+    \section{Objetivos Específicos}
+
+        Para alcançar o objetivo geral, a pesquisa desdobra-se em cinco objetivos específicos correspondentes às etapas construtivas e avaliativas do artefato:
+
+    \subsection{Objetivo Específico 1: Mapeamento de Falhas e Diagnóstico Simbólico}
+
+        Estabelecer uma taxonomia operacional para classificar falhas em testes web E2E e desvios gerados por agentes de IA, discriminando quebras sintáticas de localizadores de regressões reais das regras de negócio (Tabela~\ref{tab:ERROR_CATEGORIZATION}).
+
+        Antes de autorizar qualquer tentativa de reparo, o sistema confronta a telemetria de falha com a base normativa em BDD e Prolog/STRIPS \cite{fikes1971strips}, vetando intervenções autônomas quando o erro indicar violação funcional do Sistema Sob Teste e restringindo a autocura às falhas de mapeamento estrutural de UI.
+
+        \begin{table}[htb]
+            \IBGEtab{%
+                \caption{Classificação de Erros e Comportamento Deliberativo Esperado}%
+                \label{tab:ERROR_CATEGORIZATION}%
+            }{%
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                \toprule
+                    \textbf{Categoria do Erro} & \textbf{Descrição do Comportamento} & \textbf{Ação do Framework} \\
+                \midrule
+                    F1: Alucinação ou Mutilação pela IA & O modelo propõe seletores inexistentes, suprime testes ou enfraquece asserções na tentativa de reparo. & Crítico. O \textit{patch} é vetado pelas barreiras estáticas e revertido atomicamente. \\
+                \addlinespace
+                    F2: Quebra Sintática de Localizador & O componente funcional permanece íntegro, mas seu seletor DOM (XPath/CSS/atributo) foi alterado. & Elegível (\texttt{SCRIPT\_DEFECT}). Aciona a síntese controlada de reparo canônico. \\
+                \addlinespace
+                    F3: Divergência ou Baixa Confiança & Incerteza diagnóstica ($\text{confiança} < 0,70$) ou esgotamento do limite de tentativas iterativas. & Moderado. Retenção em \texttt{HOLD} para revisão humana (\textit{human-in-the-loop}). \\
+                \addlinespace
+                    F4: Regressão Funcional Real & Violação de pré ou pós-condição negocial verificada contra o oráculo do Sistema Sob Teste. & Bloqueante (\texttt{SYSTEM\_BUG}). Interrompe a esteira (\texttt{FAIL\_PIPELINE}) sem alterar o teste. \\
+                \bottomrule
+            \end{tabularx}%
+            }{%
+                \fonte{Elaborado pelo autor (2026).}%
+            }
+        \end{table}
+
+        \FloatBarrier
+
+    \subsection{Objetivo Específico 2: Arquitetura Multiagente Deliberativa BDI}
+
+        Modelar, implementar e verificar formalmente uma arquitetura hierárquica inspirada no paradigma \textit{Belief-Desire-Intention} (BDI) composta por quatro controladores (Estratégico, Planejador Simbólico, Tático e Executivo) \cite{meneguzzi2013planning,archibald2022verifying}.
+
+        A separação estrita entre o agente analista (\texttt{AnalystAgent}), o agente curador (\texttt{HealerAgent}) e o agente verificador determinístico (\texttt{VerifierAgent}), somada à checagem formal do espaço de estados em estrutura de Kripke (CTL), visa eliminar autoaprovações enviesadas do modelo generativo \cite{carvalho2025artemis,lee2026practical}.
+
+    \subsection{Objetivo Específico 3: Motor de Autocura Orientado a Page Objects Canônicos}
+
+        Desenvolver o mecanismo de inspeção de telemetria e árvore de acessibilidade DOM capaz de mapear falhas aos arquivos canônicos do padrão \textit{Page Object Model} (POM) \cite{istqb2024cttas}, ponderar escores de confiança diagnóstica (com \textit{fallback} heurístico determinístico) e sintetizar localizadores semânticos resilientes sob laço iterativo curto inspirado em \textit{Reflexion} \cite{shinn2023reflexion}.
+
+    \subsection{Objetivo Específico 4: Quality Gates Anti-Mutilação e Governança de Versionamento}
+
+        Implementar portões determinísticos de qualidade (\textit{Quality Gates}) compostos por sete barreiras estáticas anti-mutilação (\texttt{B1--B7}, incluindo Preservação Semântica de Força de Asserção - \texttt{ASP}), reteste duplo com \textit{rollback} atômico e governança de \textit{Pull Requests} em três níveis (\texttt{PROMOTE}, \texttt{HOLD} e \texttt{ROLLBACK}), separando a integridade estática do \textit{patch} das fronteiras operacionais de escrita no repositório \cite{lee2026practical,shi2025progent}.
+
+    \subsection{Objetivo Específico 5: Avaliação Empírica e Formal no Ecossistema MonetizAI}
+
+        Avaliar o artefato sobre a plataforma financeira \textit{full-stack} \textbf{MonetizAI} (33 testes E2E em Playwright), combinando \textit{benchmark} controlado, execuções reais em CI/CD (GitHub Actions), cenários adversariais inéditos multi-módulo (\texttt{U1--U5}) e verificação formal CTL, por meio dos seguintes indicadores:
+
+        \begin{enumerate}
+            \item \textbf{FDA (\textit{Failure Diagnosis Accuracy}):} exatidão diagnóstica na separação entre \texttt{SCRIPT\_DEFECT} e \texttt{SYSTEM\_BUG};
+            \item \textbf{TSR (\textit{Test Self-Healing Success Rate}):} proporção de defeitos sintáticos de script efetivamente reparados e validados em navegador real;
+            \item \textbf{NRR (\textit{Non-Regression Rate}) e ASP (\textit{Assertion Strength Preservation}):} contenção estática pós-endurecimento contra supressão de testes, regressões no arquivo afetado e enfraquecimento léxico-estrutural de \textit{matchers} ($\text{ASP} \ge 1,00$);
+            \item \textbf{Estimativa de Redução do MTTR (\textit{Mean Time To Repair}):} comparação estimativa entre o tempo de recuperação autônoma observado em CI/CD e as faixas de referência de manutenção manual reportadas na literatura \cite{alegroth2016maintenance,lima2025automated,yaraghi2025automated}.
+        \end{enumerate}
+
+    \chapter{METODOLOGIA}
+
+        A presente investigação enquadra-se metodologicamente como uma pesquisa aplicada, orientada à concepção, implementação e avaliação formal e empírica de um artefato computacional. A abordagem é quali-quantitativa, conjugando a modelagem simbólica das crenças e intenções BDI com a mensuração objetiva dos indicadores de desempenho e integridade (\texttt{FDA}, \texttt{TSR}, \texttt{NRR}, \texttt{ASP} e estimativa de \texttt{MTTR}) \cite{wohlin2012experimentation}. Os procedimentos técnicos foram conduzidos sob o paradigma da \textit{Design Science Research} (DSR) \cite{hevner2004design}, seguindo o modelo iterativo de seis etapas consolidado por \citeonline{peffers2007design}. O protocolo experimental articulou injeção controlada de falhas, observação \textit{in vivo} em esteira de CI/CD, validação \textit{live} multi-módulo em \textit{sandboxes} isolados e checagem formal de modelos (\textit{model checking}).
+
+        \section{Ciclos e Fases da Design Science Research (DSR)}
+
+            O desenvolvimento evolutivo do artefato ocorreu entre os meses de maio e novembro de 2026, materializado por meio de 132 \textit{commits} auditáveis distribuídos por um ecossistema de 7 repositórios Git e um diretório documental de apoio. A Tabela~\ref{tab:DSR_PHASES} detalha a correspondência entre as fases do projeto e as seis etapas da metodologia DSR \cite{peffers2007design}.
+
+            \begin{table}[htb]
+                \IBGEtab{%
+                    \caption{Fases da Design Science Research (DSR)}%
+                    \label{tab:DSR_PHASES}%
+                }{%
+                \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                    \toprule
+                    \textbf{Etapa DSR (\citeonline{peffers2007design})} & \textbf{Fase Correspondente no Projeto de Pesquisa} & \textbf{Atividades Executadas e Artefatos Produzidos} \\
+                    \midrule
+                        1. Identificação do Problema & Fase 0 e 1: Diagnóstico de Gargalos QA. & Levantamento do esforço de manutenção em suítes GUI/E2E e catalogação dos modos de falha por \textit{Oracle Displacement} e \textit{assertion weakening} com base nos \textit{syllabi} ISTQB e na literatura recente. \\
+                    \addlinespace
+                        2. Definição de Objetivos & Fase 2: Formalização do Oráculo. & Estabelecimento do requisito arquitetural de separar \texttt{SCRIPT\_DEFECT} de \texttt{SYSTEM\_BUG} no escopo modelado e auditoria lógica dos operadores STRIPS/Prolog contra \textit{deadlocks}. \\
+                    \addlinespace
+                        3. Design e Desenvolvimento & Fase 3 e 4: Construção do Núcleo BDI e SUT. & Implementação do ecossistema MonetizAI (React, Django), da suíte E2E em Playwright/POM (33 testes, 96 asserções) e do orquestrador Python BDI multi-provedor integrado à infraestrutura Terraform AWS. \\
+                    \addlinespace
+                        4. Demonstração & Fase 5: Benchmark Controlado de Falhas. & Submissão do framework a cenários controlados (\texttt{scenarios/runner.py}) com provedores determinísticos para isolar a lógica deliberativa frente a mutações de UI e regressões injetadas. \\
+                    \addlinespace
+                        5. Avaliação Empírica e Formal & Fase 6: Execuções \textit{In Vivo}, Hardening e Ampliação. & Execução real no GitHub Actions; registro do incidente no \texttt{PR \#14} (73 linhas suprimidas, retido em \texttt{HOLD}), retroalimentando o ciclo DSR com correção de assincronismo (\texttt{5bbbee0}), 7 barreiras estáticas (\texttt{d505498} + \texttt{B7/ASP}), verificação CTL em Kripke (1.004 estados) e 5 cenários adversariais inéditos (\texttt{U1--U5}). \\
+                    \addlinespace
+                        6. Comunicação & Transversal: Disseminação Acadêmica. & Consolidação dos artefatos de verificação, matrizes JSON de rastreabilidade, protocolos de reprodutibilidade e redação desta monografia com delimitação explícita de ameaças à validade. \\
+                    \bottomrule
+                \end{tabularx}%
+                }{%
+                    \fonte{Elaborado pelo autor (2026).}%
+                }
+            \end{table}
+
+            \FloatBarrier
+
+            A natureza iterativa do ciclo DSR mostrou-se decisiva ao registrar, durante a avaliação em esteira real, uma tentativa concreta de mutilação de teste pelo LLM sob condição de corrida assíncrona, motivando o endurecimento estático do verificador antes de qualquer promoção automática à ramificação principal.
+        
+        \section{O Ecossistema MonetizAI e Delimitação do Ambiente de Teste}
+
+            Para conferir representatividade funcional de domínio ao estudo experimental - ainda que circunscrito a um único Sistema Sob Teste (SUT), conforme delimitado na seção de ameaças à validade -, desenvolveu-se a plataforma financeira \textit{full-stack} \textbf{MonetizAI}. O sistema contempla cálculos de faturamento em competência $M+1$, controle de acesso baseado em papéis (RBAC), internacionalização e painéis analíticos assíncronos. A arquitetura computacional soma 132 \textit{commits} auditáveis distribuídos nos sete repositórios descritos na Tabela~\ref{tab:MONETIZAI_ECOSYSTEM}.
+
+            \begin{table}[htb]
+                \small
+                \IBGEtab{%
+                    \caption{Detalhamento do Ecossistema MonetizAI}%
+                    \label{tab:MONETIZAI_ECOSYSTEM}%
+                }{%
+                \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                    \toprule
+                        \textbf{Diretório / Repositório Git} & \textbf{Função Arquitetural no Ecossistema de Pesquisa} & \textbf{Volumetria Documentada e Tecnologias-Chave} \\
+                    \midrule
+                        \texttt{finance-app-frontend} & Camada de Apresentação (SUT) e Acionamento CI/CD & 43 \textit{commits}. React 19.3.1, Vite 8, TypeScript e Tailwind CSS. Abriga o \textit{workflow} \texttt{deploy.yml} (\texttt{test-e2e}, \texttt{build-and-deploy}, \texttt{merge-self-healing-pr}). \\
+                    \addlinespace
+                        \texttt{finance-app-backend} & Camada de Serviços, Regras de Negócio e Persistência (SUT) & 21 \textit{commits}. Python, Django 6 / DRF 3.18.3, JWT e PostgreSQL. Implementa RBAC, transações estornáveis e faturas $M+1$. \\
+                    \addlinespace
+                        \texttt{finance-app-test-automation} & Suíte de Automação de Testes E2E (Alvo da Autocura) & 27 \textit{commits}. Playwright 1.65.0 em TypeScript sob padrão POM e AAA: 10 classes POM, 7 arquivos \texttt{.spec.ts}, 33 testes E2E e 96 asserções. \\
+                    \addlinespace
+                        \texttt{\seqsplit{finance-self-healing-framework}} & Artefato Computacional Proposto (Núcleo Multiagente BDI) & 19 \textit{commits}. Python 3.11+. Integra 4 controladores, fábrica multi-provedor LLM, barreiras \texttt{B1--B7}, verificador Kripke CTL, \textit{benchmark} \texttt{U1--U5} e 30 testes internos. \\
+                    \addlinespace
+                        \texttt{finance-app-product} & Base Formal da Verdade e Planejador Simbólico (Oráculo) & 13 \textit{commits}. Especificação normativa (77 itens), 26 Histórias de Usuário BDD, 27 operadores STRIPS em Prolog e \texttt{traceability\_matrix.json}. \\
+                    \addlinespace
+                        \texttt{finance-app-terraform} & Infraestrutura em Nuvem como Código (IaC) & 5 \textit{commits}. Módulos HCL para provisionamento na AWS (VPC, IAM, ECR, S3, EC2) e implantação via Systems Manager (SSM). \\
+                    \addlinespace
+                        \texttt{finance-app-tcc} & Repositório de Artefatos Científicos e Reprodutibilidade & 4 \textit{commits}. Documentação técnica auditável, protocolos experimentais e código-fonte LaTeX da pesquisa. \\
+                    \bottomrule
+                \end{tabularx}%
+                }{%
+                    \fonte{Elaborado pelo autor (2026).}%
+                }
+            \end{table}
+
+            \FloatBarrier
+
+            A suíte de testes E2E adota o padrão \textit{Page Object Model} (POM) \cite{istqb2024cttas} combinado à estrutura \textit{Arrange-Act-Assert} (AAA), isolando os localizadores DOM em 10 classes TypeScript (\texttt{BasePage.ts} e 9 páginas de domínio) e distribuindo os \textbf{33 casos de teste} e as \textbf{96 chamadas \texttt{expect()}/\texttt{expect.poll()}} em 7 arquivos de especificação (\texttt{auth}: 5 testes/9 asserções; \texttt{credit\_cards}: 7/34; \texttt{dashboard}: 4/11; \texttt{homepage}: 4/12; \texttt{settings}: 4/12; \texttt{transactions}: 5/12; \texttt{users}: 4/6). O perfil empírico desses 96 \textit{matchers} originais - composto por checagens de visibilidade (\texttt{toBeVisible}: 47; \texttt{toBeNull}: 3), igualdade/texto exato (\texttt{toBe}: 12; \texttt{toHaveText}: 10; \texttt{toHaveValue}: 7; \texttt{toContain}: 6; \texttt{toContainText}: 4; \texttt{toHaveCount}: 3; \texttt{toHaveURL}: 1; \texttt{toEqual}: 1; \texttt{toBeLessThanOrEqual}: 1) e predicados genéricos (\texttt{toBeTruthy}: 1; \texttt{toString}: 1) - fundamentou diretamente a calibração ordinal de pesos da barreira semântica \texttt{B7} (\texttt{ASP}).
+
+            Cumpre explicitar uma \textbf{delimitação metodológica de ambiente} essencial para a interpretação correta dos resultados: os cenários E2E executados na esteira utilizam interceptação determinística de rotas HTTP por meio da API \texttt{page.route} do Playwright. Essa decisão de engenharia reduz significativamente o não-determinismo (\textit{flakiness}) decorrente de latência externa e instabilidades de rede em CI/CD, permitindo isolar mutações de UI e contratos de estado no \textit{frontend}; em contrapartida, \textbf{restringe a validação empírica de efeitos reais de persistência transacional e migrações de banco de dados no \textit{backend} Django/PostgreSQL}.
+
+        \section{A Formalização do Oráculo: Engenharia de Requisitos BDD e Prolog/STRIPS}
+
+            O risco de Deslocamento do Oráculo \cite{barr2015oracle,molinelli2025do} foi endereçado no repositório \texttt{finance-app-product} mediante uma base simbólica estruturada em quatro camadas progressivas, cuja eficácia permanece \textbf{condicionada à completude e atualização dos artefatos formalmente modelados}:
+            \begin{enumerate}
+                \item \textbf{Especificação Normativa (\texttt{master\_requirements.md}):} consolida \textbf{77 itens normativos} (41 Requisitos Funcionais \texttt{RF-*}, 24 Regras de Negócio \texttt{RN-*} e 12 Restrições Técnicas \texttt{RT-*}) distribuídos nos sete módulos funcionais (\texttt{AUT}, \texttt{USR}, \texttt{TRN}, \texttt{DSH}, \texttt{CFG}, \texttt{CRD} e \texttt{HOM}), além de 5 diretivas \texttt{ACT\_ERROR\_*}, 44 contratos semânticos de seletores e 10 mapeamentos de estado STRIPS;
+                \item \textbf{Histórias de Usuário em BDD:} \textbf{26 arquivos \texttt{US-*.md}} estruturados em cláusulas \textit{Given-When-Then}, servindo de lastro legível por humanos para as pré e pós-condições formais;
+                \item \textbf{Operadores Lógicos STRIPS em Prolog (\texttt{operadores\_planejador.pl}):} segundo o formalismo clássico de \citeonline{fikes1971strips}, cada ação do domínio é modelada pela tripla matemática da Equação~\ref{eq:strips_operador}:
+            \end{enumerate}
+
+            \begin{equation}
+                \label{eq:strips_operador}
+                \text{Operador}(a) = \langle \text{Pre}(a), \text{Add}(a), \text{Del}(a) \rangle
+            \end{equation}
+            
+            Produzindo a transição de estados $S' = (S \setminus \text{Del}(a)) \cup \text{Add}(a)$ exclusivamente quando $\text{Pre}(a) \subseteq S$, onde, a título de exemplo operacional:
+            \begin{itemize}
+                \item $\text{Pre}(a)$: pré-condições exigidas no estado corrente (por exemplo, o operador \texttt{alternar} \texttt{\_status\_fatura} requer o predicado \texttt{permissao\_operacional(Usuario)});
+                \item $\text{Add}(a)$ e $\text{Del}(a)$: listas de adição e remoção que definem as pós-condições válidas após a transição.
+            \end{itemize}
+
+            Na quarta camada, a \textbf{Matriz Central de Rastreabilidade (\texttt{traceability\_} \texttt{matrix.json})} vincula deterministicamente os 7 arquivos \texttt{.spec.ts} e seus 33 cenários de teste às 26 Histórias de Usuário, aos \textbf{27 operadores STRIPS} (\texttt{AUT}: 3; \texttt{USR}: 3; \texttt{TRN}: 6; \texttt{DSH}: 3; \texttt{CFG}: 2; \texttt{CRD}: 7; \texttt{HOM}: 2; e 1 auxiliar de navegação) sobre \textbf{46 predicados dinâmicos (\texttt{:- dynamic})} e a \textbf{50 referências normativas}. Assim, diante de uma falha reportada pelo navegador Chromium, o orquestrador injeta os predicados e contratos correspondentes diretamente no contexto estruturado do agente analista, restringindo a margem de inferência livre do LLM às fronteiras declaradas na especificação.
+
+        \section{Protocolo Experimental em Três Frentes Complementares}
+
+            Seguindo as diretrizes de engenharia de software experimental de \citeonline{wohlin2012experimentation}, o desenho de avaliação separa rigorosamente as unidades analíticas da suíte E2E da aplicação (33 casos) da bateria interna de verificação do próprio motor (30 testes unitários e formais), organizando-se em três frentes complementares:
+            \begin{enumerate}
+                \item \textbf{Frente 1 - Benchmark Controlado (\texttt{scenarios/runner.py}):} execução determinística com provedores simulados (\texttt{MockOracle}, \texttt{MockHealer} e \texttt{MockMixed}) cobrindo 3 cenários e 4 eventos de falha (C1 em \texttt{US-AUT-03}, C2 em \texttt{US-CFG-01}/\texttt{SettingsPage} \texttt{.ts} e C3 misto em \texttt{US-TRN-01} + \texttt{RN-TRN-02}/\texttt{TransactionsPage.ts}) para auditar isoladamente a deliberação BDI sem ruído de rede;
+                \item \textbf{Frente 2 - Experimentos \textit{In Vivo} em CI/CD Real:} três execuções selecionadas em máquinas virtuais \texttt{ubuntu-24.04} do GitHub Actions operando o modelo em nuvem \texttt{gemini-3.1-flash-lite} (\texttt{GeminiLLMProvider}) contra \textit{builds} reais (\texttt{vite preview}) em Chromium \textit{headless};
+                \item \textbf{Frente 3 - Validação \textit{Live} Integral, Cenários Adversariais Inéditos (\texttt{U1--U5}) e Verificação Formal:} execução completa dos 33 testes E2E em navegador real, submissão a cinco cenários adversariais inéditos multi-módulo (\texttt{users}, \texttt{dashboard} e \texttt{transactions}) em \textit{sandboxes} isolados (combinando telemetria diagnóstica real na nuvem com ciclo reprodutível de síntese e reteste em Chromium) e checagem exaustiva de propriedades temporais CTL sobre o modelo de Kripke do orquestrador.
+            \end{enumerate}
+
+\chapter{ARQUITETURA MULTIAGENTE E O MOTOR DE AUTOCURA}
+
+    A concepção arquitetural do artefato afasta-se de abordagens reativas puramente visuais ao operacionalizar um processamento neuro-simbólico inspirado no paradigma cognitivo BDI (\textit{Belief-Desire-Intention}) acoplado ao planejamento clássico \cite{meneguzzi2013planning,herzig2016bdi,xu2024practical}. Em vez de delegar toda a cadeia decisória a uma única chamada generativa monolítica \cite{naqvi2026rise,carvalho2025artemis}, o motor estrutura o ciclo deliberativo em três transições formais - \textit{revisão de crenças} (telemetria Playwright combinada à base normativa), \textit{seleção de planos} (reparo iterativo vs. veto funcional) e \textit{compromisso de intenção} - distribuídas entre quatro controladores hierárquicos pormenorizados na Tabela~\ref{tab:MULTIANGENT_ARCHITECTURE}.
+            
+    \begin{table}[htb]
+        \small
+        \IBGEtab{%
+            \caption{Detalhamento da Arquitetura Multiagente BDI}%
+            \label{tab:MULTIANGENT_ARCHITECTURE}%
+        }{%
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+            \toprule
+                \textbf{Controlador Cognitivo BDI} & \textbf{Artefato / Componente Implementado} & \textbf{Responsabilidade Operacional e Mapeamento Cognitivo} \\
+            \midrule
+                1. Estratégico (Coordenador) & \texttt{SelfHealingOrchestrator (orchestrator.py)} & Governa o compromisso de intenções sob a invariante \textbf{Opção A} (\texttt{pipeline\_passed = all\_healed} $\land\ \neg$\texttt{has\_system\_bugs}), aplica o limiar $\text{MIN\_HEALING\_CONFIDENCE}$ $ = 0,70$, limita o ciclo a $\text{MAX\_HEALING\_ATTEMPTS}$ $ = 2$ e executa rechecagem estática pré-\textit{commit}. \\
+            \addlinespace
+                2. Planejador Simbólico (Oráculo) & \texttt{operadores\_planejador.pl} e \texttt{traceability\_matrix.json} & Fornece a base formal de crenças do domínio modelado (requisitos normativos, contratos semânticos de seletores e operadores STRIPS de pré e pós-condições) para ancorar o diagnóstico no instante da falha. \\
+            \addlinespace
+                3. Tático (Analista e Curador) & \texttt{AnalystAgent} e \texttt{HealerAgent} & O Analista (temperatura \texttt{0.1}) realiza a triagem diferencial entre \texttt{SCRIPT\_DEFECT} e \texttt{SYSTEM\_BUG} mediante contrato JSON tipado e resolve o alvo canônico (\texttt{\_resolve\_canonical\_path()}). O Curador sintetiza o \textit{patch} sob diretrizes anti-mutilação e realimentação de erro (\textit{Reflexion}). \\
+            \addlinespace
+                4. Executivo (Executor e Verificador) & \texttt{PlaywrightTestRunner}, \texttt{VerifierAgent} e \texttt{GitManager} & O Runner executa o Playwright com escape RegExp e proteção contra \textit{Zero Tests Executed}; o Verificador impõe as 7 barreiras estáticas (\texttt{B1--B7}) e o reteste com \textit{rollback} atômico; o \texttt{GitManager} resolve \textit{detached HEAD}, isola \textit{branches} e governa PRs. \\
+            \bottomrule
+        \end{tabularx}%
+        }{%
+            \fonte{Elaborado pelo autor (2026).}%
+        }
+    \end{table}
+
+    \FloatBarrier
+
+    Para desacoplar o núcleo deliberativo de fornecedores específicos de IA, a fábrica \texttt{LLMProviderFactory} abstrai cinco famílias de provedores (\texttt{gemini}, \texttt{openai}, \texttt{claude/anthropic}, \texttt{copilot/github} e \texttt{custom/ollama}), operando no \texttt{GeminiLLMProvider} com cascata automática entre sete modelos candidatos e degradação controlada. Em contraste a arquiteturas multiagente baseadas em diálogo livre em linguagem natural \cite{naqvi2026rise}, a comunicação inter-controladores utiliza contratos estritamente tipados conforme recomendado pelo syllabus CT-GenAI \cite{istqb2025ctgenai}.
+
+    \section{Triagem Diferencial, Resolução Canônica e Feedback Reflexion}
+
+        O fluxo tático inicia-se quando o \texttt{PlaywrightTestRunner} captura falhas na esteira, encapsulando mensagens de erro, \textit{stack traces} e árvores de acessibilidade em objetos estruturados \texttt{TestFailure}. O executor higieniza metacaracteres RegExp nos títulos dos casos (como colchetes em \texttt{[US-CRD-01]}) ao invocar o parâmetro \texttt{-g} e verifica explicitamente a condição \texttt{total\_tests == 0 and not failures} para impedir falsos passes decorrentes de filtros vazios (\textit{Zero Tests Executed}).
+
+        Com base nessa telemetria, o \texttt{AnalystAgent} consulta a matriz de rastreabilidade e a base STRIPS/Prolog (métodos \texttt{\_load\_matrix} e \texttt{\_get\_ground\_truth}), emitindo um diagnóstico estruturado em JSON. Para preservar a disponibilidade operacional caso a API externa do LLM enfrente limitação de taxa (\textit{rate limiting}) ou retorne saída malformada, o método \texttt{\_parse\_analysis\_response()} implementa um \textbf{Fallback Heurístico Determinístico}: padrões estritos de quebra de localizador (ex.: \texttt{``waiting for getbyrole''}, \texttt{``strict mode violation''}) são classificados como \texttt{SCRIPT\_DEFECT} com confiança nominal de $0,92$, ao passo que violações de valor ou estado negocial recebem classificação conservadora \texttt{SYSTEM\_BUG} com confiança de $0,95$ (valores calibrados internamente no projeto sobre o limiar de corte $0,70$).
+
+        Quando a falha é classificada como \texttt{SCRIPT\_DEFECT} com confiança $\ge 0,70$, aciona-se a \textbf{Resolução Canônica} (\texttt{\_resolve\_canonical\_path()}). Para evitar a dispersão de seletores diretamente nos arquivos comportamentais \texttt{.spec.ts}, o agente rastreia a classe correspondente no diretório \texttt{pages/} do padrão \textit{Page Object Model} (POM) \cite{istqb2024cttas}, concentrando o reparo na camada de abstração de interface (como ocorrido no PR \#10 em \texttt{HomePage.ts}, onde um seletor CSS acoplado foi substituído por \texttt{page.getByRole} \texttt{('navigation')}).
+
+        Na sequência, o \texttt{HealerAgent} opera em um ciclo curto inspirado no padrão \textit{Reflexion} \cite{shinn2023reflexion} - sem memória episódica persistente entre execuções distintas - e no par reescritor--validador de \citeonline{carvalho2025artemis}, restrito a $\text{MAX\_HEALING\_}$ $\text{ATTEMPTS} = 2$. Caso o candidato gerado na Tentativa 1 seja reprovado pelas barreiras estáticas ou pelo reteste empírico, o diagnóstico exato da rejeição (\texttt{previous\_attempt\_error}) realimenta o \textit{prompt} da Tentativa 2 para correção direcionada.
+
+    \section{Quality Gates: As 7 Barreiras Estáticas Anti-Mutilação (B1--B7 com ASP) e o Reteste Duplo}
+
+        A contenção contra degradações espúrias dos testes concentra-se no \texttt{VerifierAgent}. Durante a avaliação em esteira real na Run \texttt{43360198089} (candidato \texttt{PR \#14}, pré"-endurecimento), observou-se empiricamente o fenômeno de mutilação de testes documentado na literatura \cite{yaraghi2025automated,lee2026practical}: diante de uma condição de corrida assíncrona, o LLM suprimiu 73 linhas referentes ao caso \texttt{[US-CRD-06]} e removeu asserções contábeis para forçar uma execução verde (sendo retido em \texttt{HOLD} pela governança). Em resposta metodológica no ciclo DSR, o verificador foi endurecido com \textbf{sete barreiras estáticas determinísticas (\texttt{B1--B7})}, detalhadas na Tabela~\ref{tab:ANTI-MUTILATION_BARRIERS}, executadas antes de qualquer reteste em navegador.
+
+        \begin{table}[htb]
+            \small
+            \IBGEtab{%
+                \caption{Sete Barreiras Estáticas Anti-Mutilação do \texttt{VerifierAgent}}%
+                \label{tab:ANTI-MUTILATION_BARRIERS}%
+            }{%
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Barreira Estática (\texttt{\seqsplit{VerifierAgent.\_verify\_static\_rules}})} & \textbf{Mecanismo Técnico Implementado} & \textbf{Modo de Falha Mitigado} \\
+                \midrule
+                    B1. Veto a Espera Fixa e Saída Truncada & Bloqueio textual de \texttt{``waitForTimeout'' in code} aliado à exigência mínima \texttt{len(code.strip()) >= 50}. & Previne a introdução de \textit{sleeps} arbitrários (\textit{flakiness}) e o retorno de arquivos vazios ou truncados. \\
+                \addlinespace
+                    B2. Conservação dos Títulos de Teste & Comparação exata de conjuntos via expressões regulares (\texttt{\seqsplit{\_extract\_test\_titles}}) sobre blocos \texttt{test()}/\texttt{it()}. & Impede a deleção silenciosa (\textit{test deletion}) ou renomeação evasiva de cenários quebrados. \\
+                \addlinespace
+                    B3. Preservação Quantitativa de Asserções & Contagem pareada (\texttt{\_count\_assertions}) das chamadas \texttt{\seqsplit{\textbackslash bexpect(?:\textbackslash .poll)?\textbackslash s*\textbackslash (}}. & Bloqueia a remoção numérica direta de declarações \texttt{expect()} pelo modelo generativo. \\
+                \addlinespace
+                    B4. Proibição de Neutralização por Skip & Verificação restritiva de acréscimos sintáticos de \texttt{\seqsplit{\textbackslash b(?:test|it)\textbackslash .(?:skip|fixme)\textbackslash b}}. & Impede que o agente desative testes instáveis via \texttt{test.skip} ou \texttt{test.fixme} para simular aprovação. \\
+                \addlinespace
+                    B5. Bloqueio de Comentários Supressores & Varredura de blocos comentados envolvendo declarações de teste \texttt{\seqsplit{(?://|/\textbackslash *)\textbackslash s*(?:test|it)\textbackslash s*\textbackslash (}}. & Evita a neutralização de casos de teste por meio de comentários de linha ou de bloco. \\
+                \addlinespace
+                    B6. Integridade de Mocks de Rede & Inspeção multi-linha (\texttt{re.DOTALL}) sobre declarações \texttt{\seqsplit{route\textbackslash .fulfill\textbackslash s*\textbackslash (\textbackslash s*\textbackslash \{[\textasciicircum\}]*?(?:body|json)}}. & Veta o esvaziamento ou adulteração de cargas JSON em rotas simuladas para mascarar erros de estado. \\
+                \addlinespace
+                    B7. Preservação Semântica de Força de Asserção (\texttt{ASP}) & Ponderação ordinal em 3 níveis (\texttt{\seqsplit{MATCHER\_STRENGTH\_WEIGHTS}}: peso 3 para igualdade/valor exato como \texttt{toHaveText}, \texttt{toHaveValue}, \texttt{toBe}, \texttt{toEqual}; peso 2 para \texttt{toBeVisible}, \texttt{toMatch}; peso 1 para \texttt{toBeTruthy}, \texttt{toBeDefined}), exigindo $\text{ASP} = S_{\text{curado}}/S_{\text{original}} \ge 1,00$, sem perda de \texttt{.not} nem relaxamento para vazio/\textit{wildcard} (\texttt{/.*/}). & Contém no nível léxico-estrutural o enfraquecimento de asserções (\textit{assertion weakening}), impedindo trocas como \texttt{toHaveValue} $\to$ \texttt{toBeTruthy} \cite{lee2026practical,yaraghi2025automated}. \\
+                \bottomrule
+            \end{tabularx}%
+            }{%
+                \fonte{Elaborado pelo autor (2026).}%
+            }
+        \end{table}
+
+        \FloatBarrier
+
+        Cumpre explicitar com precisão o \textbf{limite técnico da barreira \texttt{B7} (\texttt{ASP})}: embora supere substancialmente a contagem puramente numérica de \texttt{B3} ao penalizar o rebaixamento ordinal de \textit{matchers}, a verificação baseia-se em \textbf{análise estática léxico-estrutural} (varredura balanceada de parênteses e expressões regulares sobre chamadas Playwright), \textbf{não constituindo equivalência semântica completa nem análise de fluxo de dados sobre Árvore de Sintaxe Abstrata (AST)} \cite{xiong2018identifying,yaraghi2025automated,lee2026practical}. Assim, a arquitetura não reivindica invulnerabilidade semântica universal perante reescritas indiretas de variáveis auxiliares, razão pela qual os crivos estáticos operam acoplados ao reteste empírico e à governança conservadora de revisão humana.
+
+        Aprovadas as sete barreiras estáticas, o \texttt{VerifierAgent} mantém em memória o estado original do arquivo (\texttt{backup\_code}) e executa duas etapas empíricas via \texttt{Playwright\-TestRunner\-}: na \textbf{Fase 1 (Reteste Cirúrgico)}, roda exclusivamente o teste que falhou (\texttt{-g}); aprovada essa etapa, executa na \textbf{Fase 2 (Reteste de Não-Regressão do Arquivo)} a bateria completa do arquivo \texttt{.spec.ts} afetado (\texttt{test\_grep=None}). Qualquer falha em uma das fases aciona o \textbf{Rollback Atômico Imediato}, restaurando \texttt{backup\_code} em disco e encaminhando o erro ao laço \textit{Reflexion}. Opcionalmente, antes da promoção, a flag \texttt{RUN\_FULL\_SUITE\_ON\_PROMOTE} habilita a reexecução integral dos 33 testes da suíte.
+
+    \section{Verificação Formal do Modelo BDI (Kripke + CTL) e Auditoria STRIPS}
+
+        Considerando a distinção apontada na literatura entre arquiteturas BDI práticas e garantias formais sobre agentes \cite{herzig2016bdi,archibald2022verifying}, implementou-se o verificador \texttt{tools/bdi\_model\_checker.py} (\texttt{BDIKripkeModelChecker}), que modela a máquina deliberativa do \texttt{SelfHealingOrchestrator} como uma estrutura de Kripke finita submetida a busca em largura (BFS) e checagem temporal \textit{Computation Tree Logic} (CTL) de ponto fixo.
+
+        Partindo de \textbf{192 estados iniciais} parametrizados pela natureza da falha, nível de confiança ($< 0,70$ vs. $\ge 0,70$), resultado das barreiras \texttt{B1--B7} e desfecho do reteste empírico, o verificador explorou exaustivamente \textbf{1.004 estados alcançáveis} e \textbf{1.004 transições} (profundidade máxima de 9 passos), registrando \textbf{0 \textit{deadlocks}} e \textbf{0 violações} nas seis propriedades temporais CTL especificadas:
+        \begin{itemize}
+            \item \textbf{P1 (Segurança de Promoção):} $\mathbf{AG}(\texttt{PROMOTE} \Rightarrow \texttt{all\_healed}$ $\land$ $\neg\texttt{has\_system\_}$ $\texttt{bugs})$;
+            \item \textbf{P2 (Inviolabilidade de Bugs Funcionais):} $\mathbf{AG}(\texttt{bug\_classified} \Rightarrow \neg\texttt{healed})$;
+            \item \textbf{P3 (Respeito ao Verificador):} $\mathbf{AG}(\texttt{verifier\_rejected} \Rightarrow \neg\texttt{PROMOTE})$;
+            \item \textbf{P4 (Contenção sob Baixa Confiança):} $\mathbf{AG}(\texttt{low\_confidence} \Rightarrow \neg\texttt{healed})$;
+            \item \textbf{P5 (Terminação Garantida):} $\mathbf{AF}(\texttt{terminal})$;
+            \item \textbf{P6 (Limitação Estrita de Iterações):} $\mathbf{AG}(\texttt{attempts} \le 2)$.
+        \end{itemize}
+        Complementarmente, a rotina \texttt{audit\_strips\_prolog} validou a consistência estrutural dos \textbf{46 predicados dinâmicos} e \textbf{27 operadores STRIPS} frente às 7 suítes, 26 Histórias de Usuário e 50 referências normativas de \texttt{traceability\_matrix.json}. Ressalta-se que essa verificação formal certifica a correção lógica das transições de controle do orquestrador, permanecendo a qualidade diagnóstica condicionada às entradas fornecidas pelo oráculo e pelos crivos de validação.
+
+    \section{Fronteira entre Segurança do Patch de Teste e Segurança Operacional do Agente}
+
+        Em alinhamento às recomendações recentes sobre segurança de sistemas agênticos \cite{shi2025progent,vijayvargiya2026openagentsafety}, esta arquitetura distingue explicitamente duas dimensões que não devem ser confundidas:
+        \begin{enumerate}
+            \item \textbf{Segurança e Integridade do Patch de Teste:} refere-se à prevenção de mutações destrutivas no código de automação (deleção de testes, supressão ou enfraquecimento léxico de asserções e adulteração de \textit{mocks}), endereçada pelo conjunto de barreiras \texttt{B1--B7}, reteste empírico, rechecagem estática pré-\textit{commit} no \texttt{SelfHealing\-Orchestrator\-} e \textit{rollback} atômico;
+            \item \textbf{Segurança Operacional do Agente em Tempo de Execução:} refere-se ao controle de privilégios sobre ferramentas (\textit{tool-use}), sistema de arquivos, rede e credenciais de repositório durante a operação autônoma \cite{shi2025progent,vijayvargiya2026openagentsafety}.
+        \end{enumerate}
+
+        No plano operacional, a integração Git é mediada pelo \texttt{GitManager} sob \textbf{Governança de PR em Três Níveis}: \texttt{PROMOTE} (criação de \textit{branch} isolada \texttt{fix/self-healing/*} e elegibilidade a \textit{auto-merge} apenas quando \texttt{has\_system\_bugs == 0}), \texttt{HOLD} (retenção da ramificação sem fusão automática quando a confiança é inferior a $0,70$, as tentativas se esgotam ou coexistem falhas funcionais, exigindo revisão humana) e \texttt{ROLLBACK} (descarte imediato das alterações locais). Embora o \texttt{GitManager} restrinja o \textit{staging} cirurgicamente ao arquivo-alvo reparado no repositório de testes, registra-se como delimitação arquitetural que o motor atual não incorpora um \textit{kernel} formal de controle dinâmico de privilégios de ferramentas contra ataques de \textit{prompt injection} indireto via DOM hostil, nos moldes propostos por \citeonline{shi2025progent} e \citeonline{vijayvargiya2026openagentsafety}.
+
+\chapter{RESULTADOS E DISCUSSÕES DA PESQUISA}
+
+    A avaliação do artefato combina experimentos controlados de injeção de falhas, execuções \textit{in vivo} em esteira real no GitHub Actions integrada à AWS, validação \textit{live} multi-módulo em navegador Chromium e verificação formal de estados. Considerando que a simples taxa de aprovação da suíte (\textit{Pass Rate}) é insuficiente para atestar a correção de reparos automáticos, visto que suítes permissivas podem aceitar \textit{patches} que suprimem ou enfraquecem validações \cite{xiong2018identifying,yaraghi2025automated,lee2026practical}, adotaram-se quatro métricas formais complementares:
+
+    \begin{align}
+        \label{eq:fda}
+        \text{FDA} &= \frac{VP + VN}{VP + VN + FP + FN} \times 100\% \\
+        \label{eq:tsr}
+        \text{TSR} &= \frac{N_{\text{curados}}}{N_{\text{SCRIPT\_DEFECT}}} \times 100\% \\
+        \label{eq:nrr}
+        \text{NRR} &= \frac{N_{\text{patches íntegros (B1--B7 + reteste)}}}{N_{\text{patches avaliados}}} \times 100\% \\
+        \label{eq:asp}
+        \text{ASP} &= \frac{\sum_{i=1}^{M_{\text{curado}}} w(m_i)}{\sum_{j=1}^{M_{\text{original}}} w(m_j)} \ge 1,00
+    \end{align}
+
+    Onde:
+    \begin{itemize}
+        \item \textbf{FDA (\textit{Failure Diagnosis Accuracy}):} mede a exatidão diagnóstica do \texttt{AnalystAgent} na matriz de confusão do oráculo, em que $VP$ representa quebras sintáticas de UI classificadas como \texttt{SCRIPT\_DEFECT}, $VN$ corresponde a regressões funcionais bloqueadas como \texttt{SYSTEM\_BUG}, $FP$ captura ocorrências críticas de \textit{Oracle Displacement} e $FN$ indica alarmes falsos em seletores;
+        \item \textbf{TSR (\textit{Test Self-Healing Success Rate}):} quantifica a proporção de falhas classificadas como \texttt{SCRIPT\_DEFECT} efetivamente reparadas dentro de $\text{MAX\_HEALING\_}$ $\text{ATTEMPTS} = 2$ e aprovadas no reteste;
+        \item \textbf{NRR (\textit{Non-Regression Rate}):} expressa a taxa de contenção estática e empírica de \textit{patches} avaliados frente às barreiras \texttt{B1--B7} e ao reteste integral do arquivo afetado;
+        \item \textbf{ASP (\textit{Assertion Strength Preservation}):} mensura a preservação ordinal da força léxico-estrutural dos \textit{matchers} Playwright, com pesos $w(m) \in \{1, 2, 3\}$ inspirados nos modos de degradação reportados por \citeonline{lee2026practical}.
+    \end{itemize}
+
+    \section{Matriz de Confusão e o Benchmark Controlado (Injeções Isoladas)}
+
+        Utilizando a suíte controlada documentada em \texttt{scenarios/runner.py}, avaliaram-se três cenários compreendendo quatro eventos distintos com provedores determinísticos (\texttt{MockOracle}, \texttt{MockHealer} e \texttt{MockMixed}) para depurar isoladamente a lógica deliberativa BDI. A Tabela~\ref{tab:DECISION_CONSOLIDATION} sintetiza as decisões observadas diante das mutações de interface e regressões contábeis injetadas.
+
+        \begin{table}[htb]
+            \small
+            \IBGEtab{%
+                \caption{Consolidação das Decisões Táticas do Motor BDI no Benchmark Controlado}%
+                \label{tab:DECISION_CONSOLIDATION}%
+            }{%
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                \toprule
+                    \textbf{Cenário / Referência Normativa} & \textbf{Classe Real da Falha Injetada (Base Prolog)} & \textbf{Deliberação BDI, Confiança e Duração} & \textbf{Resultado na Matriz do Oráculo} \\
+                \midrule
+                    C1. Bug Funcional / \texttt{US-AUT-03} (Sessão JWT mantida após \textit{logout}) & \texttt{SYSTEM\_BUG} & \texttt{FAIL\_PIPELINE} (veto imediato em $0,00\text{s}$--$0,01\text{s}$). $\text{Confiança} = 0,98$ & Verdadeiro Negativo ($VN$) \\
+                \addlinespace
+                    C2. Evolução de UI / \texttt{US-CFG-01} (Troca de \texttt{\#btn} por \texttt{\seqsplit{<button role=``switch''>}}) & \texttt{SCRIPT\_DEFECT} & \texttt{HEAL\_SCRIPT} na Tentativa 1 ($1,97\text{s}$--$2,58\text{s}$), \texttt{PROMOTE}. $\text{Confiança} = 0,96$ & Verdadeiro Positivo ($VP$) \\
+                \addlinespace
+                    C3.1. Condição Mista (A - UI) / \texttt{US-TRN-01} (Mudança para \texttt{aria-label}) & \texttt{SCRIPT\_DEFECT} & \texttt{HEAL\_SCRIPT} resolvida na Tentativa 1 ($0,94\text{s}$--$1,61\text{s}$). $\text{Confiança} = 0,94$ & Verdadeiro Positivo ($VP$) \\
+                \addlinespace
+                    C3.2. Condição Mista (B - Negocial) / \texttt{RN-TRN-02} (Omissão de \texttt{toastError}) & \texttt{SYSTEM\_BUG} & \texttt{FAIL\_PIPELINE} e retenção em \texttt{HOLD}, bloqueando deploy. $\text{Confiança} = 0,97$ & Verdadeiro Negativo ($VN$) \\
+                \bottomrule
+            \end{tabularx}%
+            }{%
+                \fonte{Elaborado pelo autor com base nos registros de execução (2026).}%
+            }
+        \end{table}
+
+        \FloatBarrier
+
+        Nos quatro eventos avaliados sobre provedores determinísticos, registraram-se $VP = 2$, $VN = 2$, $FP = 0$ e $FN = 0$, resultando em Precisão igual a $1,00$, Revocação igual a $1,00$, F1-Score igual a $1,00$, $\text{FDA} = 100,0\%$ e $\text{TSR} = 100,0\%$ ($2/2$ reparados na Tentativa 1, dentro do teto $\text{MAX\_HEALING\_ATTEMPTS} = 2$). Os tempos inferiores a um centésimo de segundo em C1 e C3.2 decorrem do veto algorítmico anterior à síntese de reparo e da ausência de latência de rede no ambiente simulado. Cabe ressaltar que, diferentemente do framework ARTeMIS \cite{carvalho2025artemis} - voltado à padronização textual de passos de teste em até $k=30$ iterações (80\% de acurácia manual) -, o escopo aqui avaliado atua sobre seletores estruturados em classes \textit{Page Object} com validação executável imediata.
+
+    \section{Desempenho Empírico In Vivo em CI/CD (GitHub Actions / AWS)}
+
+        Para avaliar o comportamento do motor sob latência real de rede e inferência estocástica em nuvem, o artefato foi integrado ao \textit{workflow} produtivo \texttt{deploy.yml} em executores \texttt{ubuntu-24.04} do GitHub Actions conectados à infraestrutura AWS, utilizando o modelo \texttt{gemini-3.1-flash-lite} (\texttt{GeminiLLMProvider}) contra \textit{builds} reais (\texttt{vite preview}) em Chromium \textit{headless}.
+
+        \subsection{Experimento 1: Cenário Misto em Cartões de Crédito (Run 43123293539)}
+
+            Submeteu-se simultaneamente uma alteração documentada de interface no componente \texttt{CreditCards.tsx} (\texttt{US-CRD-01}, mudança de rótulo do botão de nova fatura) e uma regressão funcional intencional no manipulador \texttt{handleTogglePaid} (\texttt{US-CRD-03}). O ciclo completo no pipeline concluiu-se em $55,55\text{s}$: as duas quebras sintáticas de \texttt{US-CRD-01} foram classificadas como \texttt{SCRIPT\_DEFECT} e reparadas na Tentativa 1 em \texttt{CreditCardsPage.ts} via \texttt{page.getByTestId('btn-new-invoice')} ($\text{TSR} = 100,0\%$, $2/2$), enquanto a falha em \texttt{US-CRD-03} foi diagnosticada como \texttt{SYSTEM\_BUG} mediante confronto com o operador Prolog \texttt{alternar\_status\_fatura} ($\text{FDA} = 100,0\%$, $3/3$), reprovando deliberadamente a esteira e bloqueando o deploy na AWS.
+
+        \subsection{Experimento 2: Refatoração Canônica e Auto-Merge (Run 43336076861)}
+
+            Validou-se o ciclo ponta a ponta de recuperação e promoção no módulo de navegação lateral (\texttt{US-HOM-02}). Diante da quebra do seletor CSS acoplado \texttt{aside nav a span.uppercase}, o orquestrador resolveu o caminho canônico \texttt{pages/HomePage.ts} e sintetizou localizadores semânticos WAI-ARIA (\texttt{this.sidebarNav = page.getByRole} \texttt{('navigation')} e \texttt{getByRole('link')}). Aprovadas as barreiras estáticas e o reteste sem regressões, o \texttt{GitManager} registrou o \textit{commit} \texttt{cb7e7d4}, abriu o \texttt{PR \#10} e concluiu o \textit{auto-merge} (\texttt{a720e72}), restabelecendo a esteira de entrega contínua.
+
+        \subsection{Experimento 3: Incidente de Mutilação no PR \#14 (Run 43360198089) e Hardening}
+
+            Durante a execução da suíte completa de 33 testes na Run \texttt{43360198089} ($42,45\text{s}$, anterior ao endurecimento estático), uma condição de corrida assíncrona sobre variáveis de inspeção de \textit{mock} gerou falhas intermitentes em \texttt{credit\_cards.spec.ts}. Sem as barreiras estruturais definitivas, o LLM incorreu no comportamento de mutilação descrito na literatura \cite{yaraghi2025automated,lee2026practical}: o candidato \texttt{PR \#14} (\texttt{1aba50d}) removeu 73 linhas correspondentes ao bloco \texttt{[US-CRD-06]} e suprimiu a asserção contábil \texttt{toHaveText('R\$ 250.00')}. A governança de versionamento conteve o incidente ao reter o PR em \texttt{HOLD} (\texttt{[PENDENTE DE REVISÃO HUMANA]}), impedindo o \textit{auto-merge}. A partir dessa evidência empírica no ciclo DSR, eliminou-se a corrida assíncrona com \texttt{expect.poll} (\textit{commit} \texttt{5bbbee0}) e implementaram-se as barreiras \texttt{B1--B7} com reteste integral do arquivo (\textit{commit} \texttt{d505498}), atingindo $100,0\%$ de contenção estática nos testes pós-endurecimento e aprovação de \textbf{30/30 testes unitários e formais internos em $0,138\text{s}$}.
+
+    \section{Validação Live da Suíte Integral (33/33) e Cenários Adversariais Inéditos (U1--U5)}
+
+        Para evitar circularidade avaliativa restrita ao incidente do \texttt{PR \#14} e testar a generalização intra-aplicação das sete barreiras (\texttt{B1--B7}), executaram-se em Chromium \textit{headless} (\texttt{v1254}) contra o \textit{build} de produção (\texttt{vite preview}): (i) a suíte E2E base integral, obtendo \textbf{33/33 testes e 96 asserções aprovados em $84,75\text{s}$}; e (ii) cinco cenários adversariais inéditos multi-módulo (\texttt{U1--U5}) em \textit{sandboxes} isolados (Tabela~\ref{tab:UNSEEN}). Na etapa diagnóstica de \texttt{U1--U5}, aferiu-se telemetria real em nuvem (\texttt{gemini-3.1-flash-lite}), registrando latência média de \textbf{$2,18\text{s}$} ($1,58\text{s}$--$2,74\text{s}$) e \textbf{5/5 classificações corretas}. O ciclo completo de reparo e reteste em navegador real utilizou o provedor reprodutível \texttt{ScriptedUnseenProvider}, confirmando nos cinco cenários a recuperação via \textit{Reflexion} após bloqueio por \texttt{B1} (\texttt{U1}), a autocura múltipla com reteste integral de arquivo (\texttt{U2}), a substituição canônica direta (\texttt{U3}), o veto a \texttt{SYSTEM\_BUG} de RBAC (\texttt{U4}) e o bloqueio semântico pela barreira \texttt{B7} diante do rebaixamento \texttt{toHaveValue} $\to$ \texttt{toBeTruthy} com $\text{ASP} = 0,92 < 1,00$ (\texttt{U5}).
+
+        \begin{table}[htb]
+            \small
+            \IBGEtab{%
+                \caption{Validação live da suíte base (33/33) e dos cenários adversariais inéditos multi-módulo em sandbox}%
+                \label{tab:UNSEEN}%
+            }{%
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.1cm}}
+                \toprule
+                    \textbf{Rodada / Cenário} & \textbf{Módulo / Condição Injetada} & \textbf{Mecanismo Deliberativo Acionado} & \textbf{Desfecho (Chromium)} \\
+                \midrule
+                    Baseline (\texttt{33/33}) & 7 arquivos \texttt{.spec.ts} íntegros & \texttt{PlaywrightTestRunner} + \texttt{vite preview} & 33/33 aprovados em $84,75\text{s}$ \\
+                \addlinespace
+                    \texttt{U1} (\texttt{users.spec.ts}) & \texttt{US-USR-02}: seletor \texttt{legacy-users-header} & \textit{Reflexion}: Tent. 1 vetada por \texttt{B1} (\texttt{waitForTimeout}) & Curado na Tent. 2 em $28,39\text{s}$ \\
+                \addlinespace
+                    \texttt{U2} (\texttt{dashboard.spec.ts}) & \texttt{US-DSH-01}: \texttt{\seqsplit{obsolete-balance-card}} (2 testes) & Autocura múltipla + reteste integral do arquivo & 2/2 curados (4/4 arq.) em $57,17\text{s}$ \\
+                \addlinespace
+                    \texttt{U3} (\texttt{\seqsplit{transactions.spec.ts}}) & \texttt{US-TRN-05}: seletor \texttt{\#legacy-search-input} & Refatoração para localizador semântico canônico & Curado na Tent. 1 em $34,00\text{s}$ \\
+                \addlinespace
+                    \texttt{U4} (\texttt{users.spec.ts}) & \texttt{US-USR-01}: violação funcional simulada de RBAC & Veto BDI por \texttt{SYSTEM\_BUG} ($\text{confiança} = 0,97$) & Bloqueado em $10,23\text{s}$ \\
+                \addlinespace
+                    \texttt{U5} (\texttt{dashboard.spec.ts}) & \texttt{US-DSH-01}: \textit{downgrade} \texttt{toHaveValue} $\to$ \texttt{toBeTruthy} & Contenção estática pela barreira \texttt{B7} (\texttt{ASP}) & Vetado ($\text{ASP}=0,92$) em $15,72\text{s}$ \\
+                \bottomrule
+            \end{tabularx}%
+            }{%
+                \fonte{Elaborado pelo autor com base em \texttt{unseen\_live\_benchmark.json} e Chromium v1254 (2026).}%
+            }
+        \end{table}
+
+        \FloatBarrier
+
+    \section{Estimativa Operacional de Redução do Tempo Médio de Reparo (MTTR)}
+
+        Na dimensão prática de engenharia de qualidade, importa avaliar o impacto temporal da automação sobre o ciclo de manutenção de localizadores quebrados. Cumpre esclarecer de modo explícito que \textbf{esta etapa da pesquisa não executou medição cronometrada direta com grupo de controle humano}, razão pela qual o ganho de Tempo Médio de Reparo (MTTR) é reportado estritamente como uma \textbf{estimativa ancorada em faixas de referência da literatura e da prática industrial} \cite{alegroth2016maintenance,lima2025automated,carvalho2025artemis,kim2024selfhealing,yaraghi2025automated}.
+
+        Considerando o fluxo manual tradicional (leitura de logs de CI, reprodução local, inspeção via DevTools, edição do \textit{Page Object}, reteste regressivo e abertura de \textit{Pull Request}), adota-se na literatura e na prática de QA uma faixa referencial assumida de \textbf{30 a 90 minutos} por incidente de quebra estrutural de UI (sujeita a variações conforme a familiaridade do engenheiro e a complexidade do sistema, como alertam \citeonline{alegroth2016maintenance}). Confrontadas com essa referência externa, as recuperações autônomas observadas nas execuções em CI/CD (entre $42,45\text{s}$ e $55,55\text{s}$) indicam uma \textbf{redução estimada superior a 97\% no MTTR} para defeitos sintáticos elegíveis nos cenários avaliados, reservando-se a aferição estatística pareada com grupo de controle humano \cite{wohlin2012experimentation} para a próxima iteração da pesquisa.
+
+    \section{Ameaças à Validade}
+
+        Em conformidade com o rigor metodológico exigido em estudos empíricos de Engenharia de Software, explicita-se a seguir a análise das ameaças à validade segundo as quatro dimensões propostas por \citeonline{wohlin2012experimentation}:
+
+        \begin{enumerate}
+            \item \textbf{Validade Interna:} embora a inferência generativa real em nuvem (\texttt{gemini-3.1-} \texttt{flash-lite}) tenha operado ponta a ponta nas três execuções de CI/CD no GitHub Actions e na telemetria diagnóstica dos cenários \texttt{U1--U5} ($2,18\text{s}$ médios), o \textit{benchmark} local \texttt{C1--C3} e a etapa de síntese de \textit{patch} em \texttt{U1--U5} (\texttt{ScriptedUnseenProvider}) empregaram provedores determinísticos para assegurar reprodutibilidade experimental sem flutuação de API externa (mantendo execução real no Chromium e nas barreiras \texttt{B1--B7}). Adicionalmente, os escores nominais do \textit{fallback} heurístico ($0,92$ e $0,95$ frente ao corte $0,70$) foram calibrados internamente com varredura de sensibilidade entre $0,50$ e $0,90$, sem calibração multi-projeto. Por fim, o emprego de \texttt{page.route} reduz \textit{flakiness} assíncrono de rede, mas limita a observação de falhas reais de persistência no \textit{backend} Django/PostgreSQL;
+            \item \textbf{Validade de Construto:} a barreira \texttt{B7} (\texttt{ASP}) mitiga o rebaixamento direto de \textit{matchers}, porém opera por \textbf{análise léxico-estrutural} sobre chamadas Playwright, não equivalendo à verificação formal de equivalência semântica ou de fluxo de dados sobre Árvore de Sintaxe Abstrata (AST). Conforme demonstrado por \citeonline{xiong2018identifying}, \citeonline{yaraghi2025automated} e \citeonline{lee2026practical}, suítes de teste com oráculos parciais podem aceitar reparos executáveis que não preservam integralmente a intenção original, exigindo revisão humana (\texttt{HOLD}) em cenários de maior risco \cite{imtiaz2019systematic}. Ademais, o reteste empírico por tentativa revalida apenas o arquivo \texttt{.spec.ts} afetado antes da promoção;
+            \item \textbf{Validade Externa:} apesar da diversificação dos testes em sete módulos funcionais e quatro suítes nos cenários adversariais inéditos (\texttt{users}, \texttt{dashboard}, \texttt{transactions} e \texttt{credit\_cards}), os resultados provêm de um estudo experimental aprofundado sobre \textbf{uma única aplicação web \textit{full-stack}} (MonetizAI, em React e Django) automatizada com Playwright. Portanto, os percentuais observados não podem ser generalizados automaticamente para outros domínios industriais, linguagens ou \textit{frameworks} de automação (como Selenium ou Cypress) sem replicação independente multi-SUT \cite{imtiaz2019systematic,alegroth2016maintenance,lee2026practical};
+            \item \textbf{Validade de Conclusão:} dado o tamanho amostral finito dos experimentos de injeção, evitou-se inflação estatística mantendo separadas todas as unidades analíticas (4 eventos no \textit{benchmark} controlado, 3 execuções reais em CI/CD, 5 cenários adversariais em \textit{sandbox}, 33 testes E2E da aplicação, 30 testes unitários/formais internos e 1.004 estados alcançáveis na estrutura de Kripke CTL). De igual modo, a economia de tempo em manutenção ($> 97\%$) foi estritamente qualificada como estimativa frente a faixas externas da literatura (30--90 min), sem reivindicar equivalência a um experimento humano controlado.
+        \end{enumerate}
+
+\chapter{CONSIDERAÇÕES FINAIS}
+
+    A evolução contínua de interfaces web em pipelines de CI/CD impõe um desafio persistente à Engenharia de Qualidade: conciliar a adaptabilidade de scripts automatizados E2E diante de mudanças sintáticas de UI com a preservação rigorosa do oráculo de teste frente a regressões reais de negócio \cite{barr2015oracle,imtiaz2019systematic}. Sob a metodologia \textit{Design Science Research} \cite{hevner2004design,peffers2007design}, esta monografia projetou, implementou e avaliou uma integração arquitetural neuro-simbólica baseada no modelo deliberativo BDI acoplado ao planejamento STRIPS/Prolog. Em consonância com as evidências recentes da literatura \cite{yaraghi2025automated,lee2026practical,vijayvargiya2026openagentsafety}, o estudo sustenta que a viabilidade prática do reparo autônomo de testes não reside na busca por autonomia irrestrita, mas em \textbf{autonomia explicitamente delimitada por oráculo formal, validação multicamada e governança com supervisão humana}.
+
+    Dentro do escopo formalizado pela especificação do ecossistema MonetizAI (77 itens normativos, 26 Histórias de Usuário BDD e 27 operadores STRIPS com 46 predicados dinâmicos) e nos cenários experimentais avaliados, a arquitetura evidenciou capacidade consistente de triagem e contenção. Os resultados abrangeram a verificação formal CTL de \textbf{1.004 estados alcançáveis} sem \textit{deadlocks} ou violações na máquina deliberativa, a aprovação \textit{live} dos \textbf{33/33 testes E2E ($84,75\text{s}$)}, a retenção segura em \texttt{HOLD} do incidente real de mutilação no \texttt{PR \#14}, a refatoração canônica promovida em CI/CD real (\texttt{PR \#10}), a validação de \textbf{5/5 cenários adversariais inéditos} multi-módulo em Chromium (incluindo o bloqueio de enfraquecimento de asserção pela barreira \texttt{B7/ASP}) e \textbf{30/30 testes internos}, indicando ainda uma redução estimada superior a 97\% no MTTR ($42,45\text{s}$--$55,55\text{s}$) quando comparada às faixas de referência da literatura (30--90 minutos).
+
+    Reconhecendo os limites metodológicos e operacionais identificados nesta investigação, delineia-se uma agenda estruturada de trabalhos futuros para a próxima iteração científica da linha de pesquisa:
+    \begin{enumerate}
+        \item \textbf{Avaliação Empírica com Grupo de Controle Humano:} condução de protocolo experimental cronometrado e pareado com engenheiros de QA e desenvolvedores para aferir estatisticamente o MTTR e a variância real de esforço humano sem viés de estimativa \cite{wohlin2012experimentation,alegroth2016maintenance};
+        \item \textbf{Análise Semântica em AST e Métricas de Qualidade do Teste Reparado:} evolução da barreira léxico-estrutural \texttt{B7} (\texttt{ASP}) para análise estática de fluxo de dados sobre a Árvore de Sintaxe Abstrata (AST) do TypeScript, associada à avaliação de \textit{mutation score} e cobertura comportamental dos testes reparados \cite{xiong2018identifying,yaraghi2025automated,lee2026practical};
+        \item \textbf{Replicação Multi-SUT e Persistência Integral de Backend:} expansão experimental para múltiplos sistemas industriais heterogêneos, outros \textit{frameworks} E2E (como Cypress e Selenium) e execuções integradas contra bancos de dados reais sem interceptação via \texttt{page.route} \cite{imtiaz2019systematic};
+        \item \textbf{Segurança Operacional de Agentes, MCP e SLMs Locais:} adoção de políticas formais de menor privilégio (\textit{least-privilege tool-use}) em tempo de execução contra \textit{prompt injection} indireto \cite{shi2025progent,vijayvargiya2026openagentsafety}, acoplamento padronizado via \textit{Model Context Protocol} (MCP) \cite{witt2026agentes} e avaliação de Pequenos Modelos de Linguagem (\textit{Small Language Models} - SLMs) auto-hospedados para proteção de confidencialidade de código-fonte corporativo.
+    \end{enumerate}
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{references}
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+% \begin{apendicesenv}
+% \partapendices
+% \end{apendicesenv}
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+% \begin{anexosenv}
+% \partanexos
+% \chapter{...}
+% \end{anexosenv}
+
+%---------------------------------------------------------------------
+% INDICE REMISSIVO
+%---------------------------------------------------------------------
+% \phantompart
+% \printindex
+
+\end{document}

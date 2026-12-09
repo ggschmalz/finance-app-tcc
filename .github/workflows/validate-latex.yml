@@ -17,8 +17,16 @@ jobs:
 
       - name: Verify LaTeX Source Integrity
         run: |
-          test -f main.tex
-          test -f references.bib
-          grep -q "\\\\begin{document}" main.tex
-          grep -q "\\\\end{document}" main.tex
+          test -f tcc/main.tex
+          test -f tcc/references.bib
+          grep -q "\\\\begin{document}" tcc/main.tex
+          grep -q "\\\\end{document}" tcc/main.tex
+          test -f artigo/artigo_cientifico.tex
+          test -f artigo/references.bib
+          grep -q "\\\\begin{document}" artigo/artigo_cientifico.tex
+          grep -q "\\\\end{document}" artigo/artigo_cientifico.tex
+          test -f artigo_univasf/artigo_cientifico.tex
+          test -f artigo_univasf/references.bib
+          grep -q "\\\\begin{document}" artigo_univasf/artigo_cientifico.tex
+          grep -q "\\\\end{document}" artigo_univasf/artigo_cientifico.tex
           echo "LaTeX structure validated successfully!"

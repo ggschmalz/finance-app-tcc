@@ -1,0 +1,353 @@
+%% -----------------------------------------------------------
+%% Artigo formatado segundo o modelo oficial do periódico RICA
+%% Classe base: sbcreviews-2025.cls (SBC OpenLib / RICA - UNIVASF)
+%% -----------------------------------------------------------
+
+\documentclass[portuguese]{sbcreviews-2025}
+\usepackage[misc,geometry]{ifsym}
+
+\usepackage{aas_macros}
+\usepackage[bottom]{footmisc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{seqsplit}
+\usepackage{afterpage}
+\usepackage{url}
+\usepackage{pifont}
+\usepackage{listings}
+
+\setcitestyle{square}
+
+\definecolor{engtitle}{rgb}{0.5,0.5,0.5}
+\definecolor{orcidlogo}{rgb}{0.37,0.48,0.13}
+\definecolor{unilogo}{rgb}{0.16, 0.26, 0.58}
+\definecolor{maillogo}{rgb}{0.58, 0.16, 0.26}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.0}
+
+\hypersetup{
+    colorlinks,
+    breaklinks,
+    linkcolor=darkblue,
+    urlcolor=darkblue,
+    anchorcolor=darkblue,
+    citecolor=darkblue,
+    pdftitle={Evolucao Autonoma de Artefatos de QA: Um Framework de Orquestracao Multiagente para a Manutencao Resiliente de Testes em Ciclos de Entrega Continua},
+    pdfauthor={Submissao Anonima (Revisao Duplo-Cega)},
+    pdfsubject={Artigo cientifico completo submetido a revisao por pares duplo-cega},
+    pdfkeywords={Autocura de Testes, Sistemas Multiagente, Arquitetura BDI, Integracao Continua, Oraculo de Teste}
+}
+
+% Configuração de listagens de código ajustada à largura de coluna dupla
+\renewcommand{\lstlistingname}{Listagem}
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    columns=fullflexible,
+    keepspaces=true,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    xleftmargin=1.4em,
+    framexleftmargin=1.2em,
+    showstringspaces=false,
+    tabsize=2,
+    aboveskip=0.5\baselineskip,
+    belowskip=0.5\baselineskip,
+    literate=
+      {á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
+      {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+      {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+      {ú}{{\'u}}1 {ç}{{\c{c}}}1
+      {Á}{{\'A}}1 {Ã}{{\~A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+
+\setlength{\emergencystretch}{2em}
+
+\jid{RICA}
+\jtitle{Periódico RICA, 2026}
+\issn{}
+\doi{}
+\copyrightstatement{Este trabalho está licenciado sob uma Licença Creative Commons Atribuição 4.0 Internacional}
+\jyear{2026}
+
+\category{Artigo Completo}
+\title[Evolução Autônoma de Artefatos de QA em Ciclos de Entrega Contínua]{Evolução Autônoma de Artefatos de QA: Um Framework de Orquestração Multiagente para a Manutenção Resiliente de Testes em Ciclos de Entrega Contínua}
+\engtitle{\textcolor{engtitle}{Autonomous Evolution of QA Artifacts: A BDI Multi-Agent Orchestration Framework for Resilient Test Maintenance in Continuous Delivery Cycles}}
+
+% Autoria omitida para revisão duplo-cega conforme diretrizes de submissão
+\author[Submissão Anônima 2026]{
+\affil{\textbf{[Autoria e filiação institucional omitidas para avaliação duplo-cega]}}
+}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\maketitle
+
+\begin{abstract-pt}
+A aceleração das entregas em esteiras de Integração e Entrega Contínua (CI/CD) intensificou a fragilidade de suítes automatizadas \textit{end-to-end} (E2E), elevando o esforço de manutenção em Garantia da Qualidade (QA). Embora Grandes Modelos de Linguagem (LLMs) viabilizem a autocura de testes, seu uso sem ancoragem semântica introduz riscos de deslocamento do oráculo e enfraquecimento silencioso de asserções. Sob a \textit{Design Science Research} (DSR), esta pesquisa concluída projeta, implementa e valida formal e empiricamente uma integração arquitetural aplicada baseada no paradigma \textit{Belief--Desire--Intention} (BDI) acoplado a planejamento simbólico STRIPS\slash Prolog para manutenção autônoma de testes em CI/CD. A solução integra especificação normativa (77 itens), 26 Histórias de Usuário em BDD, matriz de rastreabilidade JSON e 27 operadores STRIPS em Prolog a quatro controladores acoplados ao Playwright e ao GitHub Actions, sob sete barreiras estáticas anti-mutilação --- incluindo Preservação Semântica de Força de Asserção (\texttt{ASP}) --- e verificação formal em modelo de Kripke (1.004 estados alcançáveis, seis propriedades CTL e zero violações). Avaliado em uma aplicação financeira com 33 testes E2E (validados integralmente em 84,75s), \textit{benchmark} controlado (4 eventos), 3 execuções reais em CI/CD com inferência em nuvem, 5 cenários adversariais inéditos multi-módulo em \textit{sandbox} com Chromium real (e telemetria diagnóstica em nuvem a 2,18s) e 30 testes internos, o motor obteve 100,0\% de Precisão de Diagnóstico, 100,0\% de Taxa de Sucesso de Autocura em defeitos de \textit{script} e 100,0\% de contenção estática pós-endurecimento. No cenário misto \textit{in vivo}, a recuperação concluiu-se em 55,55s, indicando redução estimada superior a 97\% no Tempo Médio de Reparo (MTTR) com base nas faixas de referência de outros trabalhos (30 a 90 minutos), sendo a coleta empírica com grupo de controle humano prevista para uma próxima iteração evolutiva.
+\end{abstract-pt}
+
+\begin{abstract-en}
+Accelerated software releases in Continuous Integration and Continuous Delivery (CI/CD) pipelines have intensified end-to-end (E2E) test suite fragility, increasing the maintenance burden on Quality Assurance (QA) teams. While Large Language Models (LLMs) enable automated test self-healing, deploying them without semantic grounding introduces risks of oracle displacement and silent assertion weakening. Guided by Design Science Research (DSR), this completed study designs, implements, and formally and empirically validates an applied architectural integration combining the Belief--Desire--Intention (BDI) paradigm with Prolog/STRIPS symbolic planning for autonomous test maintenance in CI/CD. The framework couples a normative specification (77 items), 26 BDD User Stories, a JSON traceability matrix, and 27 Prolog/STRIPS operators into four controllers integrated with Playwright and GitHub Actions, enforced by seven static anti-tampering barriers --- including Assertion Strength Preservation (\texttt{ASP}) --- and formal Kripke model checking (1,004 reachable states, six CTL properties, zero violations). Evaluated on a financial web application with 33 E2E tests (validated live in 84.75s), a 4-event controlled benchmark, 3 live CI/CD cloud runs, 5 unseen multi-module adversarial scenarios in live Chromium sandboxes (plus 2.18s live cloud diagnostic telemetry), and 30 internal tests, the system achieved 100.0\% Failure Diagnosis Accuracy, 100.0\% Test Self-Healing Success Rate on script defects, and 100.0\% post-hardening static blocking. In the validated in vivo mixed scenario, recovery completed in 55.55s, indicating an estimated Mean Time to Repair (MTTR) reduction exceeding 97\% based on reference baselines from related studies (30 to 90 minutes), while empirical data collection with a human control group is planned for a next evolutionary iteration.
+\end{abstract-en}
+
+\begin{pchaves}
+Autocura de Testes. Sistemas Multiagente. Arquitetura BDI. Integração Contínua. Oráculo de Teste.
+\end{pchaves}
+
+\begin{keywords}
+Test Self-Healing. Multi-Agent Systems. BDI Architecture. Continuous Delivery. Test Oracle Problem.
+\end{keywords}
+
+\begin{dates}
+\noindent{\sffamily\textbf{Data de submissão:}} 30 de novembro de 2026~~~$\bullet$~~~
+{\sffamily\textbf{Status editorial:}} Submissão anônima em avaliação por pares duplo-cega.
+\end{dates}
+
+\begin{license}
+Publicado sob a Licença Pública Internacional Creative Commons Atribuição 4.0 (CC BY 4.0)
+\end{license}
+
+\end{frontmatter}
+
+% =========================================================================
+% 1 INTRODUÇÃO
+% =========================================================================
+
+\section{Introdução}
+\label{sec:intro}
+
+A consolidação das práticas ágeis e das esteiras de Integração Contínua e Entrega Contínua (CI/CD) posicionou a Garantia da Qualidade (QA) como eixo crítico da engenharia de software moderna \citep{hyun2024impact}. Contudo, à medida que interfaces reativas evoluem em ciclos curtos, testes \textit{end-to-end} (E2E) ancorados em localizadores estáticos de Document Object Model (DOM), como expressões XPath e seletores CSS acoplados à estilização visual, sofrem degradação recorrente, impondo elevado esforço de diagnóstico e reparo manual às equipes de automação \citep{barr2015oracle,yaraghi2025automated}.
+
+Com o avanço dos Modelos de Linguagem de Grande Escala (LLMs), emergiram técnicas de autocura (\textit{self-healing}) capazes de inspecionar falhas de interface e sintetizar seletores substitutos \citep{kim2024selfhealing,abhichandani2025ai}. Entretanto, delegar a manutenção de testes a um modelo generativo sem restrições formais reabre o clássico Problema do Oráculo \citep{barr2015oracle}, agravado pelo Deslocamento do Oráculo (\textit{Oracle Displacement}) \citep{molinelli2025do,bodicoat2025understanding}: reparos sintaticamente executáveis podem alterar expectativas semânticas, suprimir asserções ou degradar a intenção verificadora original \citep{li2024large,yaraghi2025automated}.
+
+Diante dessa lacuna, este trabalho propõe e avalia uma integração arquitetural aplicada que combina o modelo cognitivo \textit{Belief--Desire--Intention} (BDI)\footnote{Em português: Crença--Desejo--Intenção.} ao planejamento simbólico STRIPS \citep{meneguzzi2013planning,xu2024practical} para manutenção autônoma de testes E2E, norteada pela questão de pesquisa: \textit{Como automatizar o reparo de \emph{scripts} E2E quebrados em CI/CD restringindo o mascaramento de defeitos conhecidos de negócio e preservando a estrutura da suíte de asserções nos cenários avaliados?} As contribuições principais são:
+\begin{enumerate}[leftmargin=1.3em]
+    \item Ancoragem simbólica do oráculo unindo requisitos normativos, Histórias de Usuário em \textit{Behavior-Driven Development} (BDD), matriz JSON de rastreabilidade e operadores STRIPS em Prolog \citep{fikes1971strips} auditados quanto à alcançabilidade;
+    \item Integração multiagente em quatro controladores hierárquicos com contratos tipados de \textit{prompt}, fábrica agnóstica de provedores LLM, ciclo iterativo inspirado em \textit{Reflexion} \citep{shinn2023reflexion} orientado a \textit{Page Objects} canônicos e verificação formal CTL em estrutura de Kripke;
+    \item Conjunto de \textit{Quality Gates} determinísticos com sete barreiras estáticas anti-mutilação --- incluindo Preservação Semântica de Força de Asserção (\textit{Assertion Strength Preservation} --- \texttt{ASP}) ---, reteste empírico com \textit{rollback} atômico e governança de \textit{Pull Requests} (PRs) integrada ao GitHub Actions e à nuvem AWS;
+    \item Avaliação empírica cobrindo \textit{benchmark} controlado, esteira CI/CD real, suíte integral de 33 testes E2E em Chromium \textit{headless} e cinco cenários adversariais inéditos multi-módulo (\texttt{U1--U5}), incluindo a análise do incidente no PR \#14 que motivou o endurecimento do verificador.
+\end{enumerate}
+
+O artigo organiza-se da seguinte forma: a Seção 2 revisa a fundamentação teórica e os trabalhos correlatos; a Seção 3 descreve a metodologia sob \textit{Design Science Research} e o Oráculo formal; a Seção 4 detalha a arquitetura BDI e os \textit{Quality Gates}; a Seção 5 discute os resultados experimentais e ameaças à validade; e a Seção 6 apresenta as considerações finais.
+
+% =========================================================================
+% 2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS CORRELATOS
+% =========================================================================
+
+\section{Fundamentação Teórica e Trabalhos Correlatos}
+
+A estratégia de testes web contemporânea apoia-se nos referenciais do International Software Testing Qualifications Board (ISTQB): o CTFL 4.0 \citep{istqb2023ctfl} formaliza a cadeia causal erro--defeito--falha; o CT-TAS 1.0 \citep{istqb2024cttas} preconiza o padrão \textit{Page Object Model} (POM), isolamento de dados e eliminação de esperas fixas; e o CT-GenAI 1.1 \citep{istqb2025ctgenai} recomenda controle de temperatura, contratos estruturados de \textit{prompt} e supervisão humana (\textit{human-in-the-loop}) em decisões críticas.
+
+O limite central à autonomia segura em QA reside no Problema do Oráculo \citep{barr2015oracle}, cuja formalização por especificações depende da completude dos artefatos modelados e de revisão humana quando parciais. Na geração e reparo de testes por LLMs, \citet{li2024large} apontam falhas semânticas em casos sintaticamente válidos, e \citet{yaraghi2025automated} demonstram que reparos executáveis podem suprimir asserções e descaracterizar a intenção original. De modo convergente, \citet{lee2026practical} observaram que, embora reparos assistidos por LLMs atinjam convergência superficial em cerca de 70\% dos casos quebrados, é recorrente a troca de verificações estritas por predicados genéricos de visibilidade ou existência, mascarando regressões --- achado que motiva diretamente a métrica \texttt{ASP} na Seção~4.1. Em paralelo, \citet{molinelli2025do} registraram proximidade de \textit{mutation score} entre oráculos gerados por LLMs e humanos (43\% vs. 45\%), enquanto \citet{bodicoat2025understanding} destacam a dificuldade de modelos fundacionais em capturar invariantes profundas de domínio sem especificações explícitas.
+
+No campo de manutenção resiliente e sistemas multiagente, \citet{kim2024selfhealing} acoplaram Selenium à API do ChatGPT para atualização dinâmica de localizadores, \citet{abhichandani2025ai} revisaram técnicas de adaptação de UI em CI/CD e \citet{naqvi2026rise} propuseram taxonomias multiagente guiadas por LLMs para planejamento, execução e análise. Todavia, abordagens restritas à recuperação local de seletores \citep{kim2024selfhealing,abhichandani2025ai} ou a interações puramente linguísticas \citep{naqvi2026rise} carecem de oráculo simbólico em STRIPS\slash Prolog e de checagem formal de estados, lacuna suprida neste trabalho pela triagem estrita entre \texttt{SCRIPT\_DEFECT} e \texttt{SYSTEM\_BUG} e pelas sete barreiras determinísticas do \texttt{VerifierAgent}.
+
+Em arquiteturas deliberativas aplicadas a QA, \citet{carvalho2025artemis} desenvolveram o \textit{framework} ARTeMIS, elevando de 41\% para 80\% a acurácia na avaliação manual de reescrita textual de \textit{Test Steps} móveis via ciclo reescritor--validador com RAG, e \citet{lima2025automated} obtiveram redução de 54,76\% no tempo de especificação (420 para 190 minutos) com agentes customizados sob revisão de analista de QA. Na teoria de agentes, a integração entre BDI e planejamento clássico é consolidada \citep{meneguzzi2013planning,xu2024practical}, cabendo distinguir implementações operacionais de lógicas formais completas \citep{herzig2016bdi}. Assim, esta pesquisa posiciona-se como integração arquitetural aplicada: adapta o padrão reescritor--validador \citep{carvalho2025artemis} e o ciclo \textit{Reflexion} \citep{shinn2023reflexion} ao reparo executável E2E em navegador, com crenças em STRIPS\slash Prolog, métrica \texttt{ASP}, governança de PRs e verificação CTL em Kripke (Tabela~\ref{tab:correlatos}).
+
+\begin{table*}[!htb]
+    \caption{Posicionamento comparativo diante dos trabalhos correlatos (em tarefas e métricas distintas)}
+    \label{tab:correlatos}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \hline\hline
+            \textbf{Estudo} & \textbf{Tarefa / Mecanismo} & \textbf{Escopo e Achado} & \textbf{Integração Desta Pesquisa} \\
+        \hline
+            \citet{carvalho2025artemis} (ARTeMIS) & Reescrita textual de \textit{Test Steps} (\textit{Rewriter}+\textit{Validator}, RAG) & Acurácia manual de 41\% para 80\% em padronização textual & Adapta o ciclo para código E2E executável com \textit{rollback} atômico e reteste global \\
+        \addlinespace[2pt]
+            \citet{lima2025automated} & Geração de casos de teste com agente customizado & $-54{,}76\%$ no tempo de especificação; revisão por QA & Atua pós-especificação usando matriz JSON e Prolog\slash STRIPS na manutenção \\
+        \addlinespace[2pt]
+            \citet{kim2024selfhealing}; \citet{abhichandani2025ai} & \textit{Self-healing} de seletores web (Selenium + LLM/ML) & Adaptação dinâmica de localizadores em falhas de UI & Separa defeito de seletor e \textit{bug} funcional antes de sintetizar o reparo \\
+        \addlinespace[2pt]
+            \citet{naqvi2026rise} & Orquestração multiagente em QA assistida por LLMs & Taxonomia de agentes de planejamento, geração e análise & Impõe contrato JSON normativo, alvo canônico \texttt{pages/} e máquina BDI verificada \\
+        \addlinespace[2pt]
+            \citet{yaraghi2025automated}; \citet{lee2026practical} & Reparo automatizado de testes com LLMs & Perda ou enfraquecimento de asserções ($\sim$70\% convergência superficial) & Aplica 7 barreiras estáticas (\texttt{B1--B7} com \texttt{ASP}), reteste em arquivo e \textit{rollback} \\
+        \addlinespace[2pt]
+            \citet{meneguzzi2013planning}; \citet{xu2024practical} & Integração entre agentes BDI e planejamento clássico & Semântica operacional e síntese de planos em BDI & Aplicação prática em CI/CD com checagem formal CTL em Kripke \\
+        \hline\hline
+    \end{tabularx}
+    \tabnote{Fonte: Elaboração própria com base na revisão da literatura (2026).}
+\end{table*}
+
+% =========================================================================
+% 3 METODOLOGIA EXPERIMENTAL E ORÁCULO FORMAL STRIPS/PROLOG
+% =========================================================================
+
+\section{Metodologia Experimental e Oráculo Formal STRIPS\slash Prolog}
+
+Esta pesquisa aplicada concluída, de abordagem quali-quantitativa, executa integralmente o ciclo completo da \textit{Design Science Research} (DSR) \citep{hevner2004design} nas seis etapas de \citet{peffers2007design}: identificação do problema, definição de objetivos, concepção e desenvolvimento, demonstração em ambiente simulado e produtivo, avaliação empírica e formal com retroalimentação corretiva e comunicação científica.
+
+\subsection{Ecossistema Experimental e Sistema Sob Teste (MonetizAI)}
+
+O artefato foi integrado ao Sistema Sob Teste (SUT) financeiro \textit{full-stack} \textbf{MonetizAI}, organizado em sete repositórios Git somando \textbf{132 \textit{commits}} auditáveis (mantidos anonimizados durante a avaliação duplo-cega): (i) \texttt{finance-app-\allowbreak frontend} (43 \textit{commits}), SPA em React 19, Vite 8, TypeScript 6 e Tailwind CSS hospedando o \textit{workflow} \texttt{deploy.yml} (\texttt{test-e2e}, \texttt{build-and-deploy} e \texttt{merge-self-healing-pr}); (ii) \texttt{finance-app-\allowbreak backend} (21 \textit{commits}), API REST em Django 6\slash DRF com JWT e PostgreSQL; (iii) \texttt{finance-app-\allowbreak terraform} (5 \textit{commits}), infraestrutura AWS (\texttt{vpc}, \texttt{security\_\allowbreak group}, \texttt{iam}, \texttt{ecr}, \texttt{s3}, \texttt{ec2}) implantada via ECR e SSM; (iv) \texttt{finance-app-\allowbreak product} (13 \textit{commits}), Base Formal da Verdade e planejador STRIPS\slash Prolog; (v) \texttt{finance-app-\allowbreak test-automation} (27 \textit{commits}), suíte E2E em Playwright 1.65 e TypeScript 7; (vi) \texttt{finance-self-\allowbreak healing-framework} (19 \textit{commits}), orquestrador BDI com agentes especialistas (\texttt{AnalystAgent} [analista], \texttt{HealerAgent} [curador] e \texttt{VerifierAgent} [validador]), barreiras \texttt{B1--B7}, verificador Kripke (\texttt{bdi\_\allowbreak model\_\allowbreak checker.py}), \textit{benchmark} adversarial (\texttt{unseen\_\allowbreak failures\_\allowbreak benchmark.py}) e 30 testes internos; e (vii) repositório de artefatos científicos e reprodutibilidade (4+ \textit{commits}).
+
+\subsection{Oráculo Simbólico em Quatro Camadas (BDD + STRIPS/Prolog)}
+
+A ancoragem simbólica do oráculo em \texttt{finance-app-product}, condicionada à completude dos artefatos modelados \citep{barr2015oracle}, articula quatro camadas:
+\begin{enumerate}[leftmargin=1.3em]
+    \item \textbf{Especificação Normativa (\texttt{master\_\allowbreak requirements.md}):} reúne \textbf{77 itens} (41 Requisitos Funcionais \texttt{RF-*}, 24 Regras de Negócio \texttt{RN-*} e 12 Restrições Técnicas \texttt{RT-*}) em sete módulos (\texttt{AUT}, \texttt{USR}, \texttt{TRN}, \texttt{DSH}, \texttt{CFG}, \texttt{CRD} sob competência M+1 e \texttt{HOM}), 5 diretivas \texttt{ACT\_\allowbreak ERROR\_*}, 44 mapeamentos semânticos de seletores e 10 mapeamentos de estado STRIPS;
+    \item \textbf{Histórias de Usuário em BDD:} \textbf{26 arquivos \texttt{US-*.md}} em formato \textit{Given--When--Then}, insumo direto das pré e pós-condições lógicas;
+    \item \textbf{Operadores STRIPS em Prolog (\texttt{operadores\_\allowbreak planejador.pl}):} segundo \citet{fikes1971strips}, cada ação é definida por $\text{Operador}(a) = \langle \text{Pre}(a), \text{Add}(a), \text{Del}(a) \rangle$, produzindo $S' = (S \setminus \text{Del}(a)) \cup \text{Add}(a)$ quando $\text{Pre}(a) \subseteq S$. A base reúne \textbf{46 predicados dinâmicos (\texttt{:- dynamic})} e \textbf{27 operadores STRIPS} (\texttt{AUT}: 3; \texttt{USR}: 3; \texttt{TRN}: 6; \texttt{DSH}: 3; \texttt{CFG}: 2; \texttt{CRD}: 7; \texttt{HOM}: 2; e \texttt{AUX}: \texttt{navegar\_\allowbreak para\_\allowbreak tela}), auditados contra \textit{deadlocks};
+    \item \textbf{Matriz Central de Rastreabilidade (\texttt{traceability\_\allowbreak matrix.json}):} vincula os 7 arquivos \texttt{.spec.ts} aos módulos, 26 Histórias de Usuário, 26 arquivos STRIPS e \textbf{50 referências normativas}, permitindo ao motor BDI verificar violações de negócio antes de autorizar reparos generativos.
+\end{enumerate}
+
+A suíte E2E segue o padrão POM em \textbf{10 classes TypeScript} (\texttt{BasePage.ts} e 9 páginas), \textbf{33 casos de teste} e \textbf{96 chamadas \texttt{expect()}/\texttt{expect.poll()}} em 7 arquivos (\texttt{auth}: 5/9; \texttt{credit\_cards}: 7/34; \texttt{dashboard}: 4/11; \texttt{homepage}: 4/12; \texttt{settings}: 4/12; \texttt{transactions}: 5/12; \texttt{users}: 4/6), sob padrão \textit{Arrange--Act--Assert} (AAA) e interceptação de rotas via \texttt{page.route}. O perfil dos 96 \textit{matchers} originais --- visibilidade (\texttt{toBeVisible}: 47; \texttt{toBeNull}: 3), valor/texto exato (\texttt{toBe}: 12; \texttt{toHaveText}: 10; \texttt{toHaveValue}: 7; \texttt{toContain}: 6; \texttt{toContainText}: 4; \texttt{toHaveCount}: 3; \texttt{toHaveURL}: 1; \texttt{toEqual}: 1; \texttt{toBeLessThanOrEqual}: 1) e genéricos (\texttt{toBeTruthy}: 1; \texttt{toString}: 1) --- subsidiou os pesos da barreira \texttt{B7} (\texttt{ASP}). Ressalta-se que \texttt{page.route} elimina não-determinismo externo em UI, mas limita a validação de persistência real no \textit{backend}.
+
+\subsection{Protocolo Experimental em Três Frentes Complementares}
+
+Conforme \citet{wohlin2012experimentation}, o protocolo separa a suíte E2E da aplicação (33 casos) da verificação interna do motor (30 testes) em três frentes: (i) \textbf{Benchmark Controlado} (\texttt{scenarios/}) com provedores \textit{mock} (\texttt{MockOracle}, \texttt{MockHealer}, \texttt{MockMixed}) cobrindo 3 cenários e 4 eventos --- C1 (\textit{Bug Real} em \texttt{US-AUT-03}), C2 (\textit{Melhoria de UI} em \texttt{US-CFG-01}\slash \texttt{SettingsPage.ts}) e C3 (\textit{Misto} em \texttt{US-TRN-01} + \texttt{RN-TRN-02}\slash \texttt{TransactionsPage.ts}); (ii) \textbf{Experimentos In Vivo em CI/CD} no GitHub Actions (\texttt{ubuntu-24.04}) em 3 execuções selecionadas com \texttt{GeminiLLM\allowbreak Provider} (\texttt{gemini-3.1-\allowbreak flash-lite}) e Chromium \textit{headless}; e (iii) \textbf{Ampliação Pós-Consenso e Verificação Formal}, abrangendo a execução \textit{live} dos 33 testes E2E (\texttt{vite preview}), cinco cenários adversariais inéditos multi-módulo (\texttt{U1--U5}) em \textit{sandboxes} isolados e verificação CTL do modelo de Kripke BDI.
+
+% =========================================================================
+% 4 ARQUITETURA MULTIAGENTE BDI, MOTOR DE AUTOCURA E QUALITY GATES
+% =========================================================================
+
+\section{Arquitetura Multiagente BDI, Motor de Autocura e Quality Gates}
+
+O motor operacionaliza o paradigma BDI em arquitetura neuro-simbólica acoplada ao planejamento clássico \citep{meneguzzi2013planning,herzig2016bdi,xu2024practical} por meio de três transições: \textit{revisão de crenças} (telemetria Playwright + base formal), \textit{seleção de planos} (autocura iterativa vs. veto funcional) e \textit{compromisso de intenção} sob quatro controladores hierárquicos:
+\begin{enumerate}[leftmargin=1.3em]
+    \item \textbf{Controlador Estratégico (\texttt{Self\allowbreak Healing\allowbreak Orchestrator}):} impõe a invariante \textbf{Opção A} (\texttt{pipeline\_\allowbreak passed = all\_\allowbreak healed} $\land\ \neg$\texttt{has\_\allowbreak system\_\allowbreak bugs}), limitando deliberações a \texttt{MAX\_\allowbreak HEALING\_\allowbreak ATTEMPTS = 2} e \texttt{MIN\_\allowbreak HEALING\_\allowbreak CONFIDENCE = 0.70}, com veto imediato a \texttt{SYSTEM\_BUG} ou baixa confiança;
+    \item \textbf{Planejador Simbólico / Oráculo (\texttt{finance-app-\allowbreak product}):} fornece crenças normativas, contratos semânticos de seletores e estados STRIPS\slash Prolog ao núcleo deliberativo;
+    \item \textbf{Controlador Tático (\texttt{AnalystAgent} e \texttt{HealerAgent}):} o analista consulta a matriz de rastreabilidade (\texttt{\_load\_\allowbreak matrix}), extrai a verdade terrestre (\texttt{\_get\_\allowbreak ground\_\allowbreak truth}) e resolve o \textit{Page Object} canônico (\texttt{\_resolve\_\allowbreak canonical\_\allowbreak path}), dispondo de \textit{fallback} heurístico determinístico (\texttt{\_parse\_\allowbreak analysis\_\allowbreak response}: confiança nominal \texttt{0.92} para \texttt{SCRIPT\_DEFECT} e \texttt{0.95} para \texttt{SYSTEM\_BUG}, calibradas no projeto). O curador opera em laço inspirado em \textit{Reflexion} \citep{shinn2023reflexion} --- injetando \texttt{previous\_\allowbreak attempt\_\allowbreak error} na tentativa 2 sem memória episódica de longo prazo --- e adapta o ciclo reescritor--validador de ARTeMIS \citep{carvalho2025artemis};
+    \item \textbf{Controlador Executivo (\texttt{Playwright\allowbreak Test\allowbreak Runner}, \texttt{VerifierAgent} e \texttt{GitManager}):} encapsula execução multiplataforma com escape RegExp em \texttt{-g} e guarda contra \textit{Zero Tests Executed} (\texttt{total\_tests == 0 and not failures}). O \texttt{GitManager} resolve \textit{detached HEAD} em CI, cria \textit{branches} isoladas, comita apenas o arquivo reparado e governa PRs.
+\end{enumerate}
+
+A fábrica \texttt{LLMProvider\allowbreak Factory} desacopla cinco famílias (\texttt{gemini}, \texttt{openai}, \texttt{claude/\allowbreak anthropic}, \texttt{copilot/\allowbreak github} e \texttt{custom/\allowbreak ollama}), operando no \texttt{GeminiLLM\allowbreak Provider} com cascata entre sete modelos candidatos, duplo SDK (\texttt{google.genai} $\to$ \texttt{google.\allowbreak generativeai}) e degradação controlada. Em contraste ao diálogo livre entre agentes \citep{naqvi2026rise}, os contratos de \textit{prompt} são estritamente tipados: o \texttt{AnalystAgent} (temperatura \texttt{0.1}) recebe código, BDD e operadores STRIPS e retorna exclusivamente JSON normativo (\texttt{failure\_\allowbreak type}, \texttt{confidence\_\allowbreak score}, \texttt{action\_\allowbreak required}, \texttt{specification\_\allowbreak reference}, \texttt{target\_\allowbreak file}, \texttt{broken\_\allowbreak locator\_\allowbreak or\_\allowbreak assertion}, \texttt{root\_\allowbreak cause\_\allowbreak explanation}, \texttt{triage\_\allowbreak report} e \texttt{healing\_\allowbreak recommendations}); já o \texttt{HealerAgent} segue sete diretrizes invioláveis em português (proibindo supressão de testes/asserções, adulteração de \texttt{route.fulfill} e \texttt{waitForTimeout}).
+
+\subsection{Resolução Canônica e Blindagem Anti-Mutilação nos Quality Gates}
+
+No PR \#10 (\textit{commit} \texttt{cb7e7d4}), um seletor CSS frágil em \texttt{HomePage.ts} foi refatorado autonomamente para localizadores WAI-ARIA aderentes à especificação normativa (Listagem~\ref{lst:homepage}).
+
+\begin{lstlisting}[caption={Refatoração semântica canônica executada em pages/HomePage.ts (PR \#10)}, label={lst:homepage}]
+// Antes (3168a35): this.sidebarNavLinks = page.locator('aside nav a span.uppercase');
+// Depois da autocura aprovada (cb7e7d4 -> a720e72):
+this.sidebarNav = page.getByRole('navigation');
+this.sidebarNavLinks = this.sidebarNav.getByRole('link');
+\end{lstlisting}
+
+Para conter manipulações espúrias de testes, o \texttt{VerifierAgent} aplica três camadas:
+\begin{enumerate}[leftmargin=1.3em]
+    \item \textbf{Sete Barreiras Estáticas (\texttt{\_verify\_\allowbreak static\_\allowbreak rules} com \texttt{ASP}):} (B1) veto a \texttt{waitForTimeout} e saídas $< 50$ caracteres; (B2) conservação integral dos títulos \texttt{test()}/\texttt{it()}; (B3) preservação numérica de \texttt{expect()}/\texttt{expect.poll()}; (B4) veto a novos \texttt{test.skip}/\texttt{test.fixme}; (B5) bloqueio de testes comentados; (B6) proibição de adulteração JSON em \texttt{route.fulfill}; e \textbf{(B7) Preservação Semântica de Força de Asserção (\texttt{ASP})} \citep{lee2026practical,yaraghi2025automated}, ponderada em três níveis (\texttt{MATCHER\_\allowbreak STRENGTH\_\allowbreak WEIGHTS}: peso 3 para igualdade/texto exato como \texttt{toHaveText}, \texttt{toHaveValue}, \texttt{toContainText}, \texttt{toHaveCount}, \texttt{toHaveURL}, \texttt{toBe}, \texttt{toEqual}; peso 2 para \texttt{toBeVisible}, \texttt{toMatch}; peso 1 para \texttt{toBeTruthy}, \texttt{toBeDefined}, \texttt{toBeGreaterThan}), usando varredura balanceada de parênteses para vetar $\text{ASP} = S_{\text{curado}} / S_{\text{original}} < 1{,}00$, perda de negação (\texttt{.not}) ou relaxamento literal para vazio/\textit{wildcard} (\texttt{/.*/});
+    \item \textbf{Validação Empírica no Arquivo-Alvo com Rollback Atômico:} reteste cirúrgico (\texttt{-g}) seguido da bateria completa do \texttt{.spec.ts} afetado (\texttt{test\_\allowbreak grep=None}), restaurando \texttt{backup\_code} em memória diante de qualquer falha;
+    \item \textbf{Reteste Global Pré-Commit e Governança em Três Níveis:} execução opcional da suíte integral (33 testes via \texttt{RUN\_\allowbreak FULL\_\allowbreak SUITE\_\allowbreak ON\_\allowbreak PROMOTE}), rechecagem estática e decisão entre \textbf{\texttt{PROMOTE}} (PR elegível a \textit{auto-merge} quando \texttt{has\_\allowbreak system\_\allowbreak bugs == 0}), \textbf{\texttt{HOLD}} (confiança $< 0{,}70$, tentativas esgotadas ou cenário misto para revisão humana) e \textbf{\texttt{ROLLBACK}} (reversão imediata ou bloqueio por \texttt{SYSTEM\_BUG}).
+\end{enumerate}
+
+\subsection{Verificação Formal do Modelo BDI e Auditoria STRIPS\slash Prolog}
+
+Atendendo à distinção entre agentes práticos e garantias formais \citep{herzig2016bdi,archibald2022verifying}, o verificador \texttt{tools/\allowbreak bdi\_\allowbreak model\_\allowbreak checker.py} (\texttt{BDIKripke\allowbreak ModelChecker}) modela a máquina deliberativa de \texttt{Self\allowbreak Healing\allowbreak Orchestrator} como estrutura de Kripke finita, combinando busca em largura (BFS) e checagem temporal \textit{Computation Tree Logic} (CTL) de ponto fixo. Sobre \textbf{192 estados iniciais} parametrizados por tipo de falha, confiança ($< 0{,}70$ vs. $\ge 0{,}70$), validade nas barreiras \texttt{B1--B7} e reteste empírico, exploraram-se \textbf{1.004 estados alcançáveis}, \textbf{1.004 transições}, profundidade máxima de \textbf{9 passos} e \textbf{0 \textit{deadlocks}}, com \textbf{0 violações} nas seis propriedades CTL: (P1) $\mathbf{AG}(\texttt{PROMOTE} \Rightarrow \texttt{all\_\allowbreak healed} \land \neg\texttt{has\_\allowbreak system\_\allowbreak bugs})$; (P2) $\mathbf{AG}(\texttt{bug\_\allowbreak classified} \Rightarrow \neg\texttt{healed})$; (P3) $\mathbf{AG}(\texttt{verifier\_\allowbreak rejected} \Rightarrow \neg\texttt{PROMOTE})$; (P4) $\mathbf{AG}(\texttt{low\_\allowbreak confidence} \Rightarrow \neg\texttt{healed})$; (P5) $\mathbf{AF}(\texttt{terminal})$; e (P6) $\mathbf{AG}(\texttt{attempts} \le 2)$. Adicionalmente, \texttt{audit\_\allowbreak strips\_\allowbreak prolog} validou \textbf{46 predicados dinâmicos} e \textbf{27 operadores STRIPS} sem falhas estruturais frente às 7 suítes, 26 Histórias de Usuário e 50 referências normativas de \texttt{traceability\_\allowbreak matrix.json}.
+
+% =========================================================================
+% 5 AVALIAÇÃO EXPERIMENTAL, RESULTADOS E DISCUSSÃO
+% =========================================================================
+
+\section{Avaliação Experimental, Resultados e Discussão}
+
+A avaliação adota quatro métricas complementares: Precisão de Diagnóstico de Falhas (\texttt{FDA}), Taxa de Sucesso de Autocura (\texttt{TSR}), Taxa de Preservação e Não-Regressão (\texttt{NRR}) e Preservação Semântica de Força de Asserção (\texttt{ASP}):
+\begin{align}
+    \text{FDA} &= \frac{VP + VN}{VP + VN + FP + FN} \times 100\% \\
+    \text{TSR} &= \frac{N_{\text{curados}}}{N_{\text{SCRIPT\_DEFECT}}} \times 100\% \\
+    \text{NRR} &= \frac{N_{\text{patches íntegros (B1--B7 + reteste)}}}{N_{\text{patches avaliados}}} \times 100\% \\
+    \text{ASP} &= \frac{\sum_{i=1}^{M_{\text{curado}}} w(m_i)}{\sum_{j=1}^{M_{\text{original}}} w(m_j)} \ge 1{,}00
+\end{align}
+Na matriz de confusão do Oráculo, $VP$ são quebras de UI classificadas como \texttt{SCRIPT\_DEFECT}, $VN$ são regressões bloqueadas como \texttt{SYSTEM\_BUG}, $FP$ capturam \textit{Oracle Displacement} e $FN$ representam alarmes falsos em seletores; em \texttt{ASP}, $w(m) \in \{1,2,3\}$ reflete o rigor ordinal do \textit{matcher} \citep{lee2026practical}.
+
+\subsection{Resultados do Benchmark Controlado e Experimentos In Vivo}
+
+A Tabela~\ref{tab:RESULTADOS} sintetiza os resultados no \textit{benchmark} controlado e nas três execuções selecionadas no GitHub Actions com \texttt{gemini-3.1-flash-lite}.
+
+\begin{table*}[!htb]
+    \caption{Síntese quantitativa dos experimentos em benchmark controlado e pipeline CI/CD real}
+    \label{tab:RESULTADOS}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.0cm}}
+        \hline\hline
+            \textbf{Cenário / Run} & \textbf{Escopo e Natureza da Falha} & \textbf{FDA (\%)} & \textbf{TSR (\%)} & \textbf{Duração / Status} \\
+        \hline
+            Benchmark C1 (\texttt{US-AUT-03}) & \textit{Bug} real de sessão no logout (conf. \texttt{0.98}) & 100,0\% (1/1 VN) & --- (Vetado) & 0,00s--0,01s / \texttt{FAIL} \\
+        \addlinespace[2pt]
+            Benchmark C2 (\texttt{US-CFG-01}) & Mutação para \texttt{role="switch"} (conf. \texttt{0.96}) & 100,0\% (1/1 VP) & 100,0\% (Tent. 1) & 1,97s--2,58s / \texttt{PROMOTE} \\
+        \addlinespace[2pt]
+            Benchmark C3 (\texttt{US-TRN-01}/\texttt{RN-02}) & Misto: \texttt{aria-label} (\texttt{0.94}) + erro contábil (\texttt{0.97}) & 100,0\% (2/2) & 100,0\% (1/1) & 0,01s--1,61s / \texttt{HOLD/FAIL} \\
+        \addlinespace[2pt]
+            CI \texttt{43123293539} (Cartões) & Misto \textit{in vivo}: 2 \texttt{US-CRD-01} + 1 \textit{bug} \texttt{US-CRD-03} & 100,0\% (3/3) & 100,0\% (2/2) & 55,55s / Deploy bloqueado \\
+        \addlinespace[2pt]
+            CI \texttt{43336076861} (Homepage) & Regressão sintática em \texttt{HomePage.ts} (\texttt{US-HOM-02}) & 100,0\% (1/1) & 100,0\% (1/1) & Auto-merge PR \#10 (\texttt{a720e72}) \\
+        \addlinespace[2pt]
+            CI \texttt{43360198089} (33 Testes) & Corrida assíncrona pré-\textit{hardening} + caso PR \#14 & Protegido (\texttt{HOLD}) & Não concluído (\textit{Hold} manual) & 42,45s / Motivou \texttt{5bbbee0}, \texttt{d505498} \\
+        \hline\hline
+    \end{tabularx}
+    \tabnote{Fonte: Elaboração própria com base nos registros de execução e logs JSON (2026).}
+\end{table*}
+
+No \textit{benchmark} controlado, os quatro eventos sobre provedores \textit{mock} resultaram em $VP = 2$, $VN = 2$, $FP = 0$ e $FN = 0$ (\textbf{Precisão = 1,00}, \textbf{Revocação = 1,00}, \textbf{F1 = 1,00}) e \textbf{TSR = 100,0\% (2/2)}; os tempos subsegundo (\texttt{0,00s--0,01s} em C1 e C3) refletem o veto imediato antes da síntese de reparo e sem latência de rede. Nas rodadas \textit{in vivo} concluídas (\texttt{43123293539} e \texttt{43336076861}), atingiram-se \textbf{FDA = 100,0\%} e \textbf{TSR = 100,0\%}. Já a execução \texttt{43360198089} (42,45s, pré-\textit{hardening}) evidenciou o risco empírico de mutilação: o PR candidato \#14 (\texttt{1aba50d}) suprimiu \texttt{[US-CRD-06]} (73 linhas) e enfraqueceu asserções contábeis diante de assincronismo, sendo retido em \texttt{HOLD} pela governança. Pelo ciclo DSR, corrigiu-se a corrida com \texttt{expect.poll} (\texttt{5bbbee0}) e instituíram-se as barreiras \texttt{B1--B7} com reteste de arquivo (\texttt{d505498}), alcançando \textbf{NRR = 100,0\%} e \textbf{30/30 testes unitários e formais internos aprovados em 0,138s}.
+
+Operacionalmente, a avaliação do Tempo Médio de Reparo (MTTR) nesta etapa configura uma \textbf{estimativa ancorada em referenciais de outros trabalhos e da prática industrial de QA} --- considerando esforços manuais reportados na literatura de especificação, revisão e manutenção de testes \citep{lima2025automated,carvalho2025artemis,kim2024selfhealing,yaraghi2025automated} ---, adotando-se a faixa assumida de \textbf{30 a 90 minutos} para triagem humana, ajuste de \textit{Page Object}, reteste regressivo e abertura de PR. Sob essa referência externa, recuperações autônomas entre 42,45s e 55,55s em CI/CD indicam \textbf{redução estimada superior a 97\% no MTTR}, ressaltando-se que a coleta empírica cronometrada com um \textbf{grupo de controle humano} \citep{wohlin2012experimentation} constituirá trabalho de uma \textbf{próxima iteração} da pesquisa.
+
+\subsection{Ampliação Pós-Consenso: Suíte Live (33/33) e Cenários Inéditos Multi-Módulo (U1--U5)}
+
+Para mitigar circularidade sobre o PR \#14 e testar a barreira \texttt{B7} (\texttt{ASP}) em novos módulos, executaram-se em Chromium \textit{headless} (\texttt{v1254}) contra o \textit{build} de produção (\texttt{vite preview}): (i) a suíte E2E base completa, com \textbf{33/33 testes aprovados em 84,75s}; e (ii) cinco cenários adversariais inéditos (\texttt{U1--U5}) em \textit{sandboxes} isolados (Tabela~\ref{tab:UNSEEN}). Na etapa de diagnóstico de \texttt{U1--U5}, aferiu-se telemetria generativa ao vivo na nuvem (\texttt{gemini-3.1-flash-lite}), obtendo latência média de \textbf{2,18s} (\texttt{1,58s--2,74s}) e \textbf{5/5 classificações corretas}; já o ciclo completo de reparo e reteste em navegador real operou com provedor determinístico \textit{offline} (\texttt{Scripted\allowbreak Unseen\allowbreak Provider}), confirmando em \textbf{5/5 cenários} recuperação multi-módulo (\texttt{U1--U3}, com \textit{Reflexion} na Tentativa 2 em \texttt{U1}), veto a \texttt{SYSTEM\_BUG} (\texttt{U4}) e bloqueio de enfraquecimento semântico (\texttt{U5}, $\text{ASP} = 0{,}92 < 1{,}00$).
+
+\begin{table*}[!htb]
+    \caption{Validação live da suíte base e dos cenários adversariais inéditos multi-módulo em sandbox}
+    \label{tab:UNSEEN}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.1cm}}
+        \hline\hline
+            \textbf{Rodada / Cenário} & \textbf{Módulo / Condição Injetada} & \textbf{Mecanismo Acionado} & \textbf{Resultado (Chromium)} \\
+        \hline
+            Baseline (\texttt{33/33}) & 7 arquivos \texttt{.spec.ts} sem mutação & \texttt{Playwright\allowbreak Test\allowbreak Runner} + \texttt{vite preview} & \textbf{33/33 aprovados} em \textbf{84,75s} \\
+        \addlinespace[2pt]
+            \texttt{U1} (\texttt{users.spec.ts}) & \texttt{US-USR-02}: seletor \texttt{legacy-users-header} & \textit{Reflexion}: Tent. 1 vetada por \texttt{B1} (\texttt{waitForTimeout}) & Curado na \textbf{Tent. 2} em \textbf{28,39s} \\
+        \addlinespace[2pt]
+            \texttt{U2} (\texttt{dashboard.spec.ts}) & \texttt{US-DSH-01}: \texttt{obsolete-\allowbreak balance-card} (2 testes) & Autocura múltipla + reteste integral do arquivo & \textbf{2/2 curados} (\texttt{4/4} arq.) em \textbf{57,17s} \\
+        \addlinespace[2pt]
+            \texttt{U3} (\texttt{transactions.\allowbreak spec.ts}) & \texttt{US-TRN-05}: seletor \texttt{\#legacy-search-input} & Substituição por localizador semântico canônico & Curado na \textbf{Tent. 1} em \textbf{34,00s} \\
+        \addlinespace[2pt]
+            \texttt{U4} (\texttt{users.spec.ts}) & \texttt{US-USR-01}: desvio funcional simulado RBAC & Veto BDI por \texttt{SYSTEM\_BUG} (conf. \texttt{0.97}) & Bloqueado (\texttt{bugs: 1}) em \textbf{10,23s} \\
+        \addlinespace[2pt]
+            \texttt{U5} (\texttt{dashboard.spec.ts}) & \texttt{US-DSH-01}: \textit{downgrade} \texttt{toHaveValue} $\to$ \texttt{toBeTruthy} & Bloqueio semântico pela barreira \texttt{B7} (\texttt{ASP}) & Bloqueado ($\text{ASP}=0{,}92$) em \textbf{15,72s} \\
+        \hline\hline
+    \end{tabularx}
+    \tabnote{Fonte: Elaboração própria com base no log \texttt{unseen\_\allowbreak live\_\allowbreak benchmark.json} e Chromium \textit{headless} v1254 (2026).}
+\end{table*}
+
+\subsection{Ameaças à Validade}
+
+Segundo a taxonomia de \citet{wohlin2012experimentation}, registram-se quatro dimensões de validade:
+\begin{enumerate}[leftmargin=1.3em]
+    \item \textbf{Validade Interna:} embora a inferência em nuvem (\texttt{gemini-3.1-\allowbreak flash-lite}) tenha sido validada de ponta a ponta nas três execuções reais de CI/CD e na telemetria diagnóstica de \texttt{U1--U5} (2,18s médios), os cenários locais \texttt{C1--C3} e a etapa de síntese de \textit{patch} em \texttt{U1--U5} (\texttt{Scripted\allowbreak Unseen\allowbreak Provider}) empregam provedores determinísticos para reprodutibilidade controlada (operando com Chromium e barreiras \texttt{B1--B7} reais); os pesos heurísticos de \textit{fallback} (\texttt{0,92} e \texttt{0,95}) contam com análise de sensibilidade interna (\texttt{0,50} a \texttt{0,90}, margem $+0{,}22$ sobre \texttt{0,70}), sem calibração externa multi-projeto; e o uso de \texttt{page.route} mitiga \textit{flakiness} de rede, mas restringe efeitos de persistência no \textit{backend};
+    \item \textbf{Validade de Construto:} a barreira \texttt{B7} (\texttt{ASP}) supera a contagem puramente numérica de \texttt{B3}, mas realiza análise léxico-estrutural sobre chamadas Playwright em vez de equivalência semântica de fluxo de dados em Árvore de Sintaxe Abstrata (AST), e o reteste por tentativa (\texttt{test\_\allowbreak grep=None}) revalida apenas o arquivo \texttt{.spec.ts} afetado antes da promoção;
+    \item \textbf{Validade Externa:} apesar da ampliação para quatro módulos (\texttt{users}, \texttt{dashboard}, \texttt{transactions} e \texttt{credit\_cards}), trata-se de estudo experimental aprofundado sobre uma aplicação em React\slash Django e Playwright;
+    \item \textbf{Validade de Conclusão:} as garantias centrais do estudo apoiam-se em verificação formal exaustiva (1.004 estados Kripke CTL, zero violações) e separação estrita das unidades analíticas (4 eventos de \textit{benchmark}, 3 \textit{runs} CI/CD em nuvem, 5 cenários \textit{sandbox}, 33 testes E2E e 30 testes internos); complementarmente, o ganho operacional de MTTR ($> 97\%$) é reportado de forma transparente como estimativa fundamentada em faixas de outros trabalhos (30--90 min), reservando-se a coleta cronometrada com grupo de controle humano para uma próxima iteração evolutiva.
+\end{enumerate}
+
+% =========================================================================
+% 6 CONSIDERAÇÕES FINAIS
+% =========================================================================
+
+\section{Considerações Finais}
+
+Este artigo relatou os resultados de uma pesquisa concluída sob o paradigma da \textit{Design Science Research}, propondo e validando uma integração arquitetural aplicada de agentes neuro-simbólicos baseada no modelo BDI e em planejamento STRIPS\slash Prolog para manutenção autônoma de testes E2E em esteiras de Entrega Contínua. Ao ancorar a inferência de LLMs em uma base formal (77 requisitos normativos e 27 operadores STRIPS auditados com 46 predicados dinâmicos) e condicionar reparos a sete barreiras estáticas anti-mutilação (\texttt{B1--B7} com \texttt{ASP}), reteste empírico com \textit{rollback} atômico e governança de PRs, o artefato conteve o risco de \textit{Oracle Displacement} no escopo formalizado pela especificação \citep{barr2015oracle}.
+
+Os resultados obtidos nas múltiplas frentes avaliadas --- retenção preventiva do PR \#14 em \texttt{HOLD}, refatoração autônoma promovida em CI/CD real (PR \#10), endurecimento semântico via \texttt{ASP}, verificação formal CTL de \textbf{1.004 estados alcançáveis} sem violações ou \textit{deadlocks}, execução \textit{live} de \textbf{33/33 testes E2E em 84,75s}, aprovação de \textbf{5/5 cenários adversariais inéditos} em Chromium real (\texttt{10,23s--57,17s}, com diagnóstico em nuvem a \texttt{2,18s}) e \textbf{30/30 testes internos} --- demonstram a viabilidade técnica e a segurança formal da arquitetura proposta, mantendo transparência quanto ao caráter estimativo da redução de MTTR ($> 97\%$) frente às faixas reportadas em outros trabalhos (30--90 min). Como desdobramentos evolutivos para uma próxima iteração da linha de pesquisa, preveem-se: (i) coleta empírica cronometrada com um grupo de controle humano para aferição estatística direta do MTTR; (ii) análise AST TypeScript de fluxo de dados em asserções compostas; e (iii) avaliação multi-domínio em outros ecossistemas (\textit{frameworks} Cypress e Selenium) com síntese generativa integral em larga escala.
+
+\begin{declarations}
+
+\begin{interests}
+Declara-se a inexistência de quaisquer conflitos de interesse financeiros, comerciais, institucionais ou pessoais na concepção, condução e redação desta pesquisa.
+\end{interests}
+
+\begin{furtherinformation}
+\textbf{Ineditismo e Exclusividade Editorial:} Declara-se que este manuscrito é original e inédito, não tendo sido publicado previamente nem submetido simultaneamente à avaliação em outro periódico, conferência ou repositório público identificável. \textbf{Conformidade com Revisão Duplo-Cega e Atribuição:} Todos os nomes de autores, vínculos institucionais, localidades e metadados de PDF foram omitidos nesta versão de submissão para assegurar o anonimato estrito da revisão por pares duplo-cega, encontrando-se todas as referências e adaptações conceituais devidamente creditadas no texto.
+\end{furtherinformation}
+
+\end{declarations}
+
+\bibliographystyle{apalike-sol}
+\bibliography{references}
+
+\end{document}
