@@ -75,7 +75,7 @@
 \data{2026}
 \orientador[Orientador:]{Prof. Breno Holanda}
 \instituicao{%
-  CENTRO UNIVERSITÁRIO MAURÍCIO DE NASSAU
+  CENTRO UNIVERSITÁRIO \allowbreak MAURÍCIO DE NASSAU
   \par
   GRADUAÇÃO EM ENGENHARIA DA COMPUTAÇÃO}
 \tipotrabalho{Trabalho de Conclusão de Curso (Graduação)}
@@ -211,20 +211,20 @@
 	\sffamily
 	\vspace*{\fill}
 	\begin{center}
-	\fbox{\begin{minipage}[c][8cm]{13.5cm}
+	\fbox{\begin{minipage}[c][8.5cm]{13.5cm} % Aumentado levemente para 8.5cm para dar folga vertical
 	\small
 	\imprimirautor
 
 	\hspace{0.5cm} \imprimirtitulo\ / \imprimirautor. --
-	\imprimirlocal, \imprimirdata-
+	\imprimirlocal, \imprimirdata
 
 	\hspace{0.5cm} \thelastpage\ p. : il. (algumas color.) ; 30 cm.\\
 
-	\hspace{0.5cm} \imprimirorientador Rotulo~\imprimirorientador\\
+	\hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
 
 	\hspace{0.5cm}
-	\parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
-	\imprimirdata.}\\
+	\parbox[t]{12.8cm}{\imprimirtipotrabalho~--~Centro Universitário Maurício de Nassau,
+	Graduação em Engenharia da Computação, \imprimirdata.}\\
 
 	\hspace{0.5cm}
 		1. Automação de testes.
@@ -232,13 +232,14 @@
 		3. Sistemas multiagente.
 		4. Arquitetura BDI.
 		5. Integração contínua (CI/CD).
-		6. Holanda, Breno.
+		I. Holanda, Breno.
 		II. Centro Universitário Maurício de Nassau.
 		III. Graduação em Engenharia da Computação.
 		IV. Título
 	\end{minipage}}
 	\end{center}
 \end{fichacatalografica}
+
 % ---
 
 % ---
@@ -265,7 +266,7 @@
 
 	\assinatura{\textbf{\imprimirorientador} \\ Orientador}
 	\assinatura{\textbf{Prof Dr. Breno Miranda} \\ Examinador}
-	\assinatura{\textbf{Prof Me.David Wilber} \\ Examinador}
+	\assinatura{\textbf{Prof Me. David Wilber} \\ Examinador}
 
 	\begin{center}
 		\vspace*{0.5cm}
@@ -461,7 +462,7 @@
 
     \FloatBarrier
 
-    \section{Manutenção Resiliente e Automação Auto-Corretiva (Self-Healing)}
+    \section{Manutenção Resiliente e Automação Auto-Corretiva (Self"-Healing)}
 
         Para mitigar a severa obsolescência dos artefatos de teste e estancar a hemorragia de recursos causada pelo esforço massivo do débito técnico, a engenharia de qualidade testemunha o advento de tecnologias de ponta designadas como automação autocorretiva, universalmente referidas na indústria como tecnologias de self-healing (autocura). O conceito de self-healing em software inspira-se nos sistemas biológicos; assim como o sistema imunológico humano detecta uma ferida e ativa mecanismos autônomos para coagular o sangue e regenerar o tecido sem exigir pensamento consciente, um sistema de testes com autocura possui algoritmos que monitoram a sua própria execução e reparam dinamicamente as rupturas no fluxo de validação à medida que elas ocorrem, preservando a integridade da suíte de testes.
 
@@ -776,7 +777,7 @@
 
     \FloatBarrier
 
-    Para desacoplar o núcleo deliberativo de fornecedores específicos de IA, a fábrica \texttt{LLMProviderFactory} abstrai cinco famílias de provedores (\texttt{gemini}, \texttt{openai}, \texttt{claude/anthropic}, \texttt{copilot/github} e \texttt{custom/ollama}), operando no \texttt{GeminiLLMProvider} com cascata automática entre sete modelos candidatos e degradação controlada. Em contraste a arquiteturas multiagente baseadas em diálogo livre em linguagem natural \cite{naqvi2026rise}, a comunicação inter-controladores utiliza contratos estritamente tipados conforme recomendado pelo syllabus CT-GenAI \cite{istqb2025ctgenai}.
+    Para desacoplar o núcleo deliberativo de fornecedores específicos de IA, a fábrica \texttt{LLMProviderFactory} abstrai cinco famílias de provedores (\texttt{gemini}, \texttt{openai}, \texttt{claude/ anthropic}, \texttt{copilot/github} e \texttt{custom/ollama}), operando no \texttt{GeminiLLMProvider} com cascata automática entre sete modelos candidatos e degradação controlada. Em contraste a arquiteturas multiagente baseadas em diálogo livre em linguagem natural \cite{naqvi2026rise}, a comunicação inter-controladores utiliza contratos estritamente tipados conforme recomendado pelo syllabus CT-GenAI \cite{istqb2025ctgenai}.
 
     \section{Triagem Diferencial, Resolução Canônica e Feedback Reflexion}
 
@@ -786,11 +787,11 @@
 
         Quando a falha é classificada como \texttt{SCRIPT\_DEFECT} com confiança $\ge 0,70$, aciona-se a \textbf{Resolução Canônica} (\texttt{\_resolve\_canonical\_path()}). Para evitar a dispersão de seletores diretamente nos arquivos comportamentais \texttt{.spec.ts}, o agente rastreia a classe correspondente no diretório \texttt{pages/} do padrão \textit{Page Object Model} (POM) \cite{istqb2024cttas}, concentrando o reparo na camada de abstração de interface (como ocorrido no PR \#10 em \texttt{HomePage.ts}, onde um seletor CSS acoplado foi substituído por \texttt{page.getByRole} \texttt{('navigation')}).
 
-        Na sequência, o \texttt{HealerAgent} opera em um ciclo curto inspirado no padrão \textit{Reflexion} \cite{shinn2023reflexion} - sem memória episódica persistente entre execuções distintas - e no par reescritor--validador de \citeonline{carvalho2025artemis}, restrito a $\text{MAX\_HEALING\_}$ $\text{ATTEMPTS} = 2$. Caso o candidato gerado na Tentativa 1 seja reprovado pelas barreiras estáticas ou pelo reteste empírico, o diagnóstico exato da rejeição (\texttt{previous\_attempt\_error}) realimenta o \textit{prompt} da Tentativa 2 para correção direcionada.
+        Na sequência, o \texttt{HealerAgent} opera em um ciclo curto inspirado no padrão \textit{Reflexion} \cite{shinn2023reflexion} - sem memória episódica persistente entre execuções distintas - e no par reescritor--validador de \citeonline{carvalho2025artemis}, restrito a $\text{MAX\_HEALING\_}$ $\text{ATTEMPTS} = 2$. Caso o candidato gerado na Tentativa 1 seja reprovado pelas barreiras estáticas ou pelo reteste empírico, o diagnóstico exato da rejeição (\texttt{previous\_attempt\_ \allowbreak error}) realimenta o \textit{prompt} da Tentativa 2 para correção direcionada.
 
     \section{Quality Gates: As 7 Barreiras Estáticas Anti-Mutilação (B1--B7 com ASP) e o Reteste Duplo}
 
-        A contenção contra degradações espúrias dos testes concentra-se no \texttt{VerifierAgent}. Durante a avaliação em esteira real na Run \texttt{43360198089} (candidato \texttt{PR \#14}, pré"-endurecimento), observou-se empiricamente o fenômeno de mutilação de testes documentado na literatura \cite{yaraghi2025automated,lee2026practical}: diante de uma condição de corrida assíncrona, o LLM suprimiu 73 linhas referentes ao caso \texttt{[US-CRD-06]} e removeu asserções contábeis para forçar uma execução verde (sendo retido em \texttt{HOLD} pela governança). Em resposta metodológica no ciclo DSR, o verificador foi endurecido com \textbf{sete barreiras estáticas determinísticas (\texttt{B1--B7})}, detalhadas na Tabela~\ref{tab:ANTI-MUTILATION_BARRIERS}, executadas antes de qualquer reteste em navegador.
+        A contenção contra degradações espúrias dos testes concentra-se no \texttt{Verifier\-Agent}. Durante a avaliação em esteira real na Run \texttt{43360198089} (candidato \texttt{PR \#14}, pré"-endurecimento), observou-se empiricamente o fenômeno de mutilação de testes documentado na literatura \cite{yaraghi2025automated,lee2026practical}: diante de uma condição de corrida assíncrona, o LLM suprimiu 73 linhas referentes ao caso \texttt{[US-CRD-06]} e removeu asserções contábeis para forçar uma execução verde (sendo retido em \texttt{HOLD} pela governança). Em resposta metodológica no ciclo DSR, o verificador foi endurecido com \textbf{sete barreiras estáticas determinísticas (\texttt{B1--B7})}, detalhadas na Tabela~\ref{tab:ANTI-MUTILATION_BARRIERS}, executadas antes de qualquer reteste em navegador.
 
         \begin{table}[htb]
             \small
@@ -870,7 +871,7 @@
 
     Onde:
     \begin{itemize}
-        \item \textbf{FDA (\textit{Failure Diagnosis Accuracy}):} mede a exatidão diagnóstica do \texttt{AnalystAgent} na matriz de confusão do oráculo, em que $VP$ representa quebras sintáticas de UI classificadas como \texttt{SCRIPT\_DEFECT}, $VN$ corresponde a regressões funcionais bloqueadas como \texttt{SYSTEM\_BUG}, $FP$ captura ocorrências críticas de \textit{Oracle Displacement} e $FN$ indica alarmes falsos em seletores;
+        \item \textbf{FDA (\textit{Failure Diagnosis Accuracy}):} mede a exatidão diagnóstica do \texttt{Analyst\-Agent} na matriz de confusão do oráculo, em que $VP$ representa quebras sintáticas de UI classificadas como \texttt{SCRIPT\_DEFECT}, $VN$ corresponde a regressões funcionais bloqueadas como \texttt{SYSTEM\_BUG}, $FP$ captura ocorrências críticas de \textit{Oracle Displacement} e $FN$ indica alarmes falsos em seletores;
         \item \textbf{TSR (\textit{Test Self-Healing Success Rate}):} quantifica a proporção de falhas classificadas como \texttt{SCRIPT\_DEFECT} efetivamente reparadas dentro de $\text{MAX\_HEALING\_}$ $\text{ATTEMPTS} = 2$ e aprovadas no reteste;
         \item \textbf{NRR (\textit{Non-Regression Rate}):} expressa a taxa de contenção estática e empírica de \textit{patches} avaliados frente às barreiras \texttt{B1--B7} e ao reteste integral do arquivo afetado;
         \item \textbf{ASP (\textit{Assertion Strength Preservation}):} mensura a preservação ordinal da força léxico-estrutural dos \textit{matchers} Playwright, com pesos $w(m) \in \{1, 2, 3\}$ inspirados nos modos de degradação reportados por \citeonline{lee2026practical}.
@@ -906,15 +907,16 @@
 
         \FloatBarrier
 
-        Nos quatro eventos avaliados sobre provedores determinísticos, registraram-se $VP = 2$, $VN = 2$, $FP = 0$ e $FN = 0$, resultando em Precisão igual a $1,00$, Revocação igual a $1,00$, F1-Score igual a $1,00$, $\text{FDA} = 100,0\%$ e $\text{TSR} = 100,0\%$ ($2/2$ reparados na Tentativa 1, dentro do teto $\text{MAX\_HEALING\_ATTEMPTS} = 2$). Os tempos inferiores a um centésimo de segundo em C1 e C3.2 decorrem do veto algorítmico anterior à síntese de reparo e da ausência de latência de rede no ambiente simulado. Cabe ressaltar que, diferentemente do framework ARTeMIS \cite{carvalho2025artemis} - voltado à padronização textual de passos de teste em até $k=30$ iterações (80\% de acurácia manual) -, o escopo aqui avaliado atua sobre seletores estruturados em classes \textit{Page Object} com validação executável imediata.
+        Nos quatro eventos avaliados sobre provedores determinísticos, registraram-se $VP$ $ = 2$, $VN = 2$, $FP = 0$ e $FN = 0$, resultando em Precisão igual a $1,00$, Revocação igual a $1,00$, F1-Score igual a $1,00$, $\text{FDA} = 100,0\%$ e $\text{TSR} = 100,0\%$ ($2/2$ reparados na Tentativa 1, dentro do teto $\text{MAX\_HEALING\_ATTEMPTS} = 2$). Os tempos inferiores a um centésimo de segundo em C1 e C3.2 decorrem do veto algorítmico anterior à síntese de reparo e da ausência de latência de rede no ambiente simulado. Cabe ressaltar que, diferentemente do framework ARTeMIS \cite{carvalho2025artemis} - voltado à padronização textual de passos de teste em até $k=30$ iterações (80\% de acurácia manual) -, o escopo aqui avaliado atua sobre seletores estruturados em classes \textit{Page Object} com validação executável imediata.
 
     \section{Desempenho Empírico In Vivo em CI/CD (GitHub Actions / AWS)}
 
         Para avaliar o comportamento do motor sob latência real de rede e inferência estocástica em nuvem, o artefato foi integrado ao \textit{workflow} produtivo \texttt{deploy.yml} em executores \texttt{ubuntu-24.04} do GitHub Actions conectados à infraestrutura AWS, utilizando o modelo \texttt{gemini-3.1-flash-lite} (\texttt{GeminiLLMProvider}) contra \textit{builds} reais (\texttt{vite preview}) em Chromium \textit{headless}.
 
+        
         \subsection{Experimento 1: Cenário Misto em Cartões de Crédito (Run 43123293539)}
 
-            Submeteu-se simultaneamente uma alteração documentada de interface no componente \texttt{CreditCards.tsx} (\texttt{US-CRD-01}, mudança de rótulo do botão de nova fatura) e uma regressão funcional intencional no manipulador \texttt{handleTogglePaid} (\texttt{US-CRD-03}). O ciclo completo no pipeline concluiu-se em $55,55\text{s}$: as duas quebras sintáticas de \texttt{US-CRD-01} foram classificadas como \texttt{SCRIPT\_DEFECT} e reparadas na Tentativa 1 em \texttt{CreditCardsPage.ts} via \texttt{page.getByTestId('btn-new-invoice')} ($\text{TSR} = 100,0\%$, $2/2$), enquanto a falha em \texttt{US-CRD-03} foi diagnosticada como \texttt{SYSTEM\_BUG} mediante confronto com o operador Prolog \texttt{alternar\_status\_fatura} ($\text{FDA} = 100,0\%$, $3/3$), reprovando deliberadamente a esteira e bloqueando o deploy na AWS.
+            Submeteu-se simultaneamente uma alteração documentada de interface no componente \texttt{CreditCards.tsx} (\texttt{US-CRD-01}, mudança de rótulo do botão de nova fatura) e uma regressão funcional intencional no manipulador \texttt{handleTogglePaid} (\texttt{US-CRD-03}). O ciclo completo no pipeline concluiu-se em $55,55\text{s}$: as duas quebras sintáticas de \texttt{US-CRD-01} foram classificadas como \texttt{SCRIPT\_DEFECT} e reparadas na Tentativa 1 em \texttt{CreditCardsPage .ts} via \texttt{page.getByTestId('btn-new-invoice')} ($\text{TSR} = 100,0\%$, $2/2$), enquanto a falha em \texttt{US-CRD-03} foi diagnosticada como \texttt{SYSTEM\_BUG} mediante confronto com o operador Prolog \texttt{alternar\_status\_fatura} ($\text{FDA} = 100,0\%$, $3/3$), reprovando deliberadamente a esteira e bloqueando o deploy na AWS.
 
         \subsection{Experimento 2: Refatoração Canônica e Auto-Merge (Run 43336076861)}
 

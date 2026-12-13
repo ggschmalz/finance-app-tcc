@@ -845,11 +845,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 239--239
  []
 
 
-Overfull \hbox (16.6597pt too wide) in paragraph at lines 239--239
-[]  [] 
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 239--239
 
  []
@@ -874,7 +869,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
-14.
+15.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -914,12 +909,6 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [25]
 [26]
-Overfull \hbox (23.12735pt too wide) in paragraph at lines 464--464
-[]\T1/lmss/m/n/17.28 Manutenção Re-si-li-ente e Au-to-ma-ção Auto-Corretiva (Se
-lf-Healing) 
- []
-
-
 Underfull \vbox (badness 4120) has occurred while \output is active []
 
  [27]
@@ -928,7 +917,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [28]
 [29] [30] [31]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 552.
+(Font)              <10.95> on input line 553.
  [32] [33] [34
 
 ]
@@ -942,12 +931,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 [38] [39
 
 ] [40]
-Overfull \hbox (2.08292pt too wide) in paragraph at lines 709--709
+Overfull \hbox (2.08292pt too wide) in paragraph at lines 710--710
 []|\T1/lmtt/m/n/10 finance-app-test-automation|  
  []
 
 
-Overfull \hbox (2.08292pt too wide) in paragraph at lines 709--709
+Overfull \hbox (2.08292pt too wide) in paragraph at lines 710--710
 []|\T1/lmtt/m/n/10 finance-app-test-automation|  
  []
 
@@ -955,64 +944,45 @@ Overfull \hbox (2.08292pt too wide) in paragraph at lines 709--709
 
 ]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 714.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 715.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [42]
-Overfull \hbox (1.39755pt too wide) in paragraph at lines 734--735
+Overfull \hbox (1.39755pt too wide) in paragraph at lines 735--736
 []$[]\OT1/lmr/m/n/12 (\OML/lmm/m/it/12 a\OT1/lmr/m/n/12 )$\T1/lmr/m/n/12 : pré-
 condições exi-gi-das no es-tado cor-rente (por exem-plo, o ope-ra-dor \T1/lmtt/
 m/n/12 alternar
  []
 
 [43] [44]
-Underfull \hbox (badness 2717) in paragraph at lines 749--749
+Underfull \hbox (badness 2717) in paragraph at lines 750--750
 []\T1/lmss/m/n/24.88 ARQUITETURA MUL-TI-A-GENTE E O
  []
 
 
-Overfull \hbox (11.23576pt too wide) in paragraph at lines 774--774
+Overfull \hbox (11.23576pt too wide) in paragraph at lines 775--775
 []$ 
  []
 
 
-Overfull \hbox (3.17995pt too wide) in paragraph at lines 774--774
+Overfull \hbox (3.17995pt too wide) in paragraph at lines 775--775
 []$ 
  []
 
 
-Overfull \hbox (11.23576pt too wide) in paragraph at lines 774--774
+Overfull \hbox (11.23576pt too wide) in paragraph at lines 775--775
 []$ 
  []
 
 
-Overfull \hbox (3.17995pt too wide) in paragraph at lines 774--774
+Overfull \hbox (3.17995pt too wide) in paragraph at lines 775--775
 []$ 
  []
 
 [45
 
-]
-Overfull \hbox (29.97643pt too wide) in paragraph at lines 779--780
-\T1/lmtt/m/n/12 LLMProviderFactory \T1/lmr/m/n/12 abs-trai cinco fa-mí-lias de 
-pro-ve-do-res (\T1/lmtt/m/n/12 gemini\T1/lmr/m/n/12 , \T1/lmtt/m/n/12 openai\T1
-/lmr/m/n/12 , \T1/lmtt/m/n/12 claude/anthropic\T1/lmr/m/n/12 ,
- []
-
-[46]
-Overfull \hbox (15.5893pt too wide) in paragraph at lines 789--790
-\T1/lmr/m/n/12 es-tá-ti-cas ou pelo re-teste em-pí-rico, o di-ag-nós-tico exato
- da re-jei-ção (\T1/lmtt/m/n/12 previous_attempt_error\T1/lmr/m/n/12 )
- []
-
-
-Overfull \hbox (2.81454pt too wide) in paragraph at lines 793--794
-[]\T1/lmr/m/n/12 A con-ten-ção con-tra de-gra-da-ções es-pú-rias dos tes-tes co
-ncentra-se no \T1/lmtt/m/n/12 VerifierAgent\T1/lmr/m/n/12 .
- []
-
-
+] [46]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [47]
@@ -1021,7 +991,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [49]
 [50]
-Overfull \hbox (0.14833pt too wide) in paragraph at lines 854--855
+Overfull \hbox (0.14833pt too wide) in paragraph at lines 855--856
 \T1/lmr/bx/n/12 nança de PR em Três Ní-veis\T1/lmr/m/n/12 : \T1/lmtt/m/n/12 PRO
 MOTE \T1/lmr/m/n/12 (cri-a-ção de \T1/lmr/m/it/12 branch \T1/lmr/m/n/12 iso-lad
 a \T1/lmtt/m/n/12 fix/self-healing/*
@@ -1029,57 +999,38 @@ a \T1/lmtt/m/n/12 fix/self-healing/*
 
 [51] [52
 
-]
-Overfull \hbox (20.0488pt too wide) in paragraph at lines 873--874
-[]\T1/lmr/bx/n/12 FDA (\T1/lmr/bx/it/12 Fai-lure Di-ag-no-sis Ac-cu-racy\T1/lmr
-/bx/n/12 ): \T1/lmr/m/n/12 mede a exa-ti-dão di-ag-nós-tica do \T1/lmtt/m/n/12 
-AnalystAgent
- []
-
-[53]
-Overfull \hbox (5.37709pt too wide) in paragraph at lines 909--910
-[]\T1/lmr/m/n/12 Nos qua-tro even-tos ava-li-a-dos so-bre pro-ve-do-res de-ter-
-mi-nís-ti-cos, registraram-se $\OML/lmm/m/it/12 VP \OT1/lmr/m/n/12 =
- []
-
-
+] [53]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [54]
-Overfull \hbox (6.62146pt too wide) in paragraph at lines 915--915
+Overfull \hbox (6.62146pt too wide) in paragraph at lines 917--917
 []\T1/lmss/m/n/14.4 Experimento 1: Ce-ná-rio Misto em Car-tões de Cré-dito (Run
  43123293539) 
  []
 
 
-Overfull \hbox (7.97089pt too wide) in paragraph at lines 917--918
-\T1/lmr/m/n/12 ram clas-si-fi-ca-das como \T1/lmtt/m/n/12 SCRIPT_DEFECT \T1/lmr
-/m/n/12 e re-pa-ra-das na Ten-ta-tiva 1 em \T1/lmtt/m/n/12 CreditCardsPage.ts
- []
-
-
-Overfull \hbox (4.43544pt too wide) in paragraph at lines 919--919
+Overfull \hbox (4.43544pt too wide) in paragraph at lines 921--921
 []\T1/lmss/m/n/14.4 Experimento 2: Re-fa-to-ra-ção Canô-nica e Auto-Merge (Run 
 43336076861) 
  []
 
 [55]
-Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 958--958
 \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
  []
 
 
-Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 958--958
 \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
  []
 
 
-Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 958--958
 \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
  []
 
 
-Overfull \hbox (7.65405pt too wide) in paragraph at lines 956--956
+Overfull \hbox (7.65405pt too wide) in paragraph at lines 958--958
 \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 dashboard.spec.ts\T1/lmr/m/n/10 )|  
  []
 
@@ -1106,6 +1057,6 @@ bibitemlist
 
  (main.aux)
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: 75CFA44B2783A8874B7363E75FF6EF45;12907.
+(rerunfilecheck)             Checksum: 3F58A173098DEA1D57170AE4A58DCE8E;12907.
  )
-Output written on main.xdv (67 pages, 302292 bytes).
+Output written on main.xdv (67 pages, 302304 bytes).
